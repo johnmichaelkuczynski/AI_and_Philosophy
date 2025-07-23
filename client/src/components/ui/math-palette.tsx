@@ -86,7 +86,7 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
   ];
 
   return (
-    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-lg max-h-80 overflow-y-auto">
+    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-lg min-h-[400px] w-full">
       {onClose && (
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-sm font-medium">Math Symbols</h3>
@@ -100,13 +100,13 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
           </Button>
         </div>
       )}
-      <div className="space-y-4">
+      <div className="space-y-3 overflow-visible">
         {categories.map(category => (
-        <div key={category.id}>
+        <div key={category.id} className="mb-4">
           <h4 className="text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
             {category.name}
           </h4>
-          <div className="grid grid-cols-4 gap-1">
+          <div className="grid grid-cols-4 gap-1 mb-2">
             {mathSymbols
               .filter(symbol => symbol.category === category.id)
               .map((symbol, index) => (
