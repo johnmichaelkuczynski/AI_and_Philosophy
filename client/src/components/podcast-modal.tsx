@@ -1,4 +1,4 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
@@ -35,8 +35,40 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
   const [viewMode, setViewMode] = useState<'preview' | 'generating' | 'results'>('preview');
   const [podcastType, setPodcastType] = useState<'default' | 'custom'>('default');
   const [customInstructions, setCustomInstructions] = useState('');
+  const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement>(null);
   const { toast } = useToast();
+
+  // Setup audio when we have audio data and the component is mounted
+  useEffect(() => {
+    if (currentPodcast?.audioData && audioRef.current && !audioUrl) {
+      console.log('Setting up audio with data length:', currentPodcast.audioData.length);
+      try {
+        const audioBlob = new Blob([
+          Uint8Array.from(atob(currentPodcast.audioData), c => c.charCodeAt(0))
+        ], { type: currentPodcast.audioType || 'audio/mp3' });
+        
+        const url = URL.createObjectURL(audioBlob);
+        setAudioUrl(url);
+        audioRef.current.src = url;
+        console.log('Audio URL created and set:', url);
+        
+        // Preload the audio
+        audioRef.current.load();
+      } catch (error) {
+        console.error('Error setting up audio:', error);
+      }
+    }
+  }, [currentPodcast?.audioData, audioUrl]);
+
+  // Cleanup audio URL when component unmounts or podcast changes
+  useEffect(() => {
+    return () => {
+      if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+      }
+    };
+  }, [audioUrl]);
 
   const podcastMutation = useMutation({
     mutationFn: async (): Promise<PodcastResponse> => {
@@ -57,32 +89,17 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
     onSuccess: (data: PodcastResponse) => {
       console.log('Podcast response received:', data);
       console.log('Podcast script:', data.podcast?.script);
+      
+      // Reset audio URL for new podcast
+      if (audioUrl) {
+        URL.revokeObjectURL(audioUrl);
+        setAudioUrl(null);
+      }
+      
       setCurrentPodcast(data);
       setViewMode('results');
       
-      // Create audio element if we have audio data
-      if (data.audioData && audioRef.current) {
-        console.log('Setting up audio with data length:', data.audioData.length);
-        try {
-          const audioBlob = new Blob([
-            Uint8Array.from(atob(data.audioData), c => c.charCodeAt(0))
-          ], { type: data.audioType || 'audio/mp3' });
-          
-          const audioUrl = URL.createObjectURL(audioBlob);
-          audioRef.current.src = audioUrl;
-          console.log('Audio URL created:', audioUrl);
-          
-          // Preload the audio
-          audioRef.current.load();
-        } catch (error) {
-          console.error('Error setting up audio:', error);
-        }
-      } else {
-        console.log('No audio data or audioRef not available:', {
-          hasAudioData: !!data.audioData,
-          hasAudioRef: !!audioRef.current
-        });
-      }
+      console.log('Audio data available:', !!data.audioData, 'Length:', data.audioData?.length || 0);
       
       if (data.isPreview) {
         toast({
@@ -112,6 +129,23 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
   const handleGenerate = () => {
     setViewMode('generating');
     podcastMutation.mutate();
+  };
+
+  const handleClose = () => {
+    // Reset state when closing
+    setViewMode('preview');
+    setCurrentPodcast(null);
+    setIsPlaying(false);
+    setPodcastType('default');
+    setCustomInstructions('');
+    
+    // Clean up audio URL
+    if (audioUrl) {
+      URL.revokeObjectURL(audioUrl);
+      setAudioUrl(null);
+    }
+    
+    onClose();
   };
 
   const handlePlayPause = async () => {
@@ -182,7 +216,7 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
   };
 
   return (
-    <Dialog open={isOpen} onOpenChange={onClose}>
+    <Dialog open={isOpen} onOpenChange={handleClose}>
       <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
