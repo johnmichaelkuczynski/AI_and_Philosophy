@@ -45,7 +45,7 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
           "Content-Type": "application/json",
         },
       });
-      return response as PodcastResponse;
+      return response as unknown as PodcastResponse;
     },
     onSuccess: (data: PodcastResponse) => {
       setCurrentPodcast(data);
@@ -113,7 +113,7 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
     const url = URL.createObjectURL(audioBlob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `podcast-${currentPodcast.podcast.id}.mp3`;
+    a.download = `podcast-${currentPodcast.podcast?.id || 'generated'}.mp3`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -121,13 +121,13 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
   };
 
   const handleDownloadScript = () => {
-    if (!currentPodcast?.podcast.script) return;
+    if (!currentPodcast?.podcast?.script) return;
 
-    const blob = new Blob([currentPodcast.podcast.script], { type: 'text/plain' });
+    const blob = new Blob([currentPodcast.podcast?.script || ''], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `podcast-script-${currentPodcast.podcast.id}.txt`;
+    a.download = `podcast-script-${currentPodcast.podcast?.id || 'generated'}.txt`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -208,7 +208,7 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
                   <div className="flex items-center justify-between mb-4">
                     <h3 className="text-lg font-semibold">Audio Player</h3>
                     <span className="text-sm text-gray-500">
-                      Duration: {formatDuration(currentPodcast.podcast.duration)}
+                      Duration: {formatDuration(currentPodcast.podcast?.duration || 0)}
                     </span>
                   </div>
                   
@@ -270,7 +270,7 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
                 
                 <div className="bg-white dark:bg-gray-900 border p-6 rounded-lg max-h-96 overflow-y-auto">
                   <div className="whitespace-pre-wrap text-sm leading-relaxed">
-                    {currentPodcast.podcast.script}
+                    {currentPodcast.podcast?.script || 'No script available'}
                   </div>
                 </div>
               </div>
