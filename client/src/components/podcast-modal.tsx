@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Loader2, Play, Pause, Download, Volume2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
@@ -45,7 +45,8 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
           "Content-Type": "application/json",
         },
       });
-      return response as unknown as PodcastResponse;
+      const data = await response.json();
+      return data as PodcastResponse;
     },
     onSuccess: (data: PodcastResponse) => {
       console.log('Podcast response received:', data);
@@ -149,6 +150,9 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
           <DialogTitle className="flex items-center gap-2">
             🎧 Generate Podcast Summary
           </DialogTitle>
+          <DialogDescription>
+            Generate an AI-powered podcast-style summary with discussion of strengths, weaknesses, and key quotations.
+          </DialogDescription>
         </DialogHeader>
 
         <div className="flex-1 overflow-auto">
