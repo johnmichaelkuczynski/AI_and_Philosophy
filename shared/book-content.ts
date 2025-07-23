@@ -129,7 +129,9 @@ triggering role, and that it did not itself contain any information relating to 
     {
       id: "section-3",
       title: "Section 3",
-      content: `—were to forget what it looked like, who drew it, where you saw, or even that you saw it—it would have no effect on the geometrical truths that you learned that day. The reason is that those geometrical truths (e.g., area of a triangles = bh/2) were simply not part of the content of what your senses were telling you.
+      content: `3.0 The distinction between triggering and information-transmitting roles of sense-perception
+
+—were to forget what it looked like, who drew it, where you saw, or even that you saw it—it would have no effect on the geometrical truths that you learned that day. The reason is that those geometrical truths (e.g., area of a triangles = bh/2) were simply not part of the content of what your senses were telling you.
 
 By contrast, if you forget ever seeing the dog (described in the last section), you will forget the information that, on that occasion, your senses led you to have. The reason is that, in that context, your senses weren’t serving the purpose of jogging your ability to acquire knowledge in some non-sensory way (viz. through rational insight) but were themselves the bearers of the information learned.
 
@@ -207,7 +209,9 @@ No iconic representation of dependence relations`
     {
       id: "section-5",
       title: "Section 5",
-      content: `Of course, you could create a system of symbolism involving images that represented that supposed truth (e.g., you could stipulate it would be representing by putting an image of Smith falling off the fence on top of an image of Smith with a broken leg). But that wouldn’t be an image of its being the case that Smith would have broken his leg if he’d fallen off the fence. It would be an image of Smith falling off the fence on top of an image of Smith having a broken leg. Relative to some convention, the one image’s being on top of the other would represent that dependence relation. But it wouldn’t be an image of it. Relative to certain conventions, the expression “Socrates” represents Socrates, but it isn’t an image of him. It’s a non-iconic representation of him. And putting one image on top of another is no more a case of producing an image of a dependence relation than saying “Socrates” is producing an image of Socrates.
+      content: `5.0 The nature of knowledge and mental imagery
+
+Of course, you could create a system of symbolism involving images that represented that supposed truth (e.g., you could stipulate it would be representing by putting an image of Smith falling off the fence on top of an image of Smith with a broken leg). But that wouldn’t be an image of its being the case that Smith would have broken his leg if he’d fallen off the fence. It would be an image of Smith falling off the fence on top of an image of Smith having a broken leg. Relative to some convention, the one image’s being on top of the other would represent that dependence relation. But it wouldn’t be an image of it. Relative to certain conventions, the expression “Socrates” represents Socrates, but it isn’t an image of him. It’s a non-iconic representation of him. And putting one image on top of another is no more a case of producing an image of a dependence relation than saying “Socrates” is producing an image of Socrates.
 
 But even if there could be some image of this dependence relation, there
 
@@ -258,7 +262,9 @@ A corollary is that there is no image such that, merely by virtue of experiencin
     {
       id: "section-6",
       title: "Section 6",
-      content: `must believe it to be true. Believing something to be true thus involves grasping the concept of truth and, given what we just said, therefore involves grasping something that cannot possibly be grasped by experiencing an image. Since the senses provide us only with images, it follows that the concept of truth is one that is not be grasped through the senses. And since a grasp of that concept is a prerequisite to knowing anything, it follows that, contrary to what empiricism says, not all knowledge is strictly sense-based. In fact, it follows that, although a great deal of knowledge is obviously largely sense-based, no knowledge is strictly sense-based.
+      content: `6.0 Berkeley and the collapse of empiricism into idealism
+
+must believe it to be true. Believing something to be true thus involves grasping the concept of truth and, given what we just said, therefore involves grasping something that cannot possibly be grasped by experiencing an image. Since the senses provide us only with images, it follows that the concept of truth is one that is not be grasped through the senses. And since a grasp of that concept is a prerequisite to knowing anything, it follows that, contrary to what empiricism says, not all knowledge is strictly sense-based. In fact, it follows that, although a great deal of knowledge is obviously largely sense-based, no knowledge is strictly sense-based.
 
 George Berkeley and the collapse of empiricism into idealism
 
@@ -319,7 +325,9 @@ Path #1 evaluated: Supposing that we decide that some of our perceptions are wro
     {
       id: "section-7",
       title: "Section 7",
-      content: `If we do it on the basis of some principle known to us in some non-sensory manner, we’re not empiricists any more. So, given that we’re empiricists, it cannot be on the basis of such a principle.
+      content: `7.0 Berkeley's argument for idealism: the two paths problem
+
+If we do it on the basis of some principle known to us in some non-sensory manner, we’re not empiricists any more. So, given that we’re empiricists, it cannot be on the basis of such a principle.
 
 So it must be on the basis of some principle known to us through observation—supposing that it’s made on the basis of any principle at all. But all of the perceptions we’re talking about are equally credible. Remember that we’re setting aside dream-images, hallucinations, etc. We’re focusing only on garden-variety perceptions—those that, unless our senses are constantly deceiving us, must be correct.
 

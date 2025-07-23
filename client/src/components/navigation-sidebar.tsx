@@ -6,17 +6,16 @@ const createTableOfContents = () => {
   const tableOfContents: Array<{ id: string; title: string; level: number }> = [];
   
   paperContent.sections.forEach((section) => {
-    // Extract numbered sections (1.0, 2.0, 2.1, etc.) from the content
+    // Extract only main numbered sections (1.0, 2.0, 3.0, etc.) from the content
     const lines = section.content.split('\n');
     
     lines.forEach((line, lineIndex) => {
       const trimmedLine = line.trim();
-      // Match patterns like "1.0 Title", "2.1 Title", "4.1.2 Title", etc.
-      const match = trimmedLine.match(/^(\d+(?:\.\d+)*)\s+(.+)$/);
+      // Match patterns like "1.0 Title", "2.0 Title", etc. (only main sections, not subsections)
+      const match = trimmedLine.match(/^(\d+\.0)\s+(.+)$/);
       
       if (match) {
         const [, number, title] = match;
-        const level = (number.split('.').length - 1) * 0.5; // Calculate nesting level
         
         // Create a unique ID based on the section number
         const numberId = `section-${number.replace(/\./g, '-')}`;
@@ -26,7 +25,7 @@ const createTableOfContents = () => {
           tableOfContents.push({
             id: numberId,
             title: `${number} ${title}`,
-            level: Math.min(level, 2) // Cap at level 2 for UI purposes
+            level: 0 // All main sections at same level
           });
         }
       }
