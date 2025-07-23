@@ -331,9 +331,7 @@ If we do it on the basis of some principle known to us in some non-sensory manne
 
 So it must be on the basis of some principle known to us through observation—supposing that it’s made on the basis of any principle at all. But all of the perceptions we’re talking about are equally credible. Remember that we’re setting aside dream-images, hallucinations, etc. We’re focusing only on garden-variety perceptions—those that, unless our senses are constantly deceiving us, must be correct.
 
-This entails, tautologically, that there is no observational-basis for deciding that some of the perceptions in question are to be thrown out while others are to be kept on. In other words, there is no observation-based principle on the basis of which we can decide which perceptions to keep on. And, since we’re empiricists, this means that there is no principle at all on the basis of which we
-
-decide which perceptions to keep on.
+This entails, tautologically, that there is no observational-basis for deciding that some of the perceptions in question are to be thrown out while others are to be kept on. In other words, there is no observation-based principle on the basis of which we can decide which perceptions to keep on. And, since we’re empiricists, this means that there is no principle at all on the basis of which we decide which perceptions to keep on.
 
 So, given that we’re following Path #1, we must arbitrarily choose to throw out certain perceptions while keeping others. This means that, even if we made the right choices, we wouldn’t know it, since those choices weren’t justified. Which in turn means that nothing we believed on the basis of sense-perception would be justified. Which, in its turn, means that we wouldn’t know anything on the basis of observation. (And, since, by assumption, we’re skeptics, we can’t say this.)[7]
 
@@ -509,12 +507,7 @@ The health effects of eating a foul smelling cut of meat are very different from
 Differences secondary properties always correlate with causal differences. In many cases, day-to-day experience makes it clear what causal properties are associated with possession of a given secondary property. (Day-to-day experience makes it clear that things with certain tastes and smells are not fit to drink.) In other case, day-to-day experience doesn’t do this. (Day-to-day experience doesn’t make it clear how an object that is red differs in respect of its causal properties from one that is green but is otherwise identical.) But if a given object has a given secondary property, it ipso facto has some causal property that it wouldn’t otherwise have.
 
 For this reason, secondary properties are not in any relevant sense “subjective.” The term “subjective,” as John Searle (1992) points out, has two very different meanings. To say that such and such is “subjective” can mean that
-
-its existence presupposes that of some subject,
-
-or it can mean that
-
-it embodies prejudices or other subject-specific idiosyncrasies that tend to inhibit the acquisition of knowledge.
+its existence presupposes that of some subject, or it can mean that it embodies prejudices or other subject-specific idiosyncrasies that tend to inhibit the acquisition of knowledge.
 
 My belief that 2 + 2 = 4 is subjective in sense (i). That belief presupposes the existence of a subject. There can’t be disembodied beliefs floating about.
 
@@ -533,12 +526,9 @@ A relevant fact about method (ii) is that many scientific techniques would have 
       title: "Section 11",
       content: `There are some apparent counterexamples to our contention that secondary properties track microstructure. For example, a thing’s color doesn’t correlate reliably with its microstructure. From far away, the ocean water looks black; from up close it’s transparent. Locke concluded from this that secondary properties are subjective.
 
-But this is not the only conclusion to draw. An object’s apparent color is a function both of that object’s microstructure and of the relevant observer’s physical relation to that object. But so does an object’s apparent shape, apparent size, smell, etc. So the variability of apparent color no more entails the
-
-subjectivity of color than does the variability of apparent shape. And so long as the conditions of observation are held constant, an object’s apparent color does reliably correlate with its microstructure, just like its apparent shape (though not, it must be admitted, to as high a degree).
+But this is not the only conclusion to draw. An object’s apparent color is a function both of that object’s microstructure and of the relevant observer’s physical relation to that object. But so does an object’s apparent shape, apparent size, smell, etc. So the variability of apparent color no more entails the subjectivity of color than does the variability of apparent shape. And so long as the conditions of observation are held constant, an object’s apparent color does reliably correlate with its microstructure, just like its apparent shape (though not, it must be admitted, to as high a degree).
 
 O u r perceptions of primary properties are very different from our perceptions of secondary properties. When one sees a porcupine, one’s visual image has a structural similarity to that of the porcupine; given any two features of the porcupine that are distinguished b y image, there are corresponding differentiations in that image.[15] Perceptions of secondary properties are very
-
 different; they aren’t internally differentiated, at least not in a way that at all corresponds to the objective facts to which they are hewed.
 
 This, presumably, is at least part of the reason why it’s widely held that an object’s secondary properties are really properties of the subject’s experiences of that object, and not of that object itself. (It’s also why it seems more natural to speak of “sensations” of taste, smell, etc. than of “perceptions” of them.) But, I will now argue, an object’s secondary properties belong to it no less than its primary properties. I must warn that the forthcoming argument is quite intricate and that, for the first few paragraphs, it will seem as though I’m arguing for the contention that an object’s secondary properties don’t really belong to it. I must ask for a certain amount of patience on the reader’s part.
@@ -562,7 +552,6 @@ But there’s no reason why any given set of causal properties should be associa
 There are two problems with SA.
 
 Problem #1: When we say that a given cut of meat has a bad smell, we’re talking about the cut of meat. If the word “smell” referred to sensations, then sentences like “that meat has an awful smell” wouldn’t be about the meat. By
-
 the same token, so far as that sentence i s about the meat, it isn’t about sensations. Thus, to the extent that it really is about the meat, whether or not that sentence makes a true statement has nothing to do with anyone’s sensations. And to the extent that it isn’t about our sensations, “that meat has an awful smell” is about the meat’s causal properties or, in any case, is about some other (probably related) mind-independent fact.
 
 Problem #2: SA establishes that smell is mind-dependent only to the extent that it establishes the obviously, or at least presumably, false conclusion that size and shape are mind-dependent.
@@ -610,9 +599,7 @@ The problem with this argument is that, contrary to what Berkeley assumes, propo
 
 The phenomenal reduction
 
-First some terminological points. An object-statement is one that concerns mind-independent entities, e.g., “that statue is over ten feet tall” is an object statement. A perception-statement is one that concerns one’s own perceptions (e.g. “I am having an experience that, if it were veridical, would be of a statue that is over ten feet tall”). Two statements are observationally equivalent if there is no observation that (dis)confirms the one either more or
-
-less than it (dis)confirms the other. (All analytically equivalent sentences are observationally equivalent—but not vice versa, as we’re about to see.) Finally, a property or relation is observationally inert if no instance of it could possibly affect what anyone observes.
+First some terminological points. An object-statement is one that concerns mind-independent entities, e.g., “that statue is over ten feet tall” is an object statement. A perception-statement is one that concerns one’s own perceptions (e.g. “I am having an experience that, if it were veridical, would be of a statue that is over ten feet tall”). Two statements are observationally equivalent if there is no observation that (dis)confirms the one either more or less than it (dis)confirms the other. (All analytically equivalent sentences are observationally equivalent—but not vice versa, as we’re about to see.) Finally, a property or relation is observationally inert if no instance of it could possibly affect what anyone observes.
 
 The phenomenal reduction
 
@@ -638,27 +625,17 @@ A bears R to B.
 
 A true sentence results if the variables in (2) are replaced with constants referring to classes of perceptions. Let K1 be the class of perceptions that
 
-one has in virtue of the fact that Smith’s car exists. (K1 might include a perception of Smith pulling out of his garage.) Let K2 be the class of
-
-perceptions that one has when, and only when, there are objects x and y such that x weighs twice as much as y. And let K3 be the class of
-
-perceptions that one has in virtue of the fact that Brown’s car exists.
+one has in virtue of the fact that Smith’s car exists. (K1 might include a perception of Smith pulling out of his garage.) Let K2 be the class of perceptions that one has when, and only when, there are objects x and y such that x weighs twice as much as y. And let K3 be the class of perceptions that one has in virtue of the fact that Brown’s car exists.
 
 If a given observation O confirms (1) to a degree, it confirms
 
 K1 bears K2 to K3
 
-to that same degree. (In this context, “confirms” is to be taken to refer to positive or negative confirmation.) If a given observation O* (dis)confirms any one of these three claims, it is ipso facto (not) a member of one of K1–K3. So there can’t be an observation that
-
-(dis)confirms (1) more or less than it (dis)confirms (3).
+to that same degree. (In this context, “confirms” is to be taken to refer to positive or negative confirmation.) If a given observation O* (dis)confirms any one of these three claims, it is ipso facto (not) a member of one of K1–K3. So there can’t be an observation that (dis)confirms (1) more or less than it (dis)confirms (3).
 
 There is therefore no observation-based reason to prefer (1) to (3). So assuming, as we are, that empiricism is correct, and that all good reasons are observation-based, it follows that there is no reason at all.
 
-But the very fact that there is no such reason is itself a reason to prefer (3) to (1). (3) doesn’t posit anything for which there is no observational evidence. (We’ll henceforth use the word “trans- observational” to describe entities for whose existence there is no observational evidence.) But (1), at least as many philosophers interpret
-
-it, does posit trans-observational entities.[21] And to the extent that a sentence demands the existence of trans-observational entities, it is meaningless. Why? Because sentences are meaningful only to the extent that, if true, they make a difference; and, given the truth of empiricism, a
-
-sentence makes a difference only if it makes an observational difference.
+But the very fact that there is no such reason is itself a reason to prefer (3) to (1). (3) doesn’t posit anything for which there is no observational evidence. (We’ll henceforth use the word “trans- observational” to describe entities for whose existence there is no observational evidence.) But (1), at least as many philosophers interpret it, does posit trans-observational entities.[21] And to the extent that a sentence demands the existence of trans-observational entities, it is meaningless. Why? Because sentences are meaningful only to the extent that, if true, they make a difference; and, given the truth of empiricism, a sentence makes a difference only if it makes an observational difference.
 
 The viability and significance of the phenomenal reduction`
     },
@@ -715,9 +692,7 @@ Our perceptions (if correct) tell us the structure of the world, and our physica
 
 This means that, if x and y both have the requisite structure but are qualitatively different in some non-structural respect, the supposition that x is what is really out there models the data exactly as well—no better, no worse— than the supposition that y is what is really out there.
 
-This doesn’t mean that there is no fact as to what is out there. There obviously is. Given any set of possible objects, each having the structure of the external world but each differing in some non-structural respect from the others, at most one of those objects can be the external world. But the supposition that any given one of them is what is actual does exactly as good a job of modeling the observational data as the supposition that any other given one of them is what is actual. And one of the claims embodied in Berkeley’s argument(s) for idealism is precisely that, to the extent that the probability of a hypothesis is a function of its congruence with observational data, anything that models the observational data ipso facto no less likely to be what’s really out there than anything else that does so. Berkeley was therefore the first model-theorist.
-
-explained: To my knowledge, Berkeley was the first to recognize the distinction grammatical structure (surface structure) and logical form (deep structure[26]). To avoid getting caught up in technicalities, let’s also suppose Smith is the only percipient being in existence. Berkeley’s idealism seems to entail that, if Smith closes his eyes (and is otherwise not in sensory contact with the world), the whole world disappears; and it also seems to entail that the whole world springs back into existence when Smith opens his eyes. This is deeply implausible.`
+This doesn’t mean that there is no fact as to what is out there. There obviously is. Given any set of possible objects, each having the structure of the external world but each differing in some non-structural respect from the others, at most one of those objects can be the external world. But the supposition that any given one of them is what is actual does exactly as good a job of modeling the observational data as the supposition that any other given one of them is what is actual. And one of the claims embodied in Berkeley’s argument(s) for idealism is precisely that, to the extent that the probability of a hypothesis is a function of its congruence with observational data, anything that models the observational data ipso facto no less likely to be what’s really out there than anything else that does so. Berkeley was therefore the first model-theorist. explained: To my knowledge, Berkeley was the first to recognize the distinction grammatical structure (surface structure) and logical form (deep structure[26]). To avoid getting caught up in technicalities, let’s also suppose Smith is the only percipient being in existence. Berkeley’s idealism seems to entail that, if Smith closes his eyes (and is otherwise not in sensory contact with the world), the whole world disappears; and it also seems to entail that the whole world springs back into existence when Smith opens his eyes. This is deeply implausible.`
     },
     {
       id: "section-14",
@@ -734,17 +709,13 @@ is perspicuously[27] represented by a sentence whose surface-structure bears no 
 
 Berkeley’s own illustration of this principle is a bit more crisp than this one. The stars are moving, Berkeley points out. A more precise way of putting it, as Berkeley himself makes clear, is that we are moving relative to the stars, and the stars are therefore moving relative to us. But, Berkeley points out, we don’t see the stars move. The blips in the sky that we see on a given night aren’t in the same relative positions as the blips in the sky that we see on other nights.
 
-For this reason, we do a kind of “regression analysis” on the blips that we see over the years. We try to connect the blips seen on night 1 with those seen on night 2, and we try to connect the latter with those seen on night 3, and so on. So if N1...Nn are nights in question, and n is some high number (e.g., 500),
-
-we identify curves such that, if it is assumed that those curves are the trajectories of those blips, it follows that those blips obey well-defined, relative simple laws. So the logical form of:
+For this reason, we do a kind of “regression analysis” on the blips that we see over the years. We try to connect the blips seen on night 1 with those seen on night 2, and we try to connect the latter with those seen on night 3, and so on. So if N1...Nn are nights in question, and n is some high number (e.g., 500), we identify curves such that, if it is assumed that those curves are the trajectories of those blips, it follows that those blips obey well-defined, relative simple laws. So the logical form of:
 
 “the stars are moving even when nobody is looking at them”
 
 is perspicuously given by the grammatically very different sentence:
 
-“if it is assumed that, when we’re not looking at them, the stars obey certain laws and, therefore, have certain trajectories, we can make observationally accurate predictions that we couldn’t otherwise make, and
-
-arrive at observationally correct explanations that we couldn’t otherwise arrive at.
+“if it is assumed that, when we’re not looking at them, the stars obey certain laws and, therefore, have certain trajectories, we can make observationally accurate predictions that we couldn’t otherwise make, and arrive at observationally correct explanations that we couldn’t otherwise arrive at.
 
 Berkeley said, as clearly as it can be said, that what sentences really mean isn’t what, given their overt forms, they seem to mean. So setting aside some petty and insubstantial objections relating to the exact meanings of “grammatical” and “logical,” Berkeley was, to my knowledge, the first person to recognize the distinction between grammatical and logical form. [28]
 
