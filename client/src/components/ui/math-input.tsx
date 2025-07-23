@@ -205,6 +205,12 @@ export default function MathInput({
           ref={textareaRef}
           value={value}
           onChange={(e) => onChange(e.target.value)}
+          onKeyDown={(e) => {
+            // Prevent form submission on Enter key
+            if (e.key === 'Enter' && !e.shiftKey) {
+              e.stopPropagation();
+            }
+          }}
           placeholder={placeholder}
           className={cn("pr-10", className)}
         />

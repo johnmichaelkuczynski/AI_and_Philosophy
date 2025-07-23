@@ -43,12 +43,24 @@ export function renderMathString(latex: string, displayMode: boolean = false): s
     if (!latex || typeof latex !== 'string') {
       return latex || '';
     }
-    return katex.renderToString(latex, {
+    
+    // Check if katex is available
+    if (typeof katex === 'undefined') {
+      console.warn('KaTeX not available, returning raw LaTeX');
+      return latex;
+    }
+    
+    const rendered = katex.renderToString(latex, {
       throwOnError: false,
-      displayMode: displayMode
+      displayMode: displayMode,
+      errorColor: '#cc0000',
+      strict: false
     });
+    
+    console.log('KaTeX rendering:', latex, '→', rendered);
+    return rendered;
   } catch (error) {
-    console.warn('KaTeX string rendering failed:', error);
+    console.error('KaTeX string rendering failed:', error, 'Input:', latex);
     return latex || '';
   }
 }
