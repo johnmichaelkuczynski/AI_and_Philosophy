@@ -86,7 +86,7 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
   ];
 
   return (
-    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 shadow-lg w-full h-auto max-h-none overflow-visible">
+    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 shadow-lg w-full max-h-[80vh] overflow-y-auto">
       {onClose && (
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-sm font-medium">Math Symbols</h3>
@@ -116,7 +116,7 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
                   size="sm"
                   className="h-12 text-sm p-2 min-w-16"
                   onClick={() => onInsert(symbol.latex)}
-                  title={symbol.display}
+                  title={symbol.latex}
                 >
                   {symbol.display.length > 12 ? symbol.display.substring(0, 12) + '...' : symbol.display}
                 </Button>
