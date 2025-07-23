@@ -5,12 +5,7 @@ import { bookContent as paperContent } from "@shared/book-content";
 const createTableOfContents = () => {
   const tableOfContents: Array<{ id: string; title: string; level: number }> = [];
   
-  // Add an overview/intro section
-  tableOfContents.push({
-    id: 'abstract-overview',
-    title: 'Abstract & Overview',
-    level: 0
-  });
+
 
   // Create navigation items based on the exact chapter list provided
   const mainSections = [

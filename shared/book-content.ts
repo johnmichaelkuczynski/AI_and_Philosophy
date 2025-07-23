@@ -834,8 +834,10 @@ Counterfactual Knowledge`
     },
     {
       id: "chapter-7",
-      title: "Section 7",
-      content: `Consider chess strategy (Silver et al., 2018):
+      title: "How AI Vindicates Classical Theories of Grammar: Evidence from Large Language Models for the Syntax-Semantics Interface",
+      content: `How AI Vindicates Classical Theories of Grammar: Evidence from Large Language Models for the Syntax-Semantics Interface
+
+Consider chess strategy (Silver et al., 2018):
 
 A human player knows that moving their queen would lead to checkmate
 
@@ -990,9 +992,11 @@ Yu, K. H., Beam, A. L., & Kohane, I. S. (2018). Artiﬁcial intelligence in heal
 How AI Vindicates Classical Theories of Meaning: Evidence from Large Language Models for the Semantics-Pragmatics Distinction`
     },
     {
-      id: "section-8",
-      title: "Section 8",
-      content: `Abstract: This paper argues that the demonstrated capabilities of large language models (LLMs) provide surprising empirical support for classical theories of meaning, particularly the distinction between semantics and pragmatics and the reality of compositional literal meaning (Partee, 2018). While LLMs employ connectionist architectures rather than classical computational ones, their ability to systematically process novel sentences and distinguish between literal and contextual meaning suggests that key insights of classical semantic theory capture genuine features of linguistic understanding, even if the underlying mechanisms differ from those traditionally posited (Bommasani et al., 2021).
+      id: "chapter-8",
+      title: "How AI Vindicates the Alignment of Grammar and Logic: Evidence from Large Language Models for the Unity of Form",
+      content: `How AI Vindicates the Alignment of Grammar and Logic: Evidence from Large Language Models for the Unity of Form
+
+Abstract: This paper argues that the demonstrated capabilities of large language models (LLMs) provide surprising empirical support for classical theories of meaning, particularly the distinction between semantics and pragmatics and the reality of compositional literal meaning (Partee, 2018). While LLMs employ connectionist architectures rather than classical computational ones, their ability to systematically process novel sentences and distinguish between literal and contextual meaning suggests that key insights of classical semantic theory capture genuine features of linguistic understanding, even if the underlying mechanisms differ from those traditionally posited (Bommasani et al., 2021).
 
 Introduction
 
@@ -1146,8 +1150,10 @@ Bender, E. M., & Koller, A. (2020). Climbing towards NLU: On meaning, form, and 
     },
     {
       id: "chapter-9",
-      title: "Section 9",
-      content: `Bloom, P. (2000). *How children learn the meanings of words*. MIT Press.
+      title: "The Cognitive Architecture of Music: New Insights from Artificial Intelligence",
+      content: `The Cognitive Architecture of Music: New Insights from Artificial Intelligence
+
+Bloom, P. (2000). *How children learn the meanings of words*. MIT Press.
 
 Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). On the opportunities and risks of foundation models. *arXiv preprint arXiv:2108.07258*.
 
@@ -1351,8 +1357,10 @@ Syntax and semantics are separable but linked`
     },
     {
       id: "chapter-10",
-      title: "Section 10",
-      content: `Statistical learning can yield systematic knowledge
+      title: "From Organization to Generation: Rethinking Formalization in Light of AI",
+      content: `From Organization to Generation: Rethinking Formalization in Light of AI
+
+Statistical learning can yield systematic knowledge
 
 Implications for Grammatical Theory
 
@@ -1769,8 +1777,10 @@ Music appears to capture the essential cognitive components of physical problem-
     },
     {
       id: "chapter-12",
-      title: "Section 12",
-      content: `solving while stripping away its physical constraints and tedium (Levitin, 2006). When composing or performing music, we engage the same pattern-recognition and problem-solving circuits that evolved for practical survival tasks, but without the accompanying physical labor. There is no equivalent to sawing wood or hammering nails; instead, we get the pure cognitive satisfaction of structured problem-solving in a directly perceptual form.
+      title: "The Chomskyan Challenge to Connectionism",
+      content: `The Chomskyan Challenge to Connectionism
+
+solving while stripping away its physical constraints and tedium (Levitin, 2006). When composing or performing music, we engage the same pattern-recognition and problem-solving circuits that evolved for practical survival tasks, but without the accompanying physical labor. There is no equivalent to sawing wood or hammering nails; instead, we get the pure cognitive satisfaction of structured problem-solving in a directly perceptual form.
 
 The Unique Power of Musical Experience
 
@@ -1842,8 +1852,10 @@ The Nature of Traditional Formalization The Euclidean Example`
     },
     {
       id: "chapter-13",
-      title: "Section 13",
-      content: `Consider Euclid's Elements, perhaps the most inﬂuential formalization in mathematical history (Heath, 1956). Before Euclid, Greek mathematicians already knew that the angles of a triangle sum to 180 degrees, that the Pythagorean theorem held true, and that certain geometric constructions were possible. What Euclid
+      title: "AI and the Inadequacy of the Computational Theory of Mind",
+      content: `AI and the Inadequacy of the Computational Theory of Mind
+
+Consider Euclid's Elements, perhaps the most inﬂuential formalization in mathematical history (Heath, 1956). Before Euclid, Greek mathematicians already knew that the angles of a triangle sum to 180 degrees, that the Pythagorean theorem held true, and that certain geometric constructions were possible. What Euclid
 
 provided was not these truths themselves, but rather a systematic organization showing how they could be derived from simpler principles.
 
@@ -1963,8 +1975,10 @@ seeing is actually a dog that looks like a sheep. The actual sheep is hidden beh
     },
     {
       id: "chapter-14",
-      title: "Section 14",
-      content: `bush (Chisholm, 1966).
+      title: "Rethinking Mind: Neural Architecture, Intelligence, and the Limits of Computational Theory",
+      content: `Rethinking Mind: Neural Architecture, Intelligence, and the Limits of Computational Theory
+
+bush (Chisholm, 1966).
 
 The Clear Liquid Case
 
