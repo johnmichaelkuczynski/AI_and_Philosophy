@@ -87,13 +87,11 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
 
   return (
     <div 
-      className="w-full h-full p-4"
+      className="w-full h-full p-6"
       style={{
-        height: '600px',
-        width: '600px',
-        overflow: 'visible',
-        display: 'flex',
-        flexDirection: 'column'
+        height: '100%',
+        width: '100%',
+        overflow: 'visible'
       }}
     >
       {onClose && (
@@ -112,17 +110,16 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
       <div 
         style={{
           overflow: 'visible',
-          height: '500px',
-          width: '100%',
-          display: 'block'
+          height: 'auto',
+          width: '100%'
         }}
       >
         {categories.map(category => (
-        <div key={category.id} className="math-category-container" style={{ marginBottom: '16px', display: 'block', overflow: 'visible' }}>
-          <h4 className="text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
+        <div key={category.id} style={{ marginBottom: '24px' }}>
+          <h4 className="text-lg font-bold mb-3 text-gray-900 dark:text-gray-100">
             {category.name}
           </h4>
-          <div className="grid grid-cols-4 gap-1 math-symbol-grid" style={{ marginBottom: '8px', overflow: 'visible', display: 'grid' }}>
+          <div className="grid grid-cols-6 gap-2" style={{ marginBottom: '16px' }}>
             {mathSymbols
               .filter(symbol => symbol.category === category.id)
               .map((symbol, index) => (
