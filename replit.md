@@ -822,8 +822,13 @@ Preferred communication style: Simple, everyday language.
 - July 23, 2025: CONTENT REPLACEMENT AND NAVIGATION UPDATE - AI and Philosophy by J.-M. Kuczynski
   - REPLACED previous document content with "AI and Philosophy" by J.-M. Kuczynski
   - Updated application title in header to display "AI and Philosophy"
-  - REBUILT navigation sidebar with proper sections: Abstract, 7 main parts, induction paper, Popper paper, references
+  - REBUILT navigation sidebar with exact 21 chapters as specified by user:
+    • AI Logic vs. Classical Logic: Discovery vs. Formalization
+    • How AI Falsifies the Enumerative Model of Induction
+    • How AI Falsifies Popper's Theory of Scientific Discovery
+    • Reverse Brain Engineering: A New Philosophy of Science
+    • Plus 17 additional chapters covering epistemology, meaning, grammar, music cognition, consciousness, and AI architecture
   - UPDATED AI system context to focus on relationship between AI and traditional logical systems
-  - AI now understands content about System L, classical logic limitations, induction models, and scientific discovery
-  - Navigation items are clickable and properly linked to document sections
+  - Navigation items are clickable and properly linked to document sections with unique chapter IDs
   - Fixed all TypeScript errors and React key warnings in navigation component
+  - Document text preserved exactly as provided without any modifications

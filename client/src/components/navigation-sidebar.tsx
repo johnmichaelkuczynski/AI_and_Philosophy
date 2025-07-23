@@ -12,18 +12,29 @@ const createTableOfContents = () => {
     level: 0
   });
 
-  // Create main navigation items based on the structure of AI and Philosophy
+  // Create navigation items based on the exact chapter list provided
   const mainSections = [
-    { id: 'part-1', title: 'Part 1. The Fundamental Inadequacy of Classical Logical Systems' },
-    { id: 'part-2', title: 'Part 2. System L: A New Approach to Logic' },
-    { id: 'part-3', title: 'Part 3. System L in Practice: Three Key Examples' },
-    { id: 'part-4', title: 'Part 4. Discovery and Justification in System L' },
-    { id: 'part-5', title: 'Part 5. System L and the Challenge of Psychologism' },
-    { id: 'part-6', title: 'Part 6. Formal Implementation Structures' },
-    { id: 'part-7', title: 'Part 7. The Historical Evolution of Logical Systems' },
-    { id: 'induction-paper', title: 'How AI Falsifies the Enumerative Model of Induction' },
-    { id: 'popper-paper', title: 'How AI Falsifies Popper\'s Theory of Scientific Discovery' },
-    { id: 'references', title: 'References' }
+    { id: 'chapter-1', title: 'AI Logic vs. Classical Logic: Discovery vs. Formalization' },
+    { id: 'chapter-2', title: 'How AI Falsifies the Enumerative Model of Induction' },
+    { id: 'chapter-3', title: 'How AI Falsifies Popper\'s Theory of Scientific Discovery' },
+    { id: 'chapter-4', title: 'Reverse Brain Engineering: A New Philosophy of Science' },
+    { id: 'chapter-5', title: 'How AI Resolves Traditional Epistemological Debates' },
+    { id: 'chapter-6', title: 'How AI Vindicates Classical Theories of Meaning: Evidence from Large Language Models for the Semantics-Pragmatics Distinction' },
+    { id: 'chapter-7', title: 'How AI Vindicates Classical Theories of Grammar: Evidence from Large Language Models for the Syntax-Semantics Interface' },
+    { id: 'chapter-8', title: 'How AI Vindicates the Alignment of Grammar and Logic: Evidence from Large Language Models for the Unity of Form' },
+    { id: 'chapter-9', title: 'The Cognitive Architecture of Music: New Insights from Artificial Intelligence' },
+    { id: 'chapter-10', title: 'From Organization to Generation: Rethinking Formalization in Light of AI' },
+    { id: 'chapter-11', title: 'AI Learning and the Gettier Problem: A Solution Through Artificial Intelligence' },
+    { id: 'chapter-12', title: 'The Chomskyan Challenge to Connectionism' },
+    { id: 'chapter-13', title: 'AI and the Inadequacy of the Computational Theory of Mind' },
+    { id: 'chapter-14', title: 'Rethinking Mind: Neural Architecture, Intelligence, and the Limits of Computational Theory' },
+    { id: 'chapter-15', title: 'Universal Grammar in Language and Music: Reconciling Chomskyan Insights with Connectionism' },
+    { id: 'chapter-16', title: 'The Function of Consciousness and Its Absence in Artificial Intelligence' },
+    { id: 'chapter-17', title: 'AI Architecture and Theories of Self: New Perspectives on an Old Philosophical Problem' },
+    { id: 'chapter-18', title: 'AI and the Nature of Explanation: A Critique of the Deductive-Nomological Model' },
+    { id: 'chapter-19', title: 'Anomaly Minimization in Knowledge and AI: A Convergence' },
+    { id: 'chapter-20', title: 'AI Architecture and the Binary Nature of Truth: A Defense of Continuous Properties over Multi-Valued Logic' },
+    { id: 'chapter-21', title: 'Pragmatism, Interactive Knowledge, and Artificial Intelligence: A New Synthesis' }
   ];
 
   mainSections.forEach(section => {
