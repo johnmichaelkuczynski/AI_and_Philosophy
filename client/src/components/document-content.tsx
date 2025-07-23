@@ -16,6 +16,7 @@ interface DocumentContentProps {
   onPassageDiscussion?: (text: string) => void;
   onCreateStudyGuide?: (text: string) => void;
   onTestMe?: (text: string) => void;
+  onPodcast?: (text: string) => void;
 }
 
 export default function DocumentContent({ 
@@ -24,7 +25,8 @@ export default function DocumentContent({
   onRewriteFromSelection, 
   onPassageDiscussion, 
   onCreateStudyGuide,
-  onTestMe
+  onTestMe,
+  onPodcast
 }: DocumentContentProps) {
   const { selection, isSelecting, clearSelection, highlightSelection, removeHighlights } = useTextSelection();
   const [showChunkingModal, setShowChunkingModal] = useState(false);
@@ -96,6 +98,25 @@ export default function DocumentContent({
   const handleTestMe = (text: string) => {
     if (onTestMe) {
       onTestMe(text);
+    }
+    // Don't clear selection - let user choose other actions if needed
+  };
+
+  const handlePodcast = (text: string) => {
+    const wordCount = text.split(/\s+/).length;
+    
+    if (wordCount > 3000) {
+      // Automatically truncate to first 3000 words for podcast generation
+      const words = text.split(/\s+/).slice(0, 3000);
+      const truncatedText = words.join(' ');
+      if (onPodcast) {
+        onPodcast(truncatedText);
+      }
+    } else {
+      // For smaller texts, use normal selection
+      if (onPodcast) {
+        onPodcast(text);
+      }
     }
     // Don't clear selection - let user choose other actions if needed
   };
@@ -307,6 +328,7 @@ export default function DocumentContent({
           onRewrite={handleRewrite}
           onCreateStudyGuide={handleCreateStudyGuide}
           onTestMe={handleTestMe}
+          onPodcast={handlePodcast}
           onHighlight={handleHighlight}
           onClear={clearSelection}
         />
