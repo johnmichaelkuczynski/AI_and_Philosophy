@@ -55,30 +55,39 @@ export default function MathInput({
     const parts = value.split(/(\$[^$]+\$)/g);
     
     return (
-      <div className="mt-2 p-3 bg-muted rounded border max-w-full">
+      <div className="mt-2 p-3 bg-muted rounded border w-full">
         <div className="text-xs text-muted-foreground mb-2">Preview:</div>
-        <div className="text-sm min-h-[1.5rem] break-words overflow-wrap-anywhere leading-relaxed">
+        <div 
+          className="text-sm min-h-[1.5rem] leading-relaxed max-h-32 overflow-y-auto"
+          style={{
+            wordBreak: 'break-all',
+            overflowWrap: 'break-word',
+            whiteSpace: 'pre-wrap',
+            width: '100%',
+            boxSizing: 'border-box'
+          }}
+        >
           {parts.map((part, index) => {
             if (part.startsWith('$') && part.endsWith('$')) {
               // This is a math expression
               return (
                 <span 
                   key={index}
-                  className="inline-block bg-blue-50 dark:bg-blue-900/20 px-1 py-0.5 rounded mx-0.5 align-middle"
+                  className="inline-block bg-blue-50 dark:bg-blue-900/20 px-1 py-0.5 rounded mx-0.5 align-middle max-w-full"
+                  style={{ overflow: 'hidden' }}
                   dangerouslySetInnerHTML={{ __html: renderMathString(part) }}
                 />
               );
             } else {
-              // This is regular text
+              // This is regular text - force aggressive word breaking
               return part ? (
                 <span 
-                  key={index} 
-                  className="break-words"
+                  key={index}
                   style={{ 
-                    wordBreak: 'break-word',
-                    overflowWrap: 'anywhere',
-                    display: 'inline-block',
-                    maxWidth: '100%'
+                    wordBreak: 'break-all',
+                    overflowWrap: 'break-word',
+                    display: 'inline',
+                    width: '100%'
                   }}
                 >
                   {part}
