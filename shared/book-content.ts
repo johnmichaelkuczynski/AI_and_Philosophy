@@ -1,3 +1,5 @@
+import type { BookContent } from "./schema";
+
 export const bookContent: BookContent = {
   title: "Empiricism and Its Limits",
   author: "J.-M. Kuczynski",
