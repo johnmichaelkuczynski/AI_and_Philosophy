@@ -341,16 +341,16 @@ export default function LivingBook() {
       </header>
 
       <div className="flex w-full">
-        {/* Navigation Sidebar */}
-        <div className="w-20 md:w-60 flex-shrink-0">
+        {/* Navigation Sidebar - Made narrower */}
+        <div className="w-16 md:w-48 flex-shrink-0">
           <NavigationSidebar />
         </div>
 
-        {/* Main Content Area - COMPLETELY REBUILT */}
+        {/* Main Content Area - Made wider */}
         <main 
           className="flex-1 px-4"
           style={{ 
-            width: 'calc(100vw - 80px - 64px)',
+            width: 'calc(100vw - 64px - 256px)',
             minWidth: '0',
             maxWidth: 'none',
             overflow: 'visible'
@@ -368,8 +368,8 @@ export default function LivingBook() {
           />
         </main>
 
-        {/* Chat Panel - MOBILE FIX: Very narrow on mobile, normal on desktop */}
-        <div className="w-4 md:w-96 flex-shrink-0">
+        {/* Chat Panel - Made narrower */}
+        <div className="w-4 md:w-64 flex-shrink-0">
           <ChatInterface 
             selectedModel={selectedModel} 
             mathMode={mathMode}
