@@ -105,7 +105,7 @@ export default function MathInput({
       {createHybridDisplay()}
       
       {showPalette && (
-        <div className="absolute top-full left-0 right-0 z-50 mt-1 max-h-none">
+        <div className="absolute top-full left-0 right-0 z-50 mt-1">
           <MathPalette onInsert={handleInsert} onClose={() => setShowPalette(false)} />
         </div>
       )}

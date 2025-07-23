@@ -292,7 +292,7 @@ export default function DocumentContent({
       </div>
       
       <ScrollArea className="h-[calc(100vh-160px)]">
-        <div className="p-8 w-full max-w-none" data-document-content>
+        <div className="p-8 w-full max-w-6xl mx-auto" data-document-content>
           <article className="prose prose-xl max-w-none text-slate-900 dark:text-slate-100 w-full leading-relaxed select-text">
             {/* Document Title */}
             <header className="text-center mb-12">
@@ -308,7 +308,7 @@ export default function DocumentContent({
             {paperContent.sections.map((section: any, index: number) => (
               <section key={section.id} id={section.id} className="mb-12">
                 <div 
-                  className={`text-slate-800 dark:text-slate-200 leading-relaxed prose prose-lg max-w-none w-full overflow-wrap-anywhere word-break-break-word ${mathMode ? 'document-math-content' : 'document-text-content'}`}
+                  className={`text-slate-800 dark:text-slate-200 leading-relaxed prose prose-lg max-w-none ${mathMode ? 'document-math-content' : 'document-text-content'}`}
                   dangerouslySetInnerHTML={{ 
                     __html: processContentForMathMode(section.content) 
                   }}

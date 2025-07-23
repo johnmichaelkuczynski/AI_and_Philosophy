@@ -86,7 +86,7 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
   ];
 
   return (
-    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 shadow-lg w-full max-h-[80vh] overflow-y-auto">
+    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-lg max-h-80 overflow-y-auto">
       {onClose && (
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-sm font-medium">Math Symbols</h3>
@@ -100,13 +100,13 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
           </Button>
         </div>
       )}
-      <div className="space-y-6">
+      <div className="space-y-4">
         {categories.map(category => (
         <div key={category.id}>
-          <h4 className="text-base font-medium mb-3 text-gray-700 dark:text-gray-300">
+          <h4 className="text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
             {category.name}
           </h4>
-          <div className="grid grid-cols-6 gap-2">
+          <div className="grid grid-cols-4 gap-1">
             {mathSymbols
               .filter(symbol => symbol.category === category.id)
               .map((symbol, index) => (
@@ -114,11 +114,11 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
                   key={index}
                   variant="outline"
                   size="sm"
-                  className="h-12 text-sm p-2 min-w-16"
+                  className="h-8 text-xs p-1"
                   onClick={() => onInsert(symbol.latex)}
-                  title={symbol.latex}
+                  title={symbol.display}
                 >
-                  {symbol.display.length > 12 ? symbol.display.substring(0, 12) + '...' : symbol.display}
+                  {symbol.display.length > 8 ? symbol.display.substring(0, 8) + '...' : symbol.display}
                 </Button>
               ))}
           </div>

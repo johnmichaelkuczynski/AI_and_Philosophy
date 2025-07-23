@@ -342,7 +342,7 @@ export default function LivingBook() {
         </div>
 
         {/* Main Content Area - MOBILE FIX: Maximum space, normal on desktop */}
-        <main className="flex-1 max-w-none px-1 md:px-4 min-w-0 overflow-hidden">
+        <main className="flex-1 max-w-none md:max-w-5xl px-1 md:px-4">
           {/* Document Content */}
           <DocumentContent 
             mathMode={mathMode}
