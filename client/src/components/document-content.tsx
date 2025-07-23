@@ -291,9 +291,9 @@ export default function DocumentContent({
         </Button>
       </div>
       
-      <ScrollArea className="h-[calc(100vh-160px)] w-full overflow-x-auto">
-        <div className="p-8 w-full min-w-0" data-document-content>
-          <article className="prose prose-xl max-w-none text-slate-900 dark:text-slate-100 w-full leading-relaxed select-text overflow-wrap-anywhere">
+      <ScrollArea className="h-[calc(100vh-160px)]">
+        <div className="p-8 w-full max-w-none" data-document-content>
+          <article className="prose prose-xl max-w-none text-slate-900 dark:text-slate-100 w-full leading-relaxed select-text">
             {/* Document Title */}
             <header className="text-center mb-12">
               <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 mb-2">
