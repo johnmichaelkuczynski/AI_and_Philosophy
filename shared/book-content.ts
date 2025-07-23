@@ -13,8 +13,8 @@ export const bookContent: BookContent = {
   author: "J.-M. Kuczynski",
   sections: [
     {
-      id: "section-1",
-      title: "Section 1",
+      id: "chapter-1",
+      title: "AI Logic vs. Classical Logic: Discovery vs. Formalization",
       content: `AI Logic vs. Classical Logic: Discovery vs. Formalization
 
 Abstract: This paper argues that classical logic fundamentally fails as a tool for reasoning because it requires more intelligence to recognize that an inference instantiates a logical law than to recognize the validity of the inference directly. Drawing on evidence from artiﬁcial intelligence systems, particularly large language models, we propose an alternative "System L" that better captures how both human and artiﬁcial minds actually reason. This system emphasizes pattern recognition, meta-reasoning templates, and defeasible inference rather than explicit rule application, suggesting a fundamental reconceptualization of logic's nature and purpose.
@@ -68,9 +68,11 @@ Recognizes that quadratic expressions grow faster than linear ones
 Observes that n² + n represents a factored form of n(n + 1)`
     },
     {
-      id: "section-2",
-      title: "Section 2",
-      content: `Notes that when n = 40, the equation becomes 40(41) + 41
+      id: "chapter-2", 
+      title: "How AI Falsifies the Enumerative Model of Induction",
+      content: `How AI Falsifies the Enumerative Model of Induction
+
+Notes that when n = 40, the equation becomes 40(41) + 41
 
 Derives that this equals 41(40 + 1) = 41 × 41
 
@@ -219,9 +221,11 @@ Explicit rules of inference
 Step-by-step deduction`
     },
     {
-      id: "section-3",
-      title: "Section 3",
-      content: `Binary truth values
+      id: "chapter-3",
+      title: "How AI Falsifies Popper's Theory of Scientific Discovery",
+      content: `How AI Falsifies Popper's Theory of Scientific Discovery
+
+Binary truth values
 
 Context-independence
 
@@ -438,9 +442,11 @@ Modern AI systems, particularly large language models and neural networks, do no
 Feature Correlation and Causal Networks`
     },
     {
-      id: "section-4",
-      title: "Section 4",
-      content: `Rather than simply counting occurrences, AI systems develop rich representational networks where properties are understood as parts of interconnected causal systems. When an AI learns that emeralds are green, it simultaneously learns that this color correlates with other physical and chemical properties, creating an implicit causal/explanatory network that inﬂuences predictions.
+      id: "chapter-4",
+      title: "Reverse Brain Engineering: A New Philosophy of Science",
+      content: `Reverse Brain Engineering: A New Philosophy of Science
+
+Rather than simply counting occurrences, AI systems develop rich representational networks where properties are understood as parts of interconnected causal systems. When an AI learns that emeralds are green, it simultaneously learns that this color correlates with other physical and chemical properties, creating an implicit causal/explanatory network that inﬂuences predictions.
 
 Temporal and Contextual Stability
 
@@ -537,9 +543,11 @@ Popper's View and Its Testable Implications Popper's account implies that:
 The process of hypothesis generation cannot follow truth-tracking logical principles (Reichenbach, 1938)`
     },
     {
-      id: "section-5",
-      title: "Section 5",
-      content: `We cannot learn about legitimate inference by studying discovery processes
+      id: "chapter-5",
+      title: "How AI Resolves Traditional Epistemological Debates",
+      content: `How AI Resolves Traditional Epistemological Debates
+
+We cannot learn about legitimate inference by studying discovery processes
 
 Discovery and justiﬁcation are categorically distinct activities
 
@@ -674,9 +682,11 @@ A crucial insight emerges: the principles governing successful AI scientiﬁc re
 constitute evidence of their logical validity. After all, what stronger validation could a logical principle have than consistently leading to true conclusions and genuine discoveries?`
     },
     {
-      id: "section-6",
-      title: "Section 6",
-      content: `This challenges the traditional view that we cannot derive logical principles from studying actual reasoning processes. When we examine AI systems that successfully generate scientiﬁc theories, we ﬁnd:
+      id: "chapter-6",
+      title: "How AI Vindicates Classical Theories of Meaning: Evidence from Large Language Models for the Semantics-Pragmatics Distinction",
+      content: `How AI Vindicates Classical Theories of Meaning: Evidence from Large Language Models for the Semantics-Pragmatics Distinction
+
+This challenges the traditional view that we cannot derive logical principles from studying actual reasoning processes. When we examine AI systems that successfully generate scientiﬁc theories, we ﬁnd:
 
 Structured inferential patterns
 
@@ -823,7 +833,7 @@ When an AI system predicts hurricane paths with increasing accuracy, it demonstr
 Counterfactual Knowledge`
     },
     {
-      id: "section-7",
+      id: "chapter-7",
       title: "Section 7",
       content: `Consider chess strategy (Silver et al., 2018):
 
@@ -1135,7 +1145,7 @@ References
 Bender, E. M., & Koller, A. (2020). Climbing towards NLU: On meaning, form, and understanding in the age of data. In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics* (pp. 5185-5198).`
     },
     {
-      id: "section-9",
+      id: "chapter-9",
       title: "Section 9",
       content: `Bloom, P. (2000). *How children learn the meanings of words*. MIT Press.
 
@@ -1340,7 +1350,7 @@ Abstract structure is real but emergent
 Syntax and semantics are separable but linked`
     },
     {
-      id: "section-10",
+      id: "chapter-10",
       title: "Section 10",
       content: `Statistical learning can yield systematic knowledge
 
@@ -1589,7 +1599,7 @@ Valid inference patterns can be learned directly
 Convergent Evidence`
     },
     {
-      id: "section-11",
+      id: "chapter-11",
       title: "Section 11",
       content: `Both humans and LLMs (Lake & Murphy, 2021):
 
@@ -1758,7 +1768,7 @@ relationships, forces, timing, and various quantitative relationships. It is als
 Music appears to capture the essential cognitive components of physical problem-`
     },
     {
-      id: "section-12",
+      id: "chapter-12",
       title: "Section 12",
       content: `solving while stripping away its physical constraints and tedium (Levitin, 2006). When composing or performing music, we engage the same pattern-recognition and problem-solving circuits that evolved for practical survival tasks, but without the accompanying physical labor. There is no equivalent to sawing wood or hammering nails; instead, we get the pure cognitive satisfaction of structured problem-solving in a directly perceptual form.
 
@@ -1831,7 +1841,7 @@ Early attempts to formalize the concept of continuous functions focused on the i
 The Nature of Traditional Formalization The Euclidean Example`
     },
     {
-      id: "section-13",
+      id: "chapter-13",
       title: "Section 13",
       content: `Consider Euclid's Elements, perhaps the most inﬂuential formalization in mathematical history (Heath, 1956). Before Euclid, Greek mathematicians already knew that the angles of a triangle sum to 180 degrees, that the Pythagorean theorem held true, and that certain geometric constructions were possible. What Euclid
 
@@ -1952,7 +1962,7 @@ A farmer looks at a ﬁeld and sees what appears to be a sheep. She forms the be
 seeing is actually a dog that looks like a sheep. The actual sheep is hidden behind a`
     },
     {
-      id: "section-14",
+      id: "chapter-14",
       title: "Section 14",
       content: `bush (Chisholm, 1966).
 
@@ -2111,7 +2121,7 @@ Abstract: This paper addresses the apparent conﬂict between Chomsky's theory o
 Introduction`
     },
     {
-      id: "section-15",
+      id: "chapter-15",
       title: "Section 15",
       content: `Noam Chomsky's theory of Universal Grammar (UG) presents what appears to be a
 
@@ -2220,7 +2230,7 @@ Abstract: This paper argues that the success of modern artiﬁcial intelligence 
 Introduction`
     },
     {
-      id: "section-16",
+      id: "chapter-16",
       title: "Section 16",
       content: `The advent of modern artiﬁcial intelligence, particularly large language models and neural networks, poses a signiﬁcant challenge to the computational theory of mind (CTM) (Marcus, 2020). While CTM has dominated cognitive science for decades, suggesting that mental processes are fundamentally computational operations performed on discrete, digital representations (Fodor, 1975), the success of contemporary AI systems suggests a radically different picture of how intelligence can emerge.
 
@@ -2323,7 +2333,7 @@ Philosophy*, 92(7), 345-381.
 Rethinking Mind: Neural Architecture, Intelligence, and the Limits of Computational Theory`
     },
     {
-      id: "section-17",
+      id: "chapter-17",
       title: "Section 17",
       content: `Abstract: This paper proposes a fundamental reconceptualization of mind and intelligence by synthesizing insights from artiﬁcial intelligence, linguistics, and cognitive science. We argue that two major challenges to traditional computational theories of mind—the success of neural network-based AI and the universal features of human language—converge to suggest an alternative framework based on architectural constraints and emergent patterns rather than explicit rule- following. By examining how both artiﬁcial and biological systems handle the translation between analog and digital representations, we demonstrate that cognitive capabilities emerge from architecturally constrained networks rather than
 
@@ -2426,7 +2436,7 @@ Hassabis, D., Kumaran, D., Summerﬁeld, C., & Botvinick, M. (2017). Neuroscienc
 Karmiloff-Smith, A. (2018). Development itself is the key to understanding`
     },
     {
-      id: "section-18",
+      id: "chapter-18",
       title: "Section 18",
       content: `developmental disorders. In *Rethinking innateness* (pp. 234-263). MIT Press.
 
@@ -2595,7 +2605,7 @@ Guide the development of musical competence without requiring explicit rules
 The critical period would reﬂect the same kind of architectural plasticity windows`
     },
     {
-      id: "section-19",
+      id: "chapter-19",
       title: "Section 19",
       content: `we discussed with language (Trainor, 2005).
 
@@ -2732,7 +2742,7 @@ This paper argues that this absence of consciousness-like features in AI is not 
 The Explanatory Gap`
     },
     {
-      id: "section-20",
+      id: "chapter-20",
       title: "Section 20",
       content: `The relationship between consciousness and physical processes presents a unique explanatory challenge (Levine, 1983). Consider what happens when neuroscientists study the brain of someone looking at a red apple. They can observe neurons ﬁring in the visual cortex, track blood ﬂow patterns, and measure electrical activity across different brain regions. Yet nothing in these physical descriptions captures what it feels like to experience the vivid redness of the apple (Jackson, 1982). Even a complete map of neural activity fails to explain the subjective experience of seeing red (Nagel, 1974).
 
@@ -2857,7 +2867,7 @@ Consider what happens when you're working on a multimedia project (Kirsh, 2013).
 Without the desktop interface, you would need to understand the underlying ﬁle systems, memory management, and program interfaces to achieve the same results.`
     },
     {
-      id: "section-21",
+      id: "chapter-21",
       title: "Section 21",
       content: `To further illustrate the limitations of the desktop analogy, consider (Clark &
 
