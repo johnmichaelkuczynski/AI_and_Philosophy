@@ -55,23 +55,34 @@ export default function MathInput({
     const parts = value.split(/(\$[^$]+\$)/g);
     
     return (
-      <div className="mt-2 p-2 bg-muted rounded border">
-        <div className="text-xs text-muted-foreground mb-1">Preview:</div>
-        <div className="text-sm min-h-[1.5rem] flex flex-wrap items-center gap-1">
+      <div className="mt-2 p-3 bg-muted rounded border max-w-full">
+        <div className="text-xs text-muted-foreground mb-2">Preview:</div>
+        <div className="text-sm min-h-[1.5rem] break-words overflow-wrap-anywhere leading-relaxed">
           {parts.map((part, index) => {
             if (part.startsWith('$') && part.endsWith('$')) {
               // This is a math expression
               return (
                 <span 
                   key={index}
-                  className="inline-block bg-blue-50 dark:bg-blue-900/20 px-1 rounded"
+                  className="inline-block bg-blue-50 dark:bg-blue-900/20 px-1 py-0.5 rounded mx-0.5 align-middle"
                   dangerouslySetInnerHTML={{ __html: renderMathString(part) }}
                 />
               );
             } else {
               // This is regular text
               return part ? (
-                <span key={index} className="whitespace-pre-wrap">{part}</span>
+                <span 
+                  key={index} 
+                  className="break-words"
+                  style={{ 
+                    wordBreak: 'break-word',
+                    overflowWrap: 'anywhere',
+                    display: 'inline-block',
+                    maxWidth: '100%'
+                  }}
+                >
+                  {part}
+                </span>
               ) : null;
             }
           })}
