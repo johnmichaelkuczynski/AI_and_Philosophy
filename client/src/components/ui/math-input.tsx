@@ -129,12 +129,16 @@ export default function MathInput({
       
       {showPalette && (
         <div 
-          className="absolute top-full left-0 right-0 z-50 mt-1" 
+          className="fixed z-[9999] bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl"
           style={{ 
-            minHeight: 'auto',
-            maxHeight: 'none',
+            position: 'fixed',
+            top: '120px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+            width: '600px',
+            height: '600px',
             overflow: 'visible',
-            height: 'auto'
+            zIndex: 9999
           }}
         >
           <MathPalette onInsert={handleInsert} onClose={() => setShowPalette(false)} />

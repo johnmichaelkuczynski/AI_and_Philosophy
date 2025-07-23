@@ -335,14 +335,22 @@ export default function LivingBook() {
         </div>
       </header>
 
-      <div className="flex w-full" style={{ maxWidth: 'none', overflow: 'visible' }}>
+      <div className="flex w-full">
         {/* Navigation Sidebar */}
         <div className="w-20 md:w-60 flex-shrink-0">
           <NavigationSidebar />
         </div>
 
-        {/* Main Content Area - FIXED: Remove width constraints that cause text cutoff */}
-        <main className="flex-1 min-w-0 px-4" style={{ overflow: 'visible', width: 'auto', minWidth: '0' }}>
+        {/* Main Content Area - COMPLETELY REBUILT */}
+        <main 
+          className="flex-1 px-4"
+          style={{ 
+            width: 'calc(100vw - 80px - 64px)',
+            minWidth: '0',
+            maxWidth: 'none',
+            overflow: 'visible'
+          }}
+        >
           {/* Document Content */}
           <DocumentContent 
             mathMode={mathMode}

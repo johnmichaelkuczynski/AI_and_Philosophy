@@ -87,12 +87,13 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
 
   return (
     <div 
-      className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-lg w-full math-palette-container"
+      className="w-full h-full p-4"
       style={{
-        minHeight: '500px',
-        maxHeight: 'none',
-        height: 'auto',
-        overflow: 'visible'
+        height: '600px',
+        width: '600px',
+        overflow: 'visible',
+        display: 'flex',
+        flexDirection: 'column'
       }}
     >
       {onClose && (
@@ -109,11 +110,10 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
         </div>
       )}
       <div 
-        className="math-palette-content"
         style={{
           overflow: 'visible',
-          height: 'auto',
-          maxHeight: 'none',
+          height: '500px',
+          width: '100%',
           display: 'block'
         }}
       >

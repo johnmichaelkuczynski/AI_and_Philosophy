@@ -277,7 +277,15 @@ export default function DocumentContent({
   };
 
   return (
-    <div className="bg-card relative w-full min-w-0" style={{ overflow: 'visible' }}>
+    <div 
+      className="bg-card relative"
+      style={{ 
+        overflow: 'visible',
+        width: '100%',
+        minWidth: '0',
+        maxWidth: 'none'
+      }}
+    >
       {/* Select All Button */}
       <div className="absolute top-16 right-6 z-10">
         <Button
@@ -291,8 +299,25 @@ export default function DocumentContent({
         </Button>
       </div>
       
-      <ScrollArea className="h-[calc(100vh-160px)] w-full" style={{ minWidth: 0, overflow: 'visible' }}>
-        <div className="p-8 w-full min-w-0 document-content-main" data-document-content style={{ overflow: 'visible', boxSizing: 'border-box' }}>
+      <div 
+        className="h-[calc(100vh-160px)]"
+        style={{ 
+          overflow: 'auto',
+          width: '100%',
+          minWidth: '0'
+        }}
+      >
+        <div 
+          className="p-8"
+          data-document-content 
+          style={{ 
+            overflow: 'visible',
+            width: '100%',
+            minWidth: '0',
+            maxWidth: 'none',
+            boxSizing: 'border-box'
+          }}
+        >
           <article className="prose prose-xl max-w-none text-slate-900 dark:text-slate-100 w-full min-w-0 leading-relaxed select-text" style={{ overflow: 'visible', wordWrap: 'break-word' }}>
             {/* Document Title */}
             <header className="text-center mb-12">
@@ -317,7 +342,7 @@ export default function DocumentContent({
             ))}
           </article>
         </div>
-      </ScrollArea>
+      </div>
       
       {/* Selection Toolbar */}
       {selection && isSelecting && (
