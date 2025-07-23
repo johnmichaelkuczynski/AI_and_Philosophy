@@ -63,6 +63,14 @@ export default function MathInput({
       const newPosition = start + mathNotation.length;
       textarea.setSelectionRange(newPosition, newPosition);
       textarea.focus();
+      
+      // CRITICAL: Prevent any form submission events
+      textarea.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, { once: true });
     }, 0);
   };
 
@@ -152,7 +160,7 @@ export default function MathInput({
         <div className="text-xs text-muted-foreground mb-2">Preview:</div>
         <div 
           ref={previewRef}
-          className="text-sm min-h-[1.5rem] leading-relaxed"
+          className="text-sm min-h-[1.5rem] leading-relaxed math-preview"
           style={{
             wordBreak: 'break-all',
             overflowWrap: 'break-word',
@@ -218,7 +226,11 @@ export default function MathInput({
           type="button"
           variant="ghost"
           size="sm"
-          onClick={() => setShowPalette(!showPalette)}
+          onClick={(e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            setShowPalette(!showPalette);
+          }}
           className="absolute top-2 right-2 h-6 w-6 p-0"
           title="Open math keyboard"
         >

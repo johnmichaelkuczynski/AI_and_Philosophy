@@ -98,9 +98,14 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-sm font-medium">Math Symbols</h3>
           <Button
+            type="button"
             variant="ghost"
             size="sm"
-            onClick={onClose}
+            onClick={(e) => {
+              e.preventDefault();
+              e.stopPropagation();
+              onClose && onClose();
+            }}
             className="h-6 w-6 p-0"
           >
             <X className="h-4 w-4" />
@@ -125,10 +130,15 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
               .map((symbol, index) => (
                 <Button
                   key={index}
+                  type="button"
                   variant="outline"
                   size="sm"
                   className="h-8 text-xs p-1"
-                  onClick={() => onInsert(symbol.latex)}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    onInsert(symbol.latex);
+                  }}
                   title={symbol.display}
                 >
                   {symbol.display.length > 8 ? symbol.display.substring(0, 8) + '...' : symbol.display}
