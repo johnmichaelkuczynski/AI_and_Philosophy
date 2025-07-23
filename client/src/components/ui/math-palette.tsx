@@ -86,7 +86,15 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
   ];
 
   return (
-    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-lg min-h-[400px] w-full">
+    <div 
+      className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-lg w-full"
+      style={{
+        minHeight: '500px',
+        maxHeight: 'none',
+        height: 'auto',
+        overflow: 'visible'
+      }}
+    >
       {onClose && (
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-sm font-medium">Math Symbols</h3>
@@ -100,7 +108,14 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
           </Button>
         </div>
       )}
-      <div className="space-y-3 overflow-visible">
+      <div 
+        className="space-y-4"
+        style={{
+          overflow: 'visible',
+          height: 'auto',
+          maxHeight: 'none'
+        }}
+      >
         {categories.map(category => (
         <div key={category.id} className="mb-4">
           <h4 className="text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">

@@ -341,8 +341,8 @@ export default function LivingBook() {
           <NavigationSidebar />
         </div>
 
-        {/* Main Content Area - MOBILE FIX: Maximum space, normal on desktop */}
-        <main className="flex-1 max-w-none md:max-w-5xl px-1 md:px-4">
+        {/* Main Content Area - FIXED: Proper width constraints and overflow handling */}
+        <main className="flex-1 min-w-0 max-w-6xl px-4" style={{ overflow: 'visible' }}>
           {/* Document Content */}
           <DocumentContent 
             mathMode={mathMode}

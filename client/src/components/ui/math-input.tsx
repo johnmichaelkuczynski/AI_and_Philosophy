@@ -58,13 +58,16 @@ export default function MathInput({
       <div className="mt-2 p-3 bg-muted rounded border w-full">
         <div className="text-xs text-muted-foreground mb-2">Preview:</div>
         <div 
-          className="text-sm min-h-[1.5rem] leading-relaxed max-h-32 overflow-y-auto"
+          className="text-sm min-h-[1.5rem] leading-relaxed"
           style={{
             wordBreak: 'break-all',
             overflowWrap: 'break-word',
             whiteSpace: 'pre-wrap',
             width: '100%',
-            boxSizing: 'border-box'
+            boxSizing: 'border-box',
+            maxHeight: '120px',
+            overflowY: 'auto',
+            overflowX: 'hidden'
           }}
         >
           {parts.map((part, index) => {
@@ -125,7 +128,15 @@ export default function MathInput({
       {createHybridDisplay()}
       
       {showPalette && (
-        <div className="absolute top-full left-0 right-0 z-50 mt-1" style={{ minHeight: 'auto' }}>
+        <div 
+          className="absolute top-full left-0 right-0 z-50 mt-1" 
+          style={{ 
+            minHeight: 'auto',
+            maxHeight: 'none',
+            overflow: 'visible',
+            height: 'auto'
+          }}
+        >
           <MathPalette onInsert={handleInsert} onClose={() => setShowPalette(false)} />
         </div>
       )}
