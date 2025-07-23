@@ -86,7 +86,7 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
   ];
 
   return (
-    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 shadow-lg w-full min-h-96 max-h-screen overflow-y-auto">
+    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6 shadow-lg w-full h-auto max-h-none overflow-visible">
       {onClose && (
         <div className="flex justify-between items-center mb-3">
           <h3 className="text-sm font-medium">Math Symbols</h3>
