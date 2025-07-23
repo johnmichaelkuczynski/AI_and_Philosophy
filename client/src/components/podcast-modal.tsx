@@ -154,6 +154,15 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
       return;
     }
 
+    if (!audioRef.current.src) {
+      toast({
+        title: "Audio Not Ready",
+        description: "Audio is still loading. Please wait a moment and try again.",
+        variant: "destructive",
+      });
+      return;
+    }
+
     console.log('Current audio state:', {
       src: audioRef.current.src,
       readyState: audioRef.current.readyState,
@@ -165,13 +174,35 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
       setIsPlaying(false);
     } else {
       try {
+        // Ensure the audio is loaded
+        if (audioRef.current.readyState < 2) {
+          await new Promise((resolve) => {
+            const onCanPlay = () => {
+              audioRef.current?.removeEventListener('canplay', onCanPlay);
+              resolve(undefined);
+            };
+            audioRef.current?.addEventListener('canplay', onCanPlay);
+          });
+        }
+
         await audioRef.current.play();
         setIsPlaying(true);
-      } catch (error) {
+        
+        console.log('Audio started playing successfully');
+      } catch (error: any) {
         console.error('Error playing audio:', error);
+        
+        // More specific error messages
+        let errorMessage = "Unable to play audio. Try downloading the MP3 instead.";
+        if (error.name === 'NotAllowedError') {
+          errorMessage = "Browser blocked audio playback. Try clicking the play button again or use the download option.";
+        } else if (error.name === 'NotSupportedError') {
+          errorMessage = "Audio format not supported by your browser. Please download the MP3 file.";
+        }
+        
         toast({
           title: "Playback Error",
-          description: "Unable to play audio. Try downloading the MP3 instead.",
+          description: errorMessage,
           variant: "destructive",
         });
       }
@@ -339,6 +370,10 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
                         <Download className="h-5 w-5 mr-2" />
                         Download MP3
                       </Button>
+                    </div>
+                    
+                    <div className="text-xs text-gray-500 mb-2">
+                      If audio won't play, your browser may have blocked autoplay. Try clicking the play button on the audio controls below.
                     </div>
                     
                     <audio 
