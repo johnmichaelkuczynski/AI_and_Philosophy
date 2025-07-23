@@ -205,7 +205,7 @@ export default function LivingBook() {
 
   const getFullDocumentText = () => {
     return bookContent.sections
-      .map((section: any) => section.content)
+      .map((section) => section.content)
       .join('\n\n');
   };
 

@@ -5,30 +5,32 @@ import { bookContent as paperContent } from "@shared/book-content";
 const createTableOfContents = () => {
   const tableOfContents: Array<{ id: string; title: string; level: number }> = [];
   
-  paperContent.sections.forEach((section) => {
-    // Extract only main numbered sections (1.0, 2.0, 3.0, etc.) from the content
-    const lines = section.content.split('\n');
-    
-    lines.forEach((line, lineIndex) => {
-      const trimmedLine = line.trim();
-      // Match patterns like "1.0 Title", "2.0 Title", etc. (only main sections, not subsections)
-      const match = trimmedLine.match(/^(\d+\.0)\s+(.+)$/);
-      
-      if (match) {
-        const [, number, title] = match;
-        
-        // Create a unique ID based on the section number
-        const numberId = `section-${number.replace(/\./g, '-')}`;
-        
-        // Only add if title is substantial (not just a few words)
-        if (title.length > 5) {
-          tableOfContents.push({
-            id: numberId,
-            title: `${number} ${title}`,
-            level: 0 // All main sections at same level
-          });
-        }
-      }
+  // Add an overview/intro section
+  tableOfContents.push({
+    id: 'abstract-overview',
+    title: 'Abstract & Overview',
+    level: 0
+  });
+
+  // Create main navigation items based on the structure of AI and Philosophy
+  const mainSections = [
+    { id: 'part-1', title: 'Part 1. The Fundamental Inadequacy of Classical Logical Systems' },
+    { id: 'part-2', title: 'Part 2. System L: A New Approach to Logic' },
+    { id: 'part-3', title: 'Part 3. System L in Practice: Three Key Examples' },
+    { id: 'part-4', title: 'Part 4. Discovery and Justification in System L' },
+    { id: 'part-5', title: 'Part 5. System L and the Challenge of Psychologism' },
+    { id: 'part-6', title: 'Part 6. Formal Implementation Structures' },
+    { id: 'part-7', title: 'Part 7. The Historical Evolution of Logical Systems' },
+    { id: 'induction-paper', title: 'How AI Falsifies the Enumerative Model of Induction' },
+    { id: 'popper-paper', title: 'How AI Falsifies Popper\'s Theory of Scientific Discovery' },
+    { id: 'references', title: 'References' }
+  ];
+
+  mainSections.forEach(section => {
+    tableOfContents.push({
+      id: section.id,
+      title: section.title,
+      level: 0
     });
   });
   
