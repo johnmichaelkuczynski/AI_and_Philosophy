@@ -1,10 +1,12 @@
 import { Button } from "@/components/ui/button";
+import { X } from "lucide-react";
 
 interface MathPaletteProps {
   onInsert: (latex: string) => void;
+  onClose?: () => void;
 }
 
-export default function MathPalette({ onInsert }: MathPaletteProps) {
+export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
   const mathSymbols = [
     // Basic operations
     { latex: '\\frac{a}{b}', display: 'Fraction', category: 'basic' },
@@ -84,8 +86,22 @@ export default function MathPalette({ onInsert }: MathPaletteProps) {
   ];
 
   return (
-    <div className="space-y-4">
-      {categories.map(category => (
+    <div className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-lg max-h-80 overflow-y-auto">
+      {onClose && (
+        <div className="flex justify-between items-center mb-3">
+          <h3 className="text-sm font-medium">Math Symbols</h3>
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onClose}
+            className="h-6 w-6 p-0"
+          >
+            <X className="h-4 w-4" />
+          </Button>
+        </div>
+      )}
+      <div className="space-y-4">
+        {categories.map(category => (
         <div key={category.id}>
           <h4 className="text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
             {category.name}
@@ -107,7 +123,8 @@ export default function MathPalette({ onInsert }: MathPaletteProps) {
               ))}
           </div>
         </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
