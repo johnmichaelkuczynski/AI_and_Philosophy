@@ -1,3 +1,11 @@
+import { BookContent } from "./schema";
+
+export const getFullDocumentContent = (): string => {
+  return bookContent.sections
+    .map((section) => section.content)
+    .join('\n\n');
+};
+
 export const bookContent: BookContent = {
   title: "Our Knowledge of the External World",
   author: "Bertrand Russell",
