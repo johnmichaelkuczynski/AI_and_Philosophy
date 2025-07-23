@@ -1,810 +1,3869 @@
-import type { BookContent } from "./schema";
-
 export const bookContent: BookContent = {
-  title: "Empiricism and Its Limits",
+  title: "AI and Philosophy",
   author: "J.-M. Kuczynski",
   sections: [
     {
       id: "section-1",
       title: "Section 1",
-      content: `1.0 Empiricism vs. rationalism
+      content: `AI Logic vs. Classical Logic: Discovery vs. Formalization
 
-We obviously acquire a great deal of knowledge through “sense- perception” (i.e., through sight, hearing, touch, and so forth). According to a doctrine known as “empiricism,” all knowledge is derived from sense- perception.
+Abstract: This paper argues that classical logic fundamentally fails as a tool for reasoning because it requires more intelligence to recognize that an inference instantiates a logical law than to recognize the validity of the inference directly. Drawing on evidence from artiﬁcial intelligence systems, particularly large language models, we propose an alternative "System L" that better captures how both human and artiﬁcial minds actually reason. This system emphasizes pattern recognition, meta-reasoning templates, and defeasible inference rather than explicit rule application, suggesting a fundamental reconceptualization of logic's nature and purpose.
 
-According to a view known as “rationalism,” some knowledge is acquired entirely through the use of one’s ability to reason.
+Part 1. The Fundamental Inadequacy of Classical Logical Systems
 
-Rationalists almost never hold that no knowledge is acquired through sense-perception. They hold only that reason, as opposed to sense-perception, is the vehicle through which some knowledge is acquired.
+Logic, in its traditional conception, is supposed to tell us how to reason. Yet a careful examination reveals that it fails to fulﬁll this fundamental aim (Stenning & Van Lambalgen, 2008). This failure isn't merely a matter of technical limitations that could be overcome through reﬁnement or extension of classical methods. Rather, it reﬂects fundamental inadequacies in how classical logic conceives of reasoning itself.
 
-Rationalists typically hold that knowledge acquired in this way is very important—it isn’t trivial.
+Classical logic operates by explicitly stating laws that validate inferences we already know to be valid. In doing so, it creates a purely formal system that, paradoxically, cannot help us reason. The fundamental problem is this: More intelligence is required to recognize that a given inference is an instance of some law of logic than is needed to recognize the validity of that inference directly. In fact, recognizing an inference's validity is a precondition for knowing that there exists some law of logic that validates it.
 
-Some hold the view that there is knowledge that is acquired neither through the senses nor through reason. I don’t wish to dismiss this view. Maybe it’s correct. But there is an apparent problem with it. Any case of knowledge is a case of justified true belief. Given a belief that isn’t acquired through the senses or through reasoning, the question arises: what could possibly justify it? And there’s no obvious answer.
+Consider the classic syllogism: "If all philosophers are mortal, and Socrates is a philosopher, then Socrates is mortal." To formalize this in classical logic, we must ﬁrst recognize that it instantiates a valid pattern of syllogistic reasoning. But this recognition requires more intelligence than simply grasping the validity of the inference directly. Someone who can't see that Socrates must be mortal given these premises cannot possibly beneﬁt from being told that this inference is validated by the law of syllogistic reasoning. Understanding that the law validates this inference requires both ﬁrst-order knowledge (recognizing the inference's validity) and second-order knowledge (understanding why it's valid). The formal system thus demands more intellectual work than direct reasoning, not less.
 
-In any case, in this short work, it will be assumed, if only to simplify exposition, that the only viable sources of knowledge are reason and the senses and therefore that the only viable options for epistemologists are rationalism and empiricism. But I wish to stress that I am genuinely open on the question of whether there is non-perceptual, non-rational knowledge. (I’m inclined to think that there is.)
+When this fundamental inadequacy became apparent, logicians attempted to redeﬁne their project. Logic, they argued, wasn't meant to help us reason but rather to reveal the foundations of mathematics (Russell & Whitehead, 1910/1962). Mathematical truths were reconceived as condensed logical truths, with logic purportedly both justifying and generating mathematical knowledge.
 
-Those who believe that there exist non-spatiotemporal entities are necessarily rationalists. Give or take a few nuances, empiricism is the view that you don’t know it if you don’t see it. We see property-instances, but not properties themselves. Therefore, empiricists either deny the existence of properties themselves or they hold that properties are identical spatiotemporal entities. Those who take the latter view are forced to view properties as being composed of their own instances; so the property of being wet is identical with some object composed of all wet things, or some such. Therefore, empiricists don’t believe in uninstantiated properties. Therefore, anyone who does believe in such properties, or who believes that properties are not spatiotemporal entities, is a rationalist.
+This pivot failed on multiple levels. First, Gödel (1931) demonstrated that not even arithmetic is recursively deﬁnable, making the reduction of mathematics to logic impossible in principle. More fundamentally, the pivot rested on a misunderstanding of logic's relationship to knowledge. If we already know that x follows from y, we can construct a logic that validates this inference. But if we don't already know it, we won't know to look for such a validation. Logic organizes existing knowledge about what entails what; it cannot generate new knowledge about entailment relationships.
 
-Those who believe that properties are non-spatiotemporal are Platonists. Therefore Platonists are rationalists. A Platonic metaphysics requires a rationalist epistemology. Plato himself accepted a very extreme form of rationalism.
+To understand why classical logic fails as a reasoning tool, we must distinguish between two types of inferential challenges:
 
-Being one that has deep roots in common sense, empiricism is a very old doctrine. But empiricism was first rigorously developed by John Locke
+Performance-Demanding Inferences: These are difficult because they strain our computational or memory resources. For instance, checking whether a speciﬁc proposition is consistent with a million other propositions is hard not because it requires insight, but because it requires processing a vast amount of information.
 
-(1632–1704), George Berkeley (1685–1753), and David Hume (1711–1776). The doctrines put forth by these authors form the basis of modern philosophy. Hume’s beliefs about causality and inductive inference are outgrowths of his empiricism. These views are examined in Causality, by the present author.
+Competence-Demanding Inferences: These require genuine insight rather than mere computational power. Consider the question: "Does the capacity for abstract thought necessarily entail the capacity for self-deception?" The difficulty here lies not in processing volume but in understanding deep conceptual relationships.
 
-Berkeley’s belief that objects are identical with our perceptions of them is an outgrowth of his empiricism. Berkeley’s ingenious arguments for this outrageous doctrine are examined later in this book.
+Classical logic can assist with performance-demanding inferences (though often inefficiently). But it offers no help with competence-demanding inferences - the very kind that most require logical assistance. This limitation isn't accidental; it's inherent in classical logic's fundamental nature as a system of formalization rather than discovery.
 
-John Locke’s plausible position that universals are “the workmanship of the understanding”—that we create them, so as to make sense of the world— is a derivative of his empiricism. That doctrine is examined in the present work.
+Part 2. System L: A New Approach to Logic
 
-The first great rationalist was Plato (428 B.C.–348 B.C.). Other rationalists are: Augustine (354–430), Descartes (1596–1650), Leibniz (1646–1716), and Gottlob Frege (1848–1925).
+These considerations point to the need for a radically different kind of logical system - one that actually helps us reason rather than merely cataloging known- valid inferences (Turing, 1950). Such a system already exists, embodied in certain forms of artiﬁcial intelligence. This system, which we call System L, represents a decisive break from classical logical frameworks.
 
-The first great empiricist was Aristotle (384 B.C.–322 B.C). Other empiricists are J.S. Mill (1806–1873), Rudolph Carnap (1891–1970), and
+System L's key innovation lies in its approach to competence-demanding inferences - those requiring genuine insight rather than mere computational power. It achieves this through three core mechanisms:
 
-W.V.O. Quine (1908–2000).
+First, it employs a semantic network that represents concepts not as atomic symbols but as nodes in a vast web of relationships. These relationships capture not just formal logical connections but also probabilistic associations, causal links, and analogical mappings (Simon, 1996). For example, when considering whether "x is sapient" entails "x is at least sometimes conscious," System L doesn't just apply formal rules of inference. Instead, it traverses a network of related concepts: sapience implies information processing, information processing requires state changes, state changes in cognitive systems imply different levels of awareness, and consciousness is a form of awareness. This chain of associations, while not deductively certain, provides strong support for the entailment.
 
-In this monograph, we will find that empiricism is not in its strictest form a defensible doctrine and that, consequently, at least some knowledge has a non-perceptual basis.
+Second, it utilizes "meta-reasoning patterns" - higher-order templates for generating new inferences that go beyond simple deductive rules. Consider the question: "Does the capacity for abstract thought imply the capacity for self-
 
-There are, as we will see, two important corollaries. First, many commonsense-based views about the internal (psychological) and external (physical) worlds must be jettisoned. Second, sober scientific methodology actually demands an acceptance of principles that would strike common sense as decidedly unscientific. We will see that many concepts that cannot be adequately understood along strictly empiricist lines can nonetheless be correctly understood only in terms of what empiricism has to say about them.
+deception?" A human reasoner might struggle with this directly. System L, however, can apply the meta-pattern: "If capability X requires mechanism Y, and mechanism Y can malfunction in way Z, then X implies the potential for Z-type malfunctions." In this case: abstract thought requires self-modeling, self-modeling can be inaccurate, therefore abstract thought implies the potential for self-deception.
 
-2.0 The particularist nature of sense-perception and the need for universals
+Third, it incorporates defeasible reasoning, allowing it to make provisional inferences that can later be revised in light of new information. For instance, when evaluating "Does emotional intelligence require the capacity for empathy?", System L might initially infer yes based on typical cases, but then revise this upon considering edge cases like highly functioning individuals with autism who display emotional intelligence through learned rules rather than empathy. This better mirrors actual human reasoning while providing more practical utility than classical logic's requirement for absolute certainty.
 
-Sense-perception discloses only particulars to us—particular objects having particular property-instances. But we understand and describe the
+Part 3. System L in Practice: Three Key Examples
 
-world in terms of categories or, as they are sometimes called, “universals.” These can be thought of as natures, essences, or “ways of being,” that, although exemplified by the particulars that we encounter in sense-perception, are not themselves to be sense-perceived, and, though they presumably exist, do not exist in space-time.
+To better understand how System L functions, let us examine three cases where it generates non-obvious inferences in different domains.
 
-Because they are non-spatiotemporal, those of an empiricist mindset regard universals with extreme suspicion. In fact, empiricism is, nearly enough, the denial that such things exist. Why? The empiricists say: what we can legitimately believe is what we can sense-perceive or know on the basis of extremely conservative inferences on the basis of what we can sense- perceive.
+Example 1: Mathematical Reasoning
 
-The problem is that there is no way to understand the world except in terms of universals. To understand things is to know how, in virtue of having such and such characteristics (i.e., in virtue of falling under such and such universals), they are subject to thus and such principles or laws. “Why did Max steal the money? Because Max is greedy and amoral and he believed it to be to his strategic advantage to steal the money.” Max’s behavior is explained by showing how, given the operative conditions, his having those characteristics makes it inevitable that he will act in that way. This explanation presupposes the existence of many different universals. (Among them are those denoted by the terms “greed,” “amorality,” “money,” and “theft.”) This explanation is not unique in this respect: all explanations presuppose the existence of universals. The very idea of an explanation that didn’t do so is an incoherent one.
+Consider the following question: Given that n is a positive integer, does the equation n² + n + 41 always yield a prime number? A human reasoner might test several cases and, ﬁnding that they all yield primes, be tempted to conclude the pattern holds.
 
-Universals are outside of space-time. For this reason, they cannot have effects on anything. (Causal relations hold only among spatiotemporal entities.) One cannot sense-perceive an object without being affected by it. (It is only because your ocular surfaces are disturbed by light-rays bouncing off of the page in front of you that you can see it.) It follows that universals cannot be sense-perceived. It also follows that no evidence of them can be sense-perceived. This is because x is evidence of y only if x and y are causally interconnected in such a way that, given x’s existence, y’s may reasonably be assumed. (Smoke is evidence of fire because smoke and fire are causally connected in such a way that, given the presence of smoke, the presence of fire may be inferred.) It is therefore impossible as a matter of logic to find any observational basis for the existence of universals. This
+System L approaches this differently. Rather than testing individual cases, it:
 
-means that, if empiricism is correct, we cannot possibly have any good reason to posit the existence of universals. Given how endemic universals are to thought, language, and explanation, the right move is to reject empiricism.
+Recognizes that quadratic expressions grow faster than linear ones
 
-2.1 The empiricist response to these problems
-
-Empiricists have responded by saying that, although instances of universals obviously exist, universals per se do not. (Remember that, in this context, “universal” is synonymous with “property.”)
-
-The problem with this view is that, as previously noted, every sentence and every thought demands the existence of at least one universal.`
+Observes that n² + n represents a factored form of n(n + 1)`
     },
     {
       id: "section-2",
       title: "Section 2",
-      content: `Also, some basic logic shows that universals exist. Consider the following inference: “Bob and Ted are both human; therefore, there is some characteristic that they have in common.” That is a valid inference; and the conclusion affirms the existence of a universal. (“Characteristic” is synonymous with “universal.”)
+      content: `Notes that when n = 40, the equation becomes 40(41) + 41
 
-Finally, many statements straightforwardly presuppose or affirm the existence of universals; and were it not for statements of this kind, many obvious truths couldn’t be expressed. Consider the following statements:
+Derives that this equals 41(40 + 1) = 41 × 41
 
-Hitler and Stalin had a lot in common;
+Concludes that the 41st term is composite, providing a counterexample
 
-Smith has what it takes to be a great pianist, but he doesn’t have what it takes to be a great composer;
+What's notable here is that System L doesn't arrive at this through brute-force calculation or pattern matching, but through a form of guided insight about the structure of the expression itself.
 
-Even though Smith is different from Jones, that has nothing to do with the fact that they don’t like each other.
+Example 2: Conceptual Analysis
 
-The meanings of these sentences are, respectively:
+Consider the question: "Is it possible for a being to be rational without being capable of error?" Traditional logic might struggle to establish the modal status of this statement deﬁnitively.
 
-(i*) There are many properties such that, given any one of them, Hitler had it and so did Stalin;
+System L approaches it through the following steps:
 
-(ii*) There are properties such that, if one has them, one is a great pianist and such that, moreover, Smith has them; and there are
+Analyzes the concept of rationality as involving the evaluation of beliefs and arguments
 
-properties such that, if one lacks them, one isn’t a great composer and such that, moreover, Smith lacks them;
+Notes that evaluation requires discrimination between valid and invalid reasoning
 
-(iii*) There are properties such that Smith has them and Jones does not, but this fact isn’t responsible for the fact that they don’t like each other.
+Recognizes that the ability to discriminate between A and B requires the ability to recognize both A and B
 
-–(iii) cannot be translated into statements that don’t presuppose or affirm the existence of properties. So it isn’t really an option to hold that properties don’t exist.
+Concludes that the capacity for error is not just contingently but necessarily connected to rationality
 
-As soon as one grants that anything resembles anything, one must grant that universals exist independently of thought. For two objects to be similar in some respect is for there to exist some property that they both have. For two objects to have the same shape is for there to exist some morphological property such that each object is an instance of that property. It’s obviously possible for two objects to have the same shape in a world devoid of sentient beings. Therefore, there exist properties in worlds where there are no sentient beings. Therefore, properties aren’t created by such beings and aren’t otherwise dependent on them.
+This establishes not just that rational beings can make errors, but that the very possibility of rationality requires the possibility of error - a necessary truth discovered through conceptual analysis.
 
-Properties are identical with categories. For x to fall into a given category is for x to have a given property. (For x to fall into the category of round things is for x to have the property of being round.) Given that properties exist independently of thought, the same is true of categories. Thus, contrary to what some empiricists (e.g., Locke) say, categories are not devices that human beings created in order to expedite thought.
+Example 3: Empirical Reasoning
 
-It is easy to find independent corroboration for this view. Let each of x and y be a pint of pure, clean glacial water, and let z be a pint of gasoline. The chef or chemist or auto mechanic who chooses to co-categorize x and z, as opposed to x and y, is in for some very unpleasant surprises. Why? Because his categories don’t cut “nature at the joints,” to use Francis Bacon’s expression. In other words, there is some relevant property that x and y have in common that x and z don’t have in common, and this person’s system of categories embodies an ignorance of that fact.
+Consider a dataset showing respiratory illness rates spiking every winter, with spike magnitudes varying dramatically year to year (20% to 200%). Traditional statistical approaches might simply describe this variation without explaining it.
 
-Non-perceptual knowledge a prerequisite for perceptual knowledge
+System L, however:
 
-It’s not as though tables, rocks, trees, etc., create little images of themselves that they deposit in our hitherto empty crania. Our minds have to supply the “paint,” so to speak, with which our mental representations of those objects are painted.
+Notes that winter respiratory illnesses are typically viral
 
-In fact, our minds must supply everything. External objects don’t supply our minds with anything. All they do is tell our minds when to deploy what is already in them. External objects don’t stock our minds; they activate what’s already in them. A rock will never experience an image. It doesn’t matter how many light beams you fire at it. There’s nothing in it to be brought forth; there are, so to speak, no images in there to begin with. For similar reasons, the acoustical disturbances that, in a human, would lead to knowledge of English or of philosophical principles will have no comparable effect on a rock. Thoughts are taught by being elicited, not by being deposited. This is the most fundamental problem with empiricism.
+Recognizes that viral spread follows exponential patterns
 
-A precondition for sense-perceiving anything is that we be able to represent it as having a location (relative to us) in space and time, that we be able to represent it as having a certain shape, state of motion, color, etc. Although we learn a great deal through perception, what we don’t learn through it are the concepts—space, time, motion, shape, color, etc.—out of which sense-perceptions are constructed. So those things, and all that having them involves, must be in the mind prior to sense-perception, as a necessary precondition for it.
+Considers that small variations in initial conditions lead to large variations in exponential growth
 
-These considerations expose what I believe to be the deepest confusion of which empiricism is guilty. Empiricists fail to distinguish between two very different roles that sense-perceptions can have: they can have a triggering role and they can also have an information-transmitting role.
+Hypothesizes that varying magnitudes might be explained by differences in early-season transmission rates
 
-Sense-perception as transmitter of information about the external world
+Suggests that tracking early-season transmission rates could predict spike magnitudes
 
-You see a dog. On that basis you have the belief that there is a nearby dog. Here your eyes transmitted information to you about the external world. They “told” you, so to speak, that there was a dog in a certain place. Your could not possibly have learned this fact through pure logic-chopping or conceptual analysis. You could learn it only through the senses (either by
+The key insight here is that System L doesn't just ﬁnd correlations - it constructs causal hypotheses that explain both the regular pattern and its variations.
 
-seeing the dog or by sense-perceiving some other sort of evidence of the dog). In this context, then, information about the external world is being transmitted to you through your senses. Your senses (specifically, your sense of sight) is thus functioning in what we might call an “information transmitting” capacity.
+Part 4. Discovery and Justiﬁcation in System L
 
-Sense-perception as cognitive trigger
+A potential objection immediately presents itself: System L frequently employs inductive and analogical reasoning to solve problems traditionally viewed as purely deductive. Isn't it fallacious to use inherently uncertain methods to establish conclusions that require certainty?
 
-Sense-perceptions have a triggering role when they provide the recipient with new information not by telling him something about the external world, but by activating or “triggering” some already existing cognitive faculty.
+This objection misunderstands L's operational structure. L maintains a crucial distinction between discovery procedures and veriﬁcation procedures. While it uses inductive methods to discover solutions, it employs deductive methods to verify them when working in deductive domains (Reichenbach, 1938).
 
-You are in a geometry class. The teacher draws something that is supposed to represent a triangle but only vaguely looks like one. He draws various lines through it, around it, etc. And from these diagrams you learn various facts about triangles.
+Consider how mathematicians actually work. They rarely proceed by pure deduction, instead:
 
-What did you actually see? What did your eyes show you? A triangle? No
+Noticing patterns in speciﬁc cases
 
-—only a few uneven lines that formed something that vaguely looked like a triangle. How did your seeing this non-triangle get you to know that, for example, the area of a triangle is 1/2 base times height? Since you didn’t see any triangles, you didn’t see any triangles’ height, base, or area. The things you saw were symbols for things that had to be supplied to you by something other than your senses—that had to be supplied to you by your intellect.
+Drawing analogies to similar problems
 
-This is not to say that the diagram was useless. Plainly it was not. It may be that, but for seeing it, you wouldn’t have learned anything about triangles. But your seeing the diagram led to your knowing those truths about triangles not because any triangle, or any fact about triangles, was any part of the information imparted to you by your perception, but rather by triggering or activating certain conceptual faculties of yours. In this context, your senses are (to the extent that you are learning actual geometrical truths as opposed to mathematically irrelevant facts about the blackboard, chalk-marks, etc.) providing you with knowledge by getting you to acquire knowledge in some non-sensory way, viz. by getting you to grasp, and analyze relations among, concepts.
+Following intuitions about promising paths
 
-The proof that your visual perception of the diagram had only a
+Making educated guesses about what might work
 
-triggering role, and that it did not itself contain any information relating to what you learned, is that, if you were to forget ever having seen that diagram`
+None of these are deductive processes, yet they're essential to mathematical discovery. The mathematician's insight about how to prove a theorem often comes through pattern recognition or analogy. But crucially, this insight isn't itself the proof
+
+- it's a guide to where the proof might be found.
+
+This methodology aligns with Reichenbach's distinction between the "context of discovery" and the "context of justiﬁcation." The context of discovery encompasses the processes by which we generate hypotheses and ﬁnd potential solutions, involving intuition, analogy, and pattern recognition. The context of justiﬁcation concerns how we verify these discoveries, requiring deductive rigor in deductive domains.
+
+Consider again L's treatment of n² + n + 41. L uses pattern recognition to identify n = 40 as a promising case to examine. But L's conclusion that this expression is not always prime doesn't rest on how it found this case. The conclusion rests entirely on the deductive proof that when n = 40, the expression equals 41 × 41. The pattern recognition served only to direct L's attention to a relevant case.
+
+Part 5. System L and the Challenge of Psychologism
+
+Another serious objection must be addressed: doesn't our description of System L commit the fallacy of psychologism - deriving normative principles of reasoning from descriptive facts about how humans actually reason?
+
+This objection fundamentally misunderstands our argument. We are not
+
+claiming that L's methods are valid because they resemble human reasoning. Rather, our reference to human mathematical practice serves to demonstrate the coherence and possibility of maintaining a strict separation between methods of discovery and methods of justiﬁcation.
+
+The mathematician's practice doesn't justify this separation - it merely illustrates it. The justiﬁcation comes from the fact that the methods of discovery (whether human or mechanical) never themselves establish the truth of conclusions in deductive domains. They only suggest hypotheses that must then be veriﬁed through independent deductive procedures.
+
+To make this distinction clearer, consider the difference between:
+
+"Mathematicians use intuition to ﬁnd proofs, therefore intuition is a valid way to prove things."
+
+"A system can use any search method it likes to ﬁnd potential proofs, as
+
+long as it independently veriﬁes them through deductive procedures."
+
+The ﬁrst statement commits the fallacy of psychologism. The second - which describes L's approach - does not.
+
+This points to a deeper insight: the real error of psychologism isn't the use of psychological or empirical insights in reasoning. The error is treating such insights as justiﬁcations rather than as tools of discovery. L never makes this error. It maintains a strict distinction between its search procedures (which can use any methods that prove helpful) and its veriﬁcation procedures (which must meet the standards of deductive rigor when working in deductive domains).
+
+Part 6. Formal Implementation Structures
+
+The principles of System L can be given precise mathematical deﬁnition. Let
+
+us formalize the key concepts:
+
+Deﬁnition 1: Search Space
+
+Let Ω be the space of all possible solutions to a given problem P. Deﬁne a metric d on Ω measuring the "distance" between potential solutions. For mathematical problems, this could be based on structural similarity of proofs. For empirical problems, it could measure similarity of explanatory mechanisms.
+
+Deﬁnition 2: Protocol
+
+A protocol is a tuple (S, R, T) where:
+
+S is a sequence of functions s₁, s₂, ..., sₙ where each sᵢ: Ω → 2^Ω
+
+R is a relation R ⊆ Ω × Ω deﬁning reachability between solutions
+
+T is a termination condition T: Ω → {0,1} Deﬁnition 3: Valid Protocol
+
+A protocol (S, R, T) is valid for problem P if:
+
+∀x,y ∈ Ω: if y ∈ sᵢ(x) for any sᵢ, then (x,y) ∈ R
+
+If x* is the true solution to P, then ∃ sequence x₁,...,xₙ where:
+
+x₁ is reachable from any starting point
+
+(xᵢ,xᵢ₊₁) ∈ R for all i
+
+- xₙ = x*
+
+T(x) = 1 if and only if x is a valid solution to P
+
+Deﬁnition 4: Human-Implementable Protocol
+
+A protocol π is human-implementable if there exists a valid implementation I
+
+= (M, F) where:
+
+|M| ≤ k (where k is human working memory capacity)
+
+F can be computed using only basic operations
+
+The implementation mapping can be computed mentally
+
+These formal deﬁnitions allow us to prove theorems about protocols and analyze their efficiency and correctness. Most importantly, they show that "human implementation" of L has a rigorous mathematical meaning: it refers to protocols that satisfy speciﬁc formal constraints while maintaining provable validity properties.
+
+Part 7. The Historical Evolution of Logical Systems
+
+A fundamental insight emerges when we examine the relationship between different types of logic and different types of information processing systems:
+
+Classical Logic and Classical Computing:
+
+Classical logic is characterized by:
+
+Explicit rules of inference
+
+Step-by-step deduction`
     },
     {
       id: "section-3",
       title: "Section 3",
-      content: `3.0 The distinction between triggering and information-transmitting roles of sense-perception
+      content: `Binary truth values
 
-—were to forget what it looked like, who drew it, where you saw, or even that you saw it—it would have no effect on the geometrical truths that you learned that day. The reason is that those geometrical truths (e.g., area of a triangles = bh/2) were simply not part of the content of what your senses were telling you.
+Context-independence
 
-By contrast, if you forget ever seeing the dog (described in the last section), you will forget the information that, on that occasion, your senses led you to have. The reason is that, in that context, your senses weren’t serving the purpose of jogging your ability to acquire knowledge in some non-sensory way (viz. through rational insight) but were themselves the bearers of the information learned.
+Compositional semantics
 
-An anti-empiricist consequence of the distinction between triggering and information transmitting
+These properties match classical computing because:
 
-According to strict empiricists, everything that is learned, including purely logical principles, is learned through sense-perception. When this appears to happen, it’s because sense-perception is simply “turning on” some non-sensory mode of knowledge acquisition. “Truths of reason,” as Hume called them, aren’t learned through sense-perception, even though sense- perception may awaken the non-sensory faculty through which we do become aware of them.
+Programs need explicit instructions
 
-Some empiricists are aware of this objection, and they generally deal with it by saying one of two things:
+Computation proceeds step-by-step
 
-Truths of reason really are truths about the irregular figures on blackboards, that truths of arithmetic really are truths about what happens when apples are put on top of other apples, etc.
+Binary operations are fundamental
 
-The so-called “truths of reason” are just linguistic or typographical conventions. “1+1=2” is an empty, purely definitional truth. “2” is defined as “1 + 1,” and “3” is defined as “1 + 2.” Every other fact about mathematics can be reduced to definitions, linguistic
+Programs should work independently of context
 
-conventions; and all of mathematics turns out to be typographical. (As a matter of typography, you can replace “1 + 1” with “2,” just as you can replace “five” with “5.”) And all the so-called “truths of reason” that lie outside of mathematics are thought to be explained in the same way.
+Complex operations are built from simple ones System L and AI:
 
-Why (1) is wrong
+System L is characterized by:
 
-Your knowledge that 113 + 876 = 989 isn’t empirical; you didn’t see 113 pears being counted, then see 876 pineapples being counted, and then see the whole lot be counted. (And even if you did have such an experience in connection with those particular numbers, there are many other pairs of numbers whose sums—not to mention quotients, products, differences, etc.— you know, or could readily figure out, but in connection with which you’ve never seen anything like the situation just described.) Your knowledge of arithmetical truths is based on a grasp of non-empirical principles. Even if (what I think is necessarily false) you learned that 1 + 1 = 2 from watching one thing be put on top of another, you still would not, on that basis alone, have any way of generalizing that knowledge—of inferring the other mathematical truths you know. To make the needed inferences, you’d need access to rules of inference that you couldn’t possibly know about if your knowledge were strictly sense-based.
+Flexible search strategies
 
-Another reason why (1) is wrong: Even one’s knowledge that 1 + 1 = 2 isn’t known empirically. As David Hume made clear, observation tells you how things are, not how they should be. It reveals facts, not norms. But one’s knowledge that 1 + 1 = 2 has normative force. If two people enter what you thought was an empty house, and three people leave, you don’t reconsider your belief that 1 + 1 = 2. You take that belief as fixed and, in light of it, reconsider your belief that the house was in fact empty. If it turned out that, according to a certain scale, rocks R and R* had a collective weight of more than 2 pounds, even though you previously thought that each weight no more than 1 pound, you’d take your belief that 1 + 1 = 2 as fixed, and would revise some other belief of yours (e.g., your views concerning the rocks’ individual weights or the accuracy of the scale or possibly even the laws of physics).[1] We interpret observations in light of the principle that 1 + 1 = 2, not vice versa.
+Pattern-based reasoning
 
-Why (2) is wrong
+Degrees of plausibility
 
-Conventions are indeed arbitrary. But whether the conventions one adopts are consistent with one another is not itself a matter of convention. It’s a matter of convention that “1” denotes 1, that “+” denotes addition, and it may even be strictly a matter of convention (though I think not: see below) that “2” refers to the same number as “1 + 1.” But once these conventions have been laid down—once convention has fixed what “1,” “+,” “=,” “3,” etc. mean—various facts that are not among those conventions follow. For example, given our convention of referring to “1” as 1, to “+,” as plus, etc. it
+Context-sensitivity
 
-follows that there is no pair of whole numbers p and q such that (p/q)[2] = 2 (in other words, 2 has no rational square root). But it’s not a matter of convention that “2 has no rational square root” is true. It is a non- conventional consequence of our conventions. (Nor—to make a different point—is it a matter of convention that what is meant by that sentence is true. The fact that 2 has no rational square root isn’t a consequence of our conventions; it has nothing to do with conventions, as we’ll discuss in a moment.) So even though our conventions don’t directly say anything about the permissibility of the following sentence—”there is a pair of whole
+Holistic processing
 
-numbers p/q such that (p/q)2”—those conventions prohibit us from adding that sentence to those same conventions. Were we to do so, our conventions would be inconsistent. In general, not all truths of reason (or any, actually, as well now see) can be conventionalized, since consistency among conventions is not itself a matter of convention.
+These properties align with AI systems because:
 
-Another reason why (2) is wrong
+AI requires efficient search through vast spaces
 
-Also, we have to distinguish sentences from the things they express. For argument’s sake, suppose that “2” is defined as “1 + 1,” and suppose that “=” is defined in the normal way. In that case, the sentence “1 + 1 = 2” will indeed be a matter of definition. But that leaves it completely open which truth that sentence expresses. For suppose that, as a matter of convention, “1” referred to 8, and “1 + 1” referred to “7 + 1.” Or suppose that as a matter of convention, “1 + 1” referred to Superman and “2” also referred to Superman. In each of those cases, the sentence “1 + 1 = 2” would be true by convention, but each would express a truth very different from the one actually expressed
+Pattern recognition is fundamental to AI
 
-by “1 + 1 = 2.” The truth actually expressed by that sentence concerns the number one—not Superman, not the number eight—and it says of it that, when added to itself, the result is two—not Superman, not eight.
+AI deals with uncertainty and probability
 
-Could “1 + 1 = 2” express that very truth—the one just described—and be false? No. If a sentence affirms that one and one make two, then—because of facts about one and two and addition and equality—it’s going to be true. So what makes “1 + 1 = 2” true isn’t convention, and is instead non- conventional facts about numbers. To be sure, conventions are involved: it is a matter of convention that “1” refers to one, “+” refers to addition, etc. And it follows from those conventions that “1 + 1 = 2” says that one, added to itself, yields two. But it’s a matter of mathematical, non-conventional fact that one plus one equals two.
+Context is crucial for AI understanding
 
-4.0 Why pre-perceptual and, therefore, non-empirical knowledge is a prerequisite for empirical knowledge`
+AI processes information holistically This reveals a historical progression:
+
+Ancient Logic (Aristotle):
+
+Suited to systematic human reasoning
+
+Based on categorical relationships
+
+Focused on natural language arguments
+
+Modern Mathematical Logic:
+
+Suited to mechanical computation
+
+Based on mathematical functions
+
+Focused on formal languages
+
+L-type Systems:
+
+Suited to artiﬁcial intelligence
+
+Based on pattern recognition and search
+
+Focused on discovery and learning
+
+Each stage represents an adaptation to a different type of information processing:
+
+Stage 1: Human minds (limited working memory, good at categories)
+
+Stage 2: Classical computers (unlimited memory, good at step-by-step operations)
+
+Stage 3: AI systems (massive parallel processing, good at pattern
+
+recognition)
+
+Part 8. The Relationship Between Classical and AI-Based Logic
+
+A potential misconception must be addressed. It might be tempting to view the relationship between classical logic and System L as analogous to that between Newtonian and relativistic physics, where the former represents a limiting case of
+
+the latter. This analogy fails because it obscures a more basic distinction: classical logic and System L serve fundamentally different functions.
+
+Classical logic is essentially a formalization system. Its primary functions are:
+
+Explicitly representing known valid inference patterns
+
+Generating these patterns from minimal rules
+
+Providing formal foundations for mathematics
+
+Creating precise metalanguages for validity
+
+Supporting program veriﬁcation
+
+System L, by contrast, is genuinely an inference engine. Its functions are:
+
+Discovering what follows from what
+
+Generating new insights about relationships
+
+Guiding practical reasoning processes
+
+Finding non-obvious connections
+
+Consider how each approaches the question "Does being a living organism entail having a nervous system?"
+
+Classical Logic's Approach:
+
+Requires prior formalization of concepts
+
+Demands explicit axioms about biology
+
+Could verify a proof if given one
+
+Provides no guidance in ﬁnding the answer System L's Approach:
+
+Directly analyzes conceptual relationships
+
+Generates relevant considerations
+
+Identiﬁes critical cases and counterexamples
+
+Actually helps determine the answer
+
+The distinction between these approaches reveals two important principles for evaluating logical systems:
+
+The Prior Knowledge Principle:
+
+"If using a formal system requires us to already know what we're trying to ﬁnd out, that system fails as a tool of discovery."
+
+The Efficiency Principle:
+
+"If using a formal system to solve a problem is more difficult than solving that problem directly, that system fails as a tool of reasoning."
+
+Classical logic violates both principles because:
+
+Formalization requires understanding implications in advance
+
+Using formal rules is harder than direct reasoning
+
+System L satisﬁes both principles because:
+
+It works with natural concepts and discovers implications
+
+It makes reasoning easier rather than harder Conclusion: The Fundamental Distinctions
+
+Our analysis has revealed several essential differences between classical logic and AI-based logical systems:
+
+Ampliative Power:
+
+AI-logic is inherently ampliative, generating new knowledge
+
+Classical logic is purely transformative, rearranging existing knowledge
+
+This explains why only AI-logic can serve as a genuine discovery tool
+
+Organic Process Modeling:
+
+AI-logic can model counter-entropic processes
+
+Classical logic is limited to entropic processes
+
+This enables AI-logic to handle biological and social complexity
+
+Implementation Structure:
+
+AI-logic uses ﬂexible, parallel processing
+
+Classical logic requires step-by-step manipulation
+
+This makes AI-logic better suited to actual reasoning tasks
+
+Reﬂexivity and Paradox:
+
+AI-logic handles self-reference through probabilistic reasoning
+
+Classical logic falls into paradox or requires type restrictions
+
+This shows AI-logic's greater power in dealing with complex relationships
+
+These distinctions reﬂect fundamentally different approaches to reasoning itself. Classical logic attempts to codify valid inference patterns, while AI-logic actively assists reasoning. This explains both classical logic's historical utility for certain formal purposes and its limitations as a general reasoning tool, while showing why AI-logic represents not just a technical advance but a fundamental reconceptualization of what logical systems can be.
+
+Most importantly, this analysis suggests that the future of logic lies not in more sophisticated rule systems but in systems that better align with and augment natural reasoning processes. The transition from classical to AI-based logic marks not just a technical advancement but a fundamental shift in how we understand the nature and purpose of logical systems.
+
+References
+
+Gödel, K. (1931). Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I. *Monatshefte für Mathematik und Physik*, 38(1), 173-198.
+
+Reichenbach, H. (1938). *Experience and prediction: An analysis of the
+
+foundations and the structure of knowledge*. University of Chicago Press.
+
+Russell, B., & Whitehead, A. N. (1962). *Principia mathematica to *56 (2nd ed.). Cambridge University Press. (Original work published 1910)
+
+Simon, H. A. (1996). *The sciences of the artiﬁcial* (3rd ed.). MIT Press.
+
+Stenning, K., & Van Lambalgen, M. (2008). *Human reasoning and cognitive science*. MIT Press.
+
+Turing, A. M. (1950). Computing machinery and intelligence. *Mind*, 59(236), 433- 460.
+
+How AI Falsiﬁes the Enumerative Model of Induction
+
+Abstract: The operation of modern artiﬁcial intelligence systems provides empirical evidence against the traditional philosophical model of induction as purely enumerative. Examination of how AI actually performs inductive reasoning reveals that successful inference requires integrating statistical data with implicit theoretical frameworks concerning causation, continuity, and natural kinds (Tenenbaum et al., 2011). This aligns with and provides support for an alternative view of induction as inherently explanatory rather than purely enumerative. This case study demonstrates how empirical investigation of AI systems can help arbitrate between competing philosophical theories.
+
+Introduction
+
+The traditional philosophical account of inductive reasoning presents it as fundamentally enumerative: we observe that many X's are Y's, note the absence of contrary cases, and thereby infer that all X's are Y's (Hume, 1748/2007). This model,
+
+despite its dominance in philosophical literature, makes testable predictions about how any system capable of successful inductive inference must operate. The actual architecture and operation of modern AI systems falsiﬁes these predictions while conﬁrming an alternative view of induction as inherently explanatory.
+
+How AI Actually Reasons
+
+Modern AI systems, particularly large language models and neural networks, do not operate through pure enumerative induction (Pearl & Mackenzie, 2018). While they certainly incorporate statistical patterns from training data, their successful inferential processes involve several essential non-statistical components:
+
+Feature Correlation and Causal Networks`
     },
     {
       id: "section-4",
       title: "Section 4",
-      content: `Innate cognitive structures are needed to have sense-perceptions and also to learn from them. Having a sense-perception means having a certain kind of mental representation of an object. Not all mental representations of objects are sense-perceptions. Mental images aren’t, even though they resemble them. Concepts aren’t, and they don’t resemble them. It’s a delicate matter exactly what kinds of representations are perceptual: a necessary condition, certainly, is that they be caused by their objects—your perception of Smith must be caused by Smith (by light bouncing off of him). It also seems necessary that (with certain qualifications) your perception “co-vary,” or be capable of co- varying, in real time with the thing perceived. If you’re looking at Smith, and he moves, you see him move (provided certain conditions are met; e.g., the movement isn’t infinitesimally small). It’s unclear whether there are other conditions that have to be met. (There probably are.)
+      content: `Rather than simply counting occurrences, AI systems develop rich representational networks where properties are understood as parts of interconnected causal systems. When an AI learns that emeralds are green, it simultaneously learns that this color correlates with other physical and chemical properties, creating an implicit causal/explanatory network that inﬂuences predictions.
 
-In any case, perceptions are mental representations. And they represent their objects in four dimensions, and as having various chromatic (color-related), kinematic (movement-related), dynamic (force-related, causal) properties. Unless we take the implausible view that no intelligence is involved in the processes mediating between the somatic disturbances that lead to sense- perceptions, on the one hand, and those sense-perceptions themselves, on the
+Temporal and Contextual Stability
 
-other, none of this would be possible unless your mind, at some level, had some kind of pre-perceptual understanding of what it is for two things to be spatially, dynamically, etc., interrelated. So, in all likelihood, sense-perception presupposes knowledge.
+These systems develop strong biases toward properties that maintain stability across time and context (Lake et al., 2017). They "learn" to be suspicious of properties that would involve discontinuous changes without causal explanation. This is not programmed explicitly but emerges as necessary for successful inference.
 
-4.1 Why non-empirical knowledge is a prerequisite for post-perceptual, inferential knowledge
+Natural Kind Recognition
 
-We couldn’t do very much with the information that sense-perception gave us unless we had non-empirical knowledge. First of all, your senses operate in the present. You are not seeing, touching, etc., whatever you’re not now seeing, touching, etc. At most, you are remembering it. In order to apply what you remember to a current situation, you must see how what you remember bears on your current situation. Let’s take an example that, because it concerns such a pedestrian inference, shows how great the scope of this point is. You remember seeing somebody turn the key in their car and then driving away. You are now in front of a car with a key in it, and you want to drive it. Obviously you can apply what you remember to this situation. Let us suppose that you do so. So you think: “on that occasion, turning the key started the car; so the same thing will happen on this occasion. So, given that I want to start the car, I’ll turn the key.” Sense-perception (plus memory) has shown you that on the first occasion a certain car started after the key in it was turned. And supposing that you turn the key in this car (the one in front of you), sense-perception will show you that another car started after the key in it was turned. But sense-perception did not show you, and could not possibly have shown you, that there was a relationship between these two situations; it could not show you that, because the car in the first situation started after the key was turned, the same would be true of the car in the second.
+AI systems automatically develop representations that cluster properties into "natural kinds." Properties that violate natural kind boundaries end up having lower probability in the model's predictions, reﬂecting an implicit understanding of explanatory coherence that pure enumeration cannot provide.
 
-Your senses apprise you of situations; they thus give you intra situational information. They don’t give you inter situational information. You can’t see or otherwise sense-perceive relations between situations—between an event you saw a week ago and one you’re seeing right now. Thus, any knowledge that you have intersituational relations is partly (though obviously not entirely) non- empirical. Therefore any knowledge of dependence-relations holding between distinct situations is, at least in part, not strictly sense-based. Since it is only by virtue of knowing of such relations that one can know anything other than what
+Hierarchical Pattern Recognition
 
-one’s senses are currently telling one, one can know extremely little if all knowledge is sense-based, and what one can know, one can know only for a fleeting instant.
+Beyond simple statistics, AI systems recognize patterns at multiple levels of abstraction, developing implicit understandings of which properties are more fundamental than others. This creates a bias toward properties that ﬁt into coherent explanatory frameworks.
 
-4.1.2 Why non-empirical knowledge is a prerequisite for post-perceptual, inferential knowledge (continued)
+Why This Falsiﬁes Traditional Enumerative Models
 
-Hume said that there is no legitimate inference from “that car (the one I saw two days ago) started when the key was turned” to “this car (the one I’m looking at now) will start if the key is turned” and, in general, that there is no legitimate inference from a n y proposition concerning the past to any proposition concerning the present or future. Hume acknowledges, of course,
+The necessity of these non-enumerative components in AI systems demonstrates the inadequacy of pure enumerative induction. If the traditional philosophical model were correct, an AI system could succeed at inductive inference through pure statistical generalization. However, attempts to build such systems have consistently failed. Successful AI requires incorporating theoretical frameworks about causation, continuity, and natural kinds.
 
-that past experience makes people form certain beliefs.2 But his point is precisely that those beliefs, lacking as they do any legitimate basis, are not knowledge; they’re just compulsions (albeit ones that, as he grants, have thus far served us well for the most part).
+Consider Nelson Goodman's (1955) famous "grue" paradox. Deﬁne "grue" as meaning "green if examined before time t and blue if examined after t." All emeralds examined before time t are green, and therefore grue. If induction were purely
 
-Although I believe that knowledge of the past does warrant beliefs about the present and future, there is an important truth in what Hume is saying. Hume has made it clear that f i one permits oneself to use only such knowledge as one has acquired through the use of one’s senses, then one can’t infer anything about anything from anything. Inferences are about bearing relations. (More precisely, if one legitimately infers Q from P, then (i) P supports Q, (ii) one knows that P supports Q, and (iii) one’s acceptance of Q, given P, is driven by one’s knowledge that P supports Q.) If something about situation X is inferred from something about situation Y, that inference, if legitimate, must accord with some principle that is concerned with relations holding between distinct situations. And such relations, obviously, cannot, at least not as a rule, be sense-perceived. To sum up, all knowledge that isn’t strictly sense- based—and this means all knowledge that involves any element of inference and, therefore, all theoretical knowledge (all theoretical knowledge is inferential, but not vice versa)—one must have knowledge of intersituational dependencies; and since they can’t be sense-perceived, one’s knowledge of these dependences cannot be strictly sense-based.
+enumerative, an AI system should have equal justiﬁcation for predicting that emeralds will be green after t and that they will be blue after t.
 
-The biggest problem with empiricism: not all thoughts are pictorial
+However, AI systems, like humans, strongly favor the "green" prediction. This bias cannot be explained by the purely enumerative model. Instead, it emerges from the system's implicit theoretical frameworks:
 
-What does perception give you? Images. (Not just visual images, of course, but also acoustical images, tactile images, etc.) If empiricism is right, this means that any thought that is not itself an image, or that contains information that cannot be encoded into an image, is unwarranted. But most thoughts, if not all of them, contain just such information. In other words, most thoughts, if not all of them, contain non-iconic information. For example, there is no image such that, in virtue of experiencing that image, one is thinking:
+Recognition that color properties don't change discontinuously without cause
 
-(S) if Smith had fallen off the fence, he would have broken his leg.
+Understanding that color is mediated by stable physical structures
 
-What sort of image would represent S? Obviously you could have an image of Smith falling from a fence, and you can have an image of Smith breaking his leg. But S is to the effect that Smith’s falling would involve his breaking his leg; it affirms the existence of a certain dependence relationship. And nothing could be an image of such a relationship. There can be images of rocks, trees, explosions, fallings, and waterfalls—but not of dependence relationships.
+Bias against simultaneous, uncaused changes across natural kinds
 
-No iconic representation of dependence relations`
+Support for the Explanatory Model
+
+The operation of AI systems aligns remarkably well with an alternative view of induction as inherently explanatory (Lipton, 2004). On this view, even apparently simple statistical generalizations incorporate implicit theoretical components about causation, continuity, and explanation.
+
+Consider how an AI system evaluates medical evidence. Finding that a medication has been lethal in 100 cases is not processed as pure statistical data. The system automatically integrates this information with understanding about:
+
+Chemical properties and their stability
+
+Biological mechanisms and their continuity
+
+Causal relationships between molecular structure and effects
+
+The implausibility of discontinuous changes in these relationships
+
+This mirrors human expert reasoning. A physician concludes a medication is categorically lethal not merely from statistical evidence but from understanding its mechanism of action - for instance, that it operates by necessarily liquefying vital organs through its chemical properties.
+
+Broader Implications
+
+This analysis has several important implications:
+
+First, it demonstrates how empirical investigation of AI systems can help resolve philosophical debates (Mitchell, 2019). The traditional model of enumerative induction makes testable predictions about how successful inference systems must operate. These predictions fail.
+
+Second, it suggests that successful inductive reasoning, whether by humans or machines, requires integrating statistical evidence with theoretical understanding. Pure enumerative induction is not merely incomplete but fundamentally inadequate.
+
+Third, it indicates that artiﬁcial intelligence systems, rather than implementing a simpliﬁed version of human reasoning, actually reproduce the sophisticated integration of statistical and theoretical reasoning that characterizes human cognition (Lake et al., 2017).
+
+Conclusion
+
+The operation of modern AI systems provides strong empirical evidence against the traditional philosophical model of induction as purely enumerative. Successful inductive inference, whether by humans or machines, requires integrating statistical evidence with theoretical frameworks about causation, continuity, and natural kinds. This case study demonstrates how examination of AI systems can help arbitrate between competing philosophical theories, in this case supporting a view of induction as inherently explanatory rather than purely enumerative.
+
+This is part of a broader pattern where empirical investigation of AI systems helps resolve longstanding philosophical debates (Thagard, 2019). By providing concrete, examinable implementations of cognitive processes, AI allows us to test competing theories about the nature of reasoning, knowledge, and intelligence.
+
+References
+
+Goodman, N. (1955). *Fact, ﬁction, and forecast*. Harvard University Press.
+
+Hume, D. (2007). *An enquiry concerning human understanding*. Oxford University
+
+Press. (Original work published 1748)
+
+Lake, B. M., Ullman, T. D., Tenenbaum, J. B., & Gershman, S. J. (2017). Building machines that learn and think like people. *Behavioral and Brain Sciences*, 40, E253.
+
+Lipton, P. (2004). *Inference to the best explanation* (2nd ed.). Routledge.
+
+Mitchell, M. (2019). *Artiﬁcial intelligence: A guide for thinking humans*. Farrar, Straus and Giroux.
+
+Pearl, J., & Mackenzie, D. (2018). *The book of why: The new science of cause and effect*. Basic Books.
+
+Tenenbaum, J. B., Kemp, C., Griffiths, T. L., & Goodman, N. D. (2011). How to grow a
+
+mind: Statistics, structure, and abstraction. *Science*, 331(6022), 1279-1285.
+
+Thagard, P. (2019). *Mind-society: From brains to social sciences and professions*. Oxford University Press.
+
+How AI Falsiﬁes Popper's Theory of Scientiﬁc Discovery
+
+Abstract: Karl Popper's inﬂuential account of scientiﬁc discovery in "The Logic of Scientiﬁc Discovery" makes several testable claims about the nature of hypothesis generation and justiﬁcation. This paper argues that the actual operation of modern AI systems falsiﬁes key elements of Popper's theory (Popper, 1959/2002). By examining how AI systems generate and evaluate hypotheses, we can see that discovery follows identiﬁable logical principles, that these principles are truth- tracking rather than merely psychological, and that the discovery process itself contains justiﬁcatory elements (Thagard, 2012). This provides empirical evidence against Popper's sharp distinction between contexts of discovery and justiﬁcation.
+
+Introduction
+
+In "The Logic of Scientiﬁc Discovery," Popper argues that examining the discovery process can only yield psychological insights, not logical ones, and that discovery and justiﬁcation are categorically distinct processes (Popper, 1959/2002). He further maintains that after a hypothesis has been generated, we can only attempt to falsify it, never verify it, even approximately. These claims, while inﬂuential, make testable predictions about how any system capable of scientiﬁc discovery must operate. The architecture and operation of modern AI systems falsiﬁes these predictions.
+
+Popper's View and Its Testable Implications Popper's account implies that:
+
+The process of hypothesis generation cannot follow truth-tracking logical principles (Reichenbach, 1938)`
     },
     {
       id: "section-5",
       title: "Section 5",
-      content: `5.0 The nature of knowledge and mental imagery
+      content: `We cannot learn about legitimate inference by studying discovery processes
 
-Of course, you could create a system of symbolism involving images that represented that supposed truth (e.g., you could stipulate it would be representing by putting an image of Smith falling off the fence on top of an image of Smith with a broken leg). But that wouldn’t be an image of its being the case that Smith would have broken his leg if he’d fallen off the fence. It would be an image of Smith falling off the fence on top of an image of Smith having a broken leg. Relative to some convention, the one image’s being on top of the other would represent that dependence relation. But it wouldn’t be an image of it. Relative to certain conventions, the expression “Socrates” represents Socrates, but it isn’t an image of him. It’s a non-iconic representation of him. And putting one image on top of another is no more a case of producing an image of a dependence relation than saying “Socrates” is producing an image of Socrates.
+Discovery and justiﬁcation are categorically distinct activities
 
-But even if there could be some image of this dependence relation, there
+Scientiﬁc hypotheses could, in principle, be generated by lucky guesses
 
-would still be no image that had S for its content. There is a difference between believing S, on the one hand, and:
+If these claims were correct, we would expect successful AI systems to either:
 
-(S*) Smith broke his leg because he fell.
+Generate hypotheses randomly and then test them, or
 
-S* presupposes that Smith fell off the fence and that he broke his leg. S presupposes neither. In fact, it presupposes that Smith did not fall off the fence. So an image of S* wouldn’t be an image of S, and an image of S would have to be an image to the effect that inter alia Smith did not fall off the fence. But there can’t be images of negative propositions. There is no image such that, by virtue of having it, you are thinking that Smith did not fall off the fence. You could produce an image with a big X on it of Smith falling off the fence. But that wouldn’t be an image of Smith not falling off the fence. It would be an image with a big X on it of Smith falling off the fence; or maybe it would be an image of Smith falling off a fence in the vicinity of a big X.
+Use processes that cannot be analyzed for logical content
 
-Disjunctive propositions are really conditional ones. Either P or Q is interchangeable with if not P, then Q. It follows that no disjunction can be imaged.
+Neither prediction is borne out by actual AI systems (Langley et al., 1987).
 
-Iconic information too specific in some respects and also too unspecific in others
+How AI Actually Generates Hypotheses
 
-First a terminological point: By a “general” thought, I mean one that concerns some unspecified thing (e.g., somebody or other cured cancer) or that concerns all things in a certain category without considering any one of them in particular (e.g., most people have at least some decency).
+Modern AI systems generate hypotheses through structured processes that combine pattern recognition with theoretical constraints (Pearl & Mackenzie, 2018). These processes:
 
-Suppose you believe that the cat is on the mat. Any image of a cat on the mat will include information not included in that thought (e.g., it will include information concerning the cat’s shape or color, or concerning the mat’s shape or size).
+Follow identiﬁable logical principles
 
-By the same token, any thought will contain information not included in any image. An image of a cat on the mat is indistinguishable from an image of a perfect cat-impostor that is on a mat. So if the thought that the cat is on the mat
+Incorporate domain knowledge
 
-were identical with an image, it would be identical with the thought that a perfect cat impostor is on the mat. But those propositions are distinct.[3]
+Respect causal and explanatory constraints
 
-Also, general thoughts couldn’t possibly be identical with images. Suppose you think that something or other is on the mat. An image can’t just be an image of something or other on the mat; it must be an image of some particular thing on the mat. So if the thought that something were on the mat were identical with an image, it would be identical with the thought that (say) Snoopy was on the mat. But those thoughts aren’t identical.
+Maintain internal coherence
 
-Similar arguments show that other general thoughts can’t be identical with images. Consider the thought that all birds have feathers. An image of all birds
+Importantly, these processes are not black boxes - we can examine exactly how AI systems move from data to hypotheses. This examination reveals that hypothesis generation is guided by truth-tracking principles, not mere psychological associations.
 
-—an image that depicted every single bird in existence—would be indistinguishable from an image of (say) 84 billion birds. But the thought 84 billion birds have feathers is different from the thought that all birds have feathers. So neither thought is image. Obvious adaptations of this argument show that no image can be identical with the thought that most birds/many birds/all possible birds have feathers.
+The Inseparability of Discovery and Justiﬁcation
 
-So, really, no thought that can be expressed by a sentence is identical with an image. This shows that many thoughts aren’t images and, since sense- perceptions are images, therefore have contents very different from those of any sense-perception.
+In AI systems, the features that make a hypothesis worth considering are inherently connected to what justiﬁes it (Simon, 1973). When an AI generates a hypothesis, it does so because that hypothesis:
 
-Berkeley’s unwitting anti-empiricism
+Fits existing patterns in meaningful ways
 
-Ironically, it was that greatest of empiricists, George Berkeley, who made it clear that no general thought cannot be identical with images, the reason being that any image is specific in ways that any one of those thoughts won’t be. (Berkeley didn’t make the correlative point that thoughts are specific in ways that images are not.) Berkeley saw that if all thoughts are images, then there are certain thoughts we can’t have. Berkeley also saw that, if empiricism is correct, thoughts must be images. Finally, Berkeley saw that, given these two points, empiricism is inconsistent with the presumption that we can have general thoughts. But instead of rejecting empiricism because it has this absurd consequence, Berkeley held that, indeed, we can’t have general thoughts. This position, in addition to being obviously wrong, is self-defeating, since the thought that there are no general thoughts is itself a general thought.
+Respects established causal relationships
 
-Berkeley qualified his position by saying that, although we couldn’t directly grasp general propositions, we could grasp non-general propositions that we took to stand for general ones. But one can’t take x to mean y unless one grasps
+Shows explanatory coherence
 
-y. So one can’t take a non-general proposition to stand for a general proposition unless one grasps the latter. (See Sections 8–21 of Berkeley’s “Principles of Human Knowledge.”)
+Maintains consistency with theoretical principles
 
-Knowledge never wholly identical with mental imagery
+This demonstrates that discovery and justiﬁcation are not categorically distinct processes but rather interrelated aspects of theoretical reasoning. The same features that guide hypothesis generation also provide initial justiﬁcation.
 
-As we observed, if all knowledge is strictly sense-based, then any case of knowledge is a case of some sequence of images running through one’s mind. But even though any given image-sequence can be knowledge-bearing, no such sequence is inherently so, showing that, ultimately, it is never images per se that mediate genuinely cognitive, as opposed to iconic, ideation.
+The Complexity Argument
 
-An image-sequence may serve as a partial basis for knowledge (e.g., if the image-sequence is a series of visual perceptions of a dog, then, partly on the basis of that sequence, you may know that there is a dog near you); and one can have knowledge about that sequence (e.g., you can know that only a visually gifted person could experience such high-resolution mental images). Nevertheless, knowing something always involves grasping at least one thing in some way other than through an image and, therefore, in some way that, because sense-perception gives one nothing but images, empiricism cannot account for.
+Popper's view that scientiﬁc theories could, in principle, be lucky guesses fails to account for the complex structure of actual scientiﬁc theories. Consider Darwin's theory of evolution or Freud's theory of psychodynamics. These theories involve intricate networks of interrelated claims, careful mapping of evidence to explanations, and complex causal mechanisms. The idea that such theories could be generated by guesswork is implausible.
 
-There’s a difference between an image, on the one hand, and that image’s being represented as true, on the other. (Philosophers use the word “veridical” to describe accurate perceptions, and they sometimes use the word “falsidical” to describe inaccurate ones. But I’ll stick with “true” and “false.”) Consider some painting (e.g., a painting of a woman picking flowers). There is nothing in the image itself that says: this woman really exists, and she really is picking flowers. Images are not self-referential; so they don’t say “I am true” or “I am false.” Thus, the image itself leaves it open to how it is to be taken. It could be taken as something true, something false, or something that is not meant to be taken as true or as false.
+AI systems provide empirical conﬁrmation of this point (Thagard, 1988). When they generate complex theoretical structures, these structures:
 
-A corollary is that there is no image such that, merely by virtue of experiencing it, one is grasping the concept of truth. To know something, one`
+Involve numerous interrelated components
+
+Maintain internal logical consistency
+
+Respect domain-speciﬁc constraints
+
+Show explanatory coherence across multiple levels
+
+Such complex, structured hypotheses cannot arise from random guessing. Their generation necessarily involves principled reasoning guided by truth-tracking norms.
+
+Implications for Philosophy of Science
+
+This analysis has several important implications:
+
+First, it demonstrates that discovery processes can and do follow logical principles. These principles are not merely psychological but genuinely truth-tracking, as evidenced by the success of AI systems in generating valid hypotheses (Gillies, 1996).
+
+Second, it shows that examining discovery processes can teach us about legitimate inference. By studying how AI systems generate successful hypotheses, we learn about valid patterns of reasoning from evidence to theory.
+
+Third, it reveals that the sharp distinction between discovery and justiﬁcation is untenable. The same features that make a hypothesis worth considering provide initial justiﬁcation for it.
+
+Conclusion
+
+The operation of modern AI systems provides strong empirical evidence against key elements of Popper's theory of scientiﬁc discovery. We can now see that discovery follows logical principles, that these principles can be studied and understood, and that discovery and justiﬁcation are inherently connected processes (Nickles, 2021).
+
+This case study demonstrates how examination of AI systems can help resolve longstanding debates in philosophy of science.
+
+More broadly, this analysis suggests that we should revisit other philosophical theories that make empirical claims about reasoning and discovery. AI systems provide a unique opportunity to test such theories by examining how successful reasoning actually operates.
+
+References
+
+Gillies, D. (1996). *Artiﬁcial intelligence and scientiﬁc method*. Oxford University Press.
+
+Langley, P., Simon, H. A., Bradshaw, G. L., & Zytkow, J. M. (1987). *Scientiﬁc
+
+discovery: Computational explorations of the creative processes*. MIT Press.
+
+Nickles, T. (2021). Scientiﬁc discovery. In E. N. Zalta (Ed.), *The Stanford
+
+Encyclopedia of Philosophy* (Summer 2021 ed.). Stanford University.
+
+Pearl, J., & Mackenzie, D. (2018). *The book of why: The new science of cause and effect*. Basic Books.
+
+Popper, K. R. (2002). *The logic of scientiﬁc discovery*. Routledge. (Original work
+
+published 1959)
+
+Reichenbach, H. (1938). *Experience and prediction: An analysis of the foundations
+
+and the structure of knowledge*. University of Chicago Press.
+
+Simon, H. A. (1973). Does scientiﬁc discovery have a logic? *Philosophy of Science*, 40(4), 471-480.
+
+Thagard, P. (1988). *Computational philosophy of science*. MIT Press.
+
+Thagard, P. (2012). *The cognitive science of science: Explanation, discovery, and conceptual change*. MIT Press.
+
+Reverse Brain Engineering: A New Philosophy of Science
+
+Abstract: Traditional philosophy of science has largely avoided studying the discovery process, focusing instead on the analysis of existing theories (Salmon, 1970). When philosophers have addressed discovery, they've often relegated it to psychology, assuming that the generative aspects of scientiﬁc thinking cannot inform us about logical or normative principles. This paper argues that by building AI systems that successfully replicate scientiﬁc reasoning, we are effectively reverse- engineering the cognitive processes underlying scientiﬁc discovery (Langley et al., 1987). This approach provides a novel, empirically-grounded philosophy of science that can illuminate the actual logic of scientiﬁc discovery.
+
+Introduction
+
+Philosophy of science has long maintained a sharp distinction between the psychological process of discovery and the logical analysis of justiﬁcation (Reichenbach, 1938). This distinction has led to a striking gap: while we have sophisticated analyses of existing scientiﬁc theories, we have virtually no
+
+philosophical account of how such theories are generated. When philosophers do address the discovery process, they often offer oversimpliﬁed accounts, like Hume's (1748/2007) view that beliefs about the future are mere reﬂexes, or they dismiss the topic as belonging purely to psychology.
+
+AI as Reverse Engineering of Scientiﬁc Cognition
+
+Modern AI systems can now engage in sophisticated theoretical reasoning, generating hypotheses and models from complex data (Thagard, 2012). When such systems successfully replicate human-like scientiﬁc inference, this provides strong prima facie evidence about the principles underlying scientiﬁc cognition. While successful replication doesn't deﬁnitively prove that the AI system uses the same mechanisms as the human brain, it demonstrates that these mechanisms are at least sufficient to produce similar results.
+
+The strength of this evidence increases with:
+
+The complexity of the reasoning involved
+
+The comprehensiveness of the replication
+
+The consistency of results across different domains
+
+The similarity to human-generated theories
+
+From Mechanism to Logic
+
+A crucial insight emerges: the principles governing successful AI scientiﬁc reasoning, while mechanistic in nature, are not devoid of normative or logical validity (Simon, 1996). Their truth-conduciveness and discovery-conduciveness
+
+constitute evidence of their logical validity. After all, what stronger validation could a logical principle have than consistently leading to true conclusions and genuine discoveries?`
     },
     {
       id: "section-6",
       title: "Section 6",
-      content: `6.0 Berkeley and the collapse of empiricism into idealism
+      content: `This challenges the traditional view that we cannot derive logical principles from studying actual reasoning processes. When we examine AI systems that successfully generate scientiﬁc theories, we ﬁnd:
 
-must believe it to be true. Believing something to be true thus involves grasping the concept of truth and, given what we just said, therefore involves grasping something that cannot possibly be grasped by experiencing an image. Since the senses provide us only with images, it follows that the concept of truth is one that is not be grasped through the senses. And since a grasp of that concept is a prerequisite to knowing anything, it follows that, contrary to what empiricism says, not all knowledge is strictly sense-based. In fact, it follows that, although a great deal of knowledge is obviously largely sense-based, no knowledge is strictly sense-based.
+Structured inferential patterns
 
-George Berkeley and the collapse of empiricism into idealism
+Truth-preserving heuristics
 
-George Berkeley (1685–1753) argued that “to be is to be perceived” (esse percipi est). He held, in other words, that the things we believe to be revealed to us through sense-perception (e.g., rocks, trees) are sense-perceptions—or, more exactly, are collections of sense-perceptions.[4] So Berkeley held that book that you see before you is identical with the perceptions you (and others) have of it.
+Reliable discovery procedures
 
-The view that physical objects a r e sense-perceptions is known as “idealism.” It is so named because it is the view that external objects are “ideas,” not because it embodies a spirit of optimism.
+Principled constraints on hypothesis generation
 
-Even though, if our intuitions are to be given any credence, idealism is an abomination, Berkeley had a very good reason for accepting it. Given an acceptance of empiricism, one must be an idealist if one is to avoid saying that we have no knowledge of the external world at all. Berkeley saw this; and, being an empiricist who wasn’t also a skeptic, he duly accepted idealism.
+A New Philosophy of Science
 
-According to empiricism, if you don’t know it through sense-perception, you don’t know it. But what do know through sense-perception? “I know that I’m reading a book right now.” No you don’t. You know that, if what your senses are telling you is the truth, you’re reading a book.
+This suggests a fundamental reorientation of philosophy of science (Nickles, 2021). Instead of focusing solely on analyzing existing theories, we should study the generative processes that produce successful theories. By building AI systems that replicate scientiﬁc reasoning, we can:
 
-Your senses cannot themselves give you any good reason to believe that they’re truthful. Unless you already have some assurance that your senses are truthful, no attempt on their part to tell you this deserves any credence. So, supposing that you d o know that you’re reading a book right now, this knowledge, although largely based on sense-perception, isn’t entirely so.
+Identify the principles underlying successful theory generation
 
-In general, even if our senses are generally telling us the truth, this fact cannot itself be known through sense-perception. This doesn’t mean that it cannot be known. (I believe it can be known that our senses are telling us the truth. See Skepticism and the Justification for Inductive Inference.) But it means that, if we are to come to know that our senses are telling us the truth, it cannot be entirely on the basis of what our senses themselves tell us.
+Test different models of scientiﬁc discovery
 
-An analogy may help. Uncorroborated testimony is close to worthless. Smith is a suspect in a crime. He gives you an alibi. (You’re the detective assigned to the case.) You want to know whether Smith’s alibi is correct. If you ask Smith “are you telling me the truth?”, he’ll obviously say yes. What you want is independent corroboration for Smith’s testimony. No person can self- corroborate; and neither can anything else, including sense-perception. If we are to have any assurance that our senses are telling us the truth, that assurance must come from some non-sensory source. But empiricism says that nothing coming from any non-sensory source deserves any credit.
+Understand the relationship between discovery and justiﬁcation
 
-Given this fact, there are only two ways for empiricists, such as Berkeley, person to go. (i) Deny that we know anything about the external world. (ii) Redefine the concept of an external object in such a way as to validate empiricism.
+Develop a genuine logic of discovery
 
-(i) is self-explanatory. It’s skepticism. Some philosophers accept skepticism.[5] But for Berkeley, skepticism is not alternative. He all but takes it for granted that it’s false. (We’ll say why in a moment.)
+This new approach offers several advantages:
 
-This puts Berkeley between a rock and a hard place. Berkeley refuses to stop being an empiricist. And he also refuses to accept skepticism.
+It is empirically testable
 
-This leaves him with only one option. He must show that the presumption that our senses give us knowledge of the external world can be accommodated within the limits set by the belief that all knowledge is strictly observational.
+It produces concrete, implementable models
 
-There is only one way to do this. One must reinterpret statements about the external objects as statements about one’s own perceptions. In other words, one must take the view that the statement “that rock weighs five lbs” has the same content as some statement about one’s own perceptions.
+It bridges the gap between discovery and justiﬁcation
 
-The position that statements about external objects can be translated into
+It explains how scientiﬁc reasoning actually works
 
-statements about perceptions is known as phenomenalism. Any attempt to translate a sentence about the external world into one about one’s perceptions is known as a phenomenal reduction.
+The Logic of Discovery
 
-Phenomenalism entails idealism. If every truth about rocks, trees, etc., is a truth about perceptions, then rocks, trees, etc., are nothing if not perceptions.
+Unlike traditional philosophy of science, which often declares a logic of discovery impossible, this approach can reveal the actual principles guiding successful scientiﬁc inference (Hanson, 1958). These principles might include:
 
-Phenomenalism is false. It simply isn’t possible to translate statements about rocks (etc.) into statements about one’s perceptions. We’ll see why in Section 8.0.
+Pattern recognition across multiple levels of abstraction
 
-But phenomenalism must be accepted by any true empiricist who isn’t also a skeptic.
+Integration of statistical and causal reasoning (Pearl & Mackenzie, 2018)
 
-Berkeley’s argument that to be is to be perceived[6]
+Maintenance of explanatory coherence
 
-Our senses give us knowledge of the external world (or so we will assume for argument’s sake). There is no non-sensory source of knowledge (same qualification).
+Balance between conservation and innovation
 
-Our senses give us conflicting reports. I’m near the house; my eyes tell me that it’s big. I’m far away from it; my eyes tell me that it’s small. The first report conflicts with the second. I leave a sauna: the room feels cool. I then go outside (where it’s frigid, since it’s Northern Canada in the winter), and come back in: the same room feels hot (even though, as my housemates tell me, the room hasn’t changed temperature).
+While we cannot guarantee that these are exactly the principles used by human scientists, we know they are sufficient to produce similar results. This gives us, at minimum, a working model of how scientiﬁc discovery could operate.
 
-In some cases where sensory-reports conflict with one another, we can throw one of them out. Somebody puts LSD in my drink. I hallucinate a nine- headed goblin. My goblin-(mis)perception can be thrown out; I know that it’s wrong. Why? Because the message it gives me doesn’t fit in with the other messages my senses give me. It is on this basis that we throw out dream- images on this basis. Dream-images don’t fit into the narrative.
+Implications
 
-But I cannot throw out either of my house-perceptions. Neither is in the same category as my goblin-perception. Only a tiny fraction of the discrepancies within the reports given to us by our senses involve a (mis)perception that is in the same category as my goblin-perception. In most
+This approach has several important implications:
 
-case, all of the mutually discrepant perceptions must be accepted. When, while I’m in an airplane, my eyes tell me that people on the ground are the size of ants, I cannot reject the testimony of senses. (I’m not dreaming or hallucinating.) Nor can I reject it when my eyes tell me that they’re the same size as myself. During what follows, when we talk about “mutually discrepant perceptions,” we won’t be referring to discrepancies involving dream-images or hallucinations. This is a point that is likely to be forgotten and that, being crucial, will be repeated more than once.
+First, it suggests that the traditional separation between psychology and logic of science is misguided. The mechanisms that enable successful scientiﬁc reasoning necessarily embody logical principles (Giere, 2010).
 
-Given the fact that we have mutually discrepant sense-perceptions, there are, as a matter of logic, only two paths we can take.
+Second, it provides a way to study the discovery process that is both empirically grounded and philosophically illuminating.
 
-Path #1: We can say that some of those perceptions are veridical while others aren’t. (It must be kept firmly in mind that, in this context, we’re setting aside patently deviant perceptions, e.g., my goblin-perception.)
+Third, it offers a new understanding of scientiﬁc rationality based on actual successful reasoning rather than idealized models.
 
-Path #2: We can say that all our perceptions are correct. Let’s discuss these two paths.
+Conclusion
 
-Path #1 evaluated: Supposing that we decide that some of our perceptions are wrong, it must be asked: on what basis are we making this determination?`
+"Reverse Brain Engineering" represents a new approach to philosophy of science that can ﬁnally address the long-neglected question of scientiﬁc discovery. By building AI systems that successfully replicate scientiﬁc reasoning, we can understand the principles underlying theory generation and develop a genuine logic of discovery.
+
+This approach doesn't just offer philosophical insights - it provides concrete, testable models of scientiﬁc reasoning (Langley, 2000). While these models might not perfectly capture human scientiﬁc cognition, they demonstrate sufficient principles for successful scientiﬁc discovery. This gives us, for the ﬁrst time, a substantive and empirically-grounded philosophy of scientiﬁc discovery.
+
+References
+
+Giere, R. N. (2010). *Scientiﬁc perspectivism*. University of Chicago Press.
+
+Hanson, N. R. (1958). *Patterns of discovery: An inquiry into the conceptual foundations of science*. Cambridge University Press.
+
+Hume, D. (2007). *An enquiry concerning human understanding*. Oxford University
+
+Press. (Original work published 1748)
+
+Langley, P. (2000). The computational support of scientiﬁc discovery. *International Journal of Human-Computer Studies*, 53(3), 393-410.
+
+Langley, P., Simon, H. A., Bradshaw, G. L., & Zytkow, J. M. (1987). *Scientiﬁc
+
+discovery: Computational explorations of the creative processes*. MIT Press.
+
+Nickles, T. (2021). Scientiﬁc discovery. In E. N. Zalta (Ed.), *The Stanford
+
+Encyclopedia of Philosophy* (Summer 2021 ed.). Stanford University.
+
+Pearl, J., & Mackenzie, D. (2018). *The book of why: The new science of cause and effect*. Basic Books.
+
+Reichenbach, H. (1938). *Experience and prediction: An analysis of the foundations
+
+and the structure of knowledge*. University of Chicago Press.
+
+Salmon, W. C. (1970). *Statistical explanation and statistical relevance*. University of Pittsburgh Press.
+
+Simon, H. A. (1996). *The sciences of the artiﬁcial* (3rd ed.). MIT Press.
+
+Thagard, P. (2012). *The cognitive science of science: Explanation, discovery, and conceptual change*. MIT Press.
+
+How AI Resolves Traditional Epistemological Debates
+
+Abstract: The operation of modern artiﬁcial intelligence systems provides empirical evidence for resolving several longstanding epistemological debates (Bringsjord & Govindarajulu, 2020). By examining how AI successfully acquires and applies knowledge, we can evaluate competing epistemological theories based on their alignment with demonstrably successful cognitive systems. This paper shows how AI's actual operation supports a non-revisionist epistemology while falsifying various skeptical positions (Churchland, 1989). It demonstrates that successful cognition requires integrating empirical and rational components, validates the possibility of knowledge about unobservables and counterfactuals, and shows how modern technology transforms our understanding of knowledge acquisition and justiﬁcation.
+
+Introduction
+
+Traditional epistemology has often proceeded through abstract argumentation, leading to various skeptical positions that conﬂict with our obvious possession of knowledge (BonJour, 2010). The operation of modern AI systems provides a new way to evaluate epistemological theories: we can examine how successful cognitive systems actually work. This empirical approach reveals that many traditional skeptical problems are misconceived, while validating a more common-sense epistemology that aligns with how both human and artiﬁcial intelligence actually function.
+
+How AI Falsiﬁes Skepticism
+
+Modern AI systems demonstrate the untenability of various skeptical positions
+
+through their successful operation (Clark, 2015). Let's examine speciﬁc examples:
+
+External World Skepticism
+
+Consider how both humans and AI handle medical diagnosis (Topol, 2019):
+
+A doctor sees a patient with blue-tinged ﬁngertips and infers low blood oxygen
+
+An AI system processes images of the same symptoms and makes the same inference
+
+Both succeed not by maintaining skepticism about whether blue ﬁngertips "really" exist but by treating their perceptions as causally connected to external reality
+
+The AI's consistent success in such diagnoses (often matching or exceeding human accuracy) shows that treating perceptions as connected to external reality leads to reliable knowledge. If external world skepticism were correct, such success would be miraculous.
+
+Knowledge of Unobservables
+
+Example from particle physics (Carleo et al., 2019):
+
+Human physicists infer the existence of quarks from particle collision data
+
+AI systems analyzing the same data make the same inferences
+
+Both succeed by using theoretical frameworks to understand how observable patterns indicate unobservable entities
+
+Modern AI systems at CERN routinely identify particle properties they've never directly "observed," just as humans do. Their success shows that knowledge of unobservables is not only possible but routine when proper theoretical frameworks are in place.
+
+Future Knowledge
+
+Weather prediction provides a clear example (Reichstein et al., 2019):
+
+Humans predict tomorrow's weather by understanding atmospheric dynamics
+
+AI systems make similar predictions by recognizing patterns and applying physical models
+
+Both succeed not by assuming discontinuity but by understanding how present conditions evolve according to natural laws
+
+When an AI system predicts hurricane paths with increasing accuracy, it demonstrates that knowledge of the future is possible through understanding causal mechanisms and continuities. The success rate of these predictions shows that skepticism about future knowledge is misconceived.
+
+Counterfactual Knowledge`
     },
     {
       id: "section-7",
       title: "Section 7",
-      content: `7.0 Berkeley's argument for idealism: the two paths problem
+      content: `Consider chess strategy (Silver et al., 2018):
 
-If we do it on the basis of some principle known to us in some non-sensory manner, we’re not empiricists any more. So, given that we’re empiricists, it cannot be on the basis of such a principle.
+A human player knows that moving their queen would lead to checkmate
 
-So it must be on the basis of some principle known to us through observation—supposing that it’s made on the basis of any principle at all. But all of the perceptions we’re talking about are equally credible. Remember that we’re setting aside dream-images, hallucinations, etc. We’re focusing only on garden-variety perceptions—those that, unless our senses are constantly deceiving us, must be correct.
+An AI system identiﬁes the same winning move by understanding game mechanics
 
-This entails, tautologically, that there is no observational-basis for deciding that some of the perceptions in question are to be thrown out while others are to be kept on. In other words, there is no observation-based principle on the basis of which we can decide which perceptions to keep on. And, since we’re empiricists, this means that there is no principle at all on the basis of which we decide which perceptions to keep on.
+Both have genuine knowledge of what would happen in a situation that doesn't actually occur
 
-So, given that we’re following Path #1, we must arbitrarily choose to throw out certain perceptions while keeping others. This means that, even if we made the right choices, we wouldn’t know it, since those choices weren’t justified. Which in turn means that nothing we believed on the basis of sense-perception would be justified. Which, in its turn, means that we wouldn’t know anything on the basis of observation. (And, since, by assumption, we’re skeptics, we can’t say this.)[7]
+When AlphaGo defeated Lee Sedol by evaluating counterfactual game states, it demonstrated that counterfactual knowledge is really knowledge of existing rule systems and their implications. The system's success shows that knowledge of "what would happen if" is grounded in understanding actual causal mechanisms.
 
-Plus, that procedure, if adopted, would have the consequence that our senses tell us little, if anything, about the external world.[8] Since any given perception is discrepant with many others, many of our perceptions, perhaps all of them, would get the axe.
+The Integration of Empirical and Rational Components
 
-Thus, Path #1 isn’t viable. So we must take Path #2. In other words, we must say that (setting aside patently deviate (mis)perceptions), our perceptions are correct.
+No Knowledge is Purely Observational
 
-Path 2 Evaluated: Assuming Path #2 the right one, we are stuck with a serious problem. When I look at it from one angle, the table appears square- shaped. (Let P1 be this perception.) When I look at it from another angle, the
+Language understanding provides a perfect example (Marcus & Davis, 2019):
 
-table appears diamond-shaped. (Let P2 be this perception.) P1 and P2 cannot both
+A human hearing "The trophy doesn't ﬁt in the brown suitcase because it's too large" must use conceptual knowledge to determine whether "it" refers to the trophy or suitcase
 
-be accurate i f they’re both taken to concern some trans-perceptual object. A given object cannot simultaneously be, and fail to be, equiangular. (Given any property F, nothing x can, at a given time, both have and not have x.) But even though, when taken to concern some transperceptual object, P1 and P2 are
+An AI system resolving the same reference must similarly combine linguistic patterns with world knowledge
 
-inconsistent with each other, P1 per se is perfectly capable of co-existing with P2
+Both show that pure observation without conceptual frameworks is insufficient for understanding
 
-per se. They do co-exist. So they can co-exist. (Two conflicting statements can co-exist.) So instead of saying that P1 and P2 describe some trans-perceptual
+Modern language models don't succeed through pure statistical analysis but by integrating patterns with conceptual understanding about objects, size relationships, and causation (Bommasani et al., 2021). This demonstrates that even apparently simple perceptual knowledge requires theoretical frameworks.
 
-object, let’s say that they are the object that, so we wrongly thought, they describe. (Let’s say, in other words, that they’re constituents of that object.) Let’s say, in general, that our perceptions are their objects (i.e., that any given perception is a constituent of its object and that any given perception is wholly constituted by some multiplicity of perceptions).
+Conceptual Frameworks Are Necessary
 
-By taking this position, we accommodate the fact that we acquire
+Image recognition illustrates this principle (He et al., 2016):
 
-knowledge through sense-perception. We know our perceptions. (Even Cartesian skeptics concede this.) If we identify our perceptions with their objects, then we know those objects—and we know them by virtue of having sense-perceptions. So this solution accommodates the presumption that we learn about objects through sense-perception. And it also makes it unnecessary to posit surds, such as equiangular objects that aren’t equiangular.
+Humans recognize a partially obscured cat by using prior knowledge about cat anatomy
 
-A systematic presentation of Berkeley’s argument [9]
+AI systems recognize the same image by combining visual patterns with learned
 
-Step 1: If our senses are to be trusted, properties are observer dependent. (If you’re an elephant, people appear small. If you’re an ant, they appear big. If you just came out of a sauna, room temp seems cold. If you just got out of an ice bath, it seems hot.)
+object concepts
 
-Step 2: The external world is totally unknowable unless we suppose that, typically, things are as they appear.
+Both require built-in or learned frameworks to interpret raw data
 
-Commentary on Step 2: This is a corollary of empiricism. Empiricism says: what we know, we know strictly on the basis of our senses. So if our senses tell us that x is big, then we’re entitled to believe x is big—period.
+When an AI system recognizes a cat from a novel angle in poor lighting, it demonstrates that successful perception requires more than just processing sensory data. The system's ability to generalize shows that conceptual understanding is essential for knowledge.
 
-One cannot, in general, legitimately second-guess what one’s senses are telling one (at least not if one is an empiricist). One can throw out patently deviant perceptions (e.g., perceptions of suddenly appearing pink elephants). But this covers only an infinitesimal minority of our sensory experience.
+The Nature of Theoretical Knowledge
 
-Step 3: Things are knowable. It would be absurd to say that we don’t know anything about rocks, trees, etc.
+Causation and Continuity
 
-Step 4: Things can’t have incompatible properties. A number can’t be both even and odd. A thing can’t be both big and small. A body of water can’t be both hot and cold.
+Video analysis provides a clear example (Wu et al., 2021):
 
-Step 5: Suppose, if only for argument’s sake, that things exist independently of our perceptions of them. Suppose that, whether or not somebody perceives
+Humans track a ball's movement by understanding continuous motion
 
-it, the vase exists (the same being true of the rock, the tree, etc.). In that case, things will have incompatible properties.
+AI systems follow objects by identifying continuous transformations across frames
 
-Explanation of Step 5: Remember Step 3—we do know about external objects. They are not unknown. So they are as they appear. Well, they appear to have incompatible properties. One and the same thing appears both big and small, hot and cold, fast and slow, etc.
+Both succeed by recognizing that objects follow continuous trajectories rather than teleporting randomly
 
-Step 6 (this step is crucial to understanding Step 7, so bear with me): There’s nothing incoherent in the idea that one and the same thing should appear both big and small, hot and cold.
+When an AI system tracks multiple objects through occlusion, it demonstrates how understanding continuity enables causal knowledge. The system's success validates the view that causation and continuity are fundamentally linked.
 
-Clarification: Suppose I say “Bill is in Virginia right now” and I then say “Bill is not in Virginia right now.” Obviously there cannot be some one thing of which both statements are correct representations. But there’s nothing incoherent in the idea that both statements should be made. While it is incoherent to hold there is some one thing which they both correctly describe, it’s obviously perfectly ok to hold that both statements (however badly they may fit together) were affirmed. Similarly, there is nothing incoherent in the idea that, at the same time, there should occur a perception to the effect that x has one temperature and also a perception to the effect that x has some other temperature. What is incoherent is the idea that there should be some thing of which both perceptions are correct representations.
+Statistical and Theoretical Components
 
-Step 7: If we say that our perceptions are representations of objects that lie on the other side of them, then (assuming, as we are, that our perceptions are accurate) things have incompatible properties. But if we say that our perceptions are not representations of such objects—if, instead, we say that perceptions are those objects—then things don’t have incompatible properties.
+Medical diagnosis again provides an excellent example (Topol, 2019):
 
-Clarification: Remember Step 6. It isn’t possible for there to be two correct but incompatible representations of some one thing, even though it’s obviously possible for two such representations to exist. Our perceptions give us incompatible messages (they say that one and the same thing is both big and small, is moving both quickly and slowly, etc.). So it isn’t possible for
+A doctor doesn't just count symptom correlations but understands disease mechanisms
 
-our perceptions to be correct representations of things. But it is possible for our perceptions to exist. It is irrelevant that they are incoherent if taken to be representations of trans-perceptual entities.
+An AI system combines population statistics with physiological models
 
-Step 8: It follows from Step 7 that our perceptions can’t be representations of anything.`
+Both succeed by integrating patterns with causal understanding
+
+Modern medical AI systems outperform pure statistical approaches precisely because they incorporate theoretical understanding of disease mechanisms (Yu et al., 2018). This shows why successful cognition requires explanation, not just correlation.
+
+The Transformation of Epistemology
+
+The success of AI systems in these domains demonstrates several key points:
+
+Empirical Validation
+
+We can now test epistemological theories against actual successful cognitive systems (Pearl & Mackenzie, 2018). When an AI system successfully:
+
+Makes accurate predictions about unobserved phenomena
+
+Generates reliable counterfactual knowledge
+
+Combines empirical and theoretical understanding
+
+It provides empirical evidence for epistemological theories that allow for such knowledge and against theories that deny its possibility.
+
+Integration of Approaches
+
+Modern AI shows how different aspects of knowledge work together:
+
+Pattern recognition provides initial data
+
+Theoretical frameworks guide interpretation
+
+Causal understanding enables prediction
+
+Conceptual knowledge structures experience
+
+This integration validates non-reductionist approaches to epistemology while showing why purely empiricist or purely rationalist accounts fail (Clark, 2015).
+
+Conclusion
+
+The operation of AI systems provides strong empirical support for a non-revisionist epistemology that:
+
+Accepts the possibility of knowledge about unobservables, the future, and counterfactuals
+
+Recognizes the necessary integration of empirical and rational components
+
+Understands theoretical knowledge as based on causal mechanisms and
+
+continuity (Pearl & Mackenzie, 2018)
+
+Rejects pure empiricism while maintaining the importance of empirical evidence
+
+Rather than treating epistemological questions as purely philosophical puzzles, we can now examine how successful cognitive systems actually work. This empirical approach validates many common-sense epistemological assumptions while showing why various skeptical positions are misconceived (Dennett, 2017). The success of AI systems demonstrates that knowledge is possible precisely because reality has the kind of structure that traditional skepticism denies.
+
+References
+
+Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). On the opportunities and risks of foundation models. *arXiv preprint arXiv:2108.07258*.
+
+BonJour, L. (2010). *Epistemology: Classic problems and contemporary responses*. Rowman & Littleﬁeld.
+
+Bringsjord, S., & Govindarajulu, N. S. (2020). Artiﬁcial intelligence. In E. N. Zalta (Ed.), *The Stanford Encyclopedia of Philosophy* (Summer 2020 ed.). Stanford University.
+
+Carleo, G., Cirac, I., Cranmer, K., Daudet, L., Schuld, M., Tishby, N., ... & Zdeborová,
+
+L. (2019). Machine learning and the physical sciences. *Reviews of Modern
+
+Physics*, 91(4), 045002.
+
+Churchland, P. M. (1989). *A neurocomputational perspective: The nature of mind and the structure of science*. MIT Press.
+
+Clark, A. (2015). *Surﬁng uncertainty: Prediction, action, and the embodied mind*. Oxford University Press.
+
+Dennett, D. C. (2017). *From bacteria to Bach and back: The evolution of minds*.
+
+W.W. Norton & Company.
+
+He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. In *Proceedings of the IEEE conference on computer vision and pattern recognition* (pp. 770-778).
+
+Marcus, G., & Davis, E. (2019). *Rebooting AI: Building artiﬁcial intelligence we can trust*. Pantheon.
+
+Pearl, J., & Mackenzie, D. (2018). *The book of why: The new science of cause and effect*. Basic Books.
+
+Reichstein, M., Camps-Valls, G., Stevens, B., Jung, M., Denzler, J., & Carvalhais, N. (2019). Deep learning and process understanding for data-driven Earth system science. *Nature*, 566(7743), 195-204.
+
+Silver, D., Hubert, T., Schrittwieser, J., Antonoglou, I., Lai, M., Guez, A., ... & Hassabis, D. (2018). A general reinforcement learning algorithm that masters chess, shogi, and Go through self-play. *Science*, 362(6419), 1140-1144.
+
+Topol, E. J. (2019). *Deep medicine: How artiﬁcial intelligence can make healthcare human again*. Basic Books.
+
+Wu, Y., Kirillov, A., Massa, F., Lo, W. Y., & Girshick, R. (2021). Detectron2: A PyTorch-
+
+based modular object detection library. *arXiv preprint arXiv:2102.00756*.
+
+Yu, K. H., Beam, A. L., & Kohane, I. S. (2018). Artiﬁcial intelligence in healthcare.
+
+*Nature biomedical engineering*, 2(10), 719-731.
+
+How AI Vindicates Classical Theories of Meaning: Evidence from Large Language Models for the Semantics-Pragmatics Distinction`
     },
     {
       id: "section-8",
       title: "Section 8",
-      content: `Step 9: But remember Step 2—we do know about things. We do know their sizes, temperatures, etc. The way to make this all work is to say: things are our perceptions of them. We know our perceptions obviously. (So if we say that rocks, trees, etc., are our perceptions, then we can explain how we can know them.) And we also know that perceptions can’t be representations of things. So we say that perceptions don’t represent reality: they are reality.
+      content: `Abstract: This paper argues that the demonstrated capabilities of large language models (LLMs) provide surprising empirical support for classical theories of meaning, particularly the distinction between semantics and pragmatics and the reality of compositional literal meaning (Partee, 2018). While LLMs employ connectionist architectures rather than classical computational ones, their ability to systematically process novel sentences and distinguish between literal and contextual meaning suggests that key insights of classical semantic theory capture genuine features of linguistic understanding, even if the underlying mechanisms differ from those traditionally posited (Bommasani et al., 2021).
 
-Conclusion: For something to exist s i for it to be perceived. The perception doesn’t represent the thing. The perception constitutes the thing.
+Introduction
 
-The problem with Berkeley’s argument: its failure to take into account the relational nature of perceptual information
+Classical theories of linguistic meaning, as exempliﬁed by philosophers and
 
-Berkeley’s argument fails. But the reason why it does must be understood in terms of a rather subtle point about sense-perception—a point that will initially be hard to understand but that, after being stated abstractly, will be made clear with some examples.
+linguists in the tradition of Russell (1905), Carnap (1947), Chomsky (1957), and
 
-Our senses give us relational information. They tell us how things are in relation to one another and in relation to ourselves. They apprise us, not of absolute, but of relative heights, distances, velocities, temperatures, and masses; our eyes tell us, not that the car is going 35 mph, but that it is going faster than that other car; our muscles, when we exert ourselves, tell us not that the barbell weighs 215 pounds, but that it weighs more than the barbells we tried to move a moment ago. Our senses tell us, not that Smith is 7-feet tall, but that he is much taller than Jones. And our senses tell us where things are, not in relation to some absolute coordinate system, but in relation to us. So the information given to us by our senses is relational in two senses: objects are related to one another; and they are also related to an egocentric, as opposed to universal, coordinate system.
+Fodor (1975), maintain several key distinctions and claims about the nature of linguistic understanding:
 
-Once this is taken into account, it is clear why Berkeley’s argument crumbles. Consider a situation where X is walking at a rate of 1 mph, Y is sprinting at a rate of 30 mph, and Z is driving at a rate of 90 mph. (X, Y, and Z can see each other; they have good vision and normal cognitive capacities. So they know, at least approximately, what their relative velocities are.) According to Berkeley, X’s perception of Y is simply this: Y IS MOVING SLOWLY. And, according to Berkeley, Z’s perception of Y is simply: Y IS MOVING SLOWLY. And, on this basis, Berkeley concludes that Y’s state of motion (his velocity and, by similar arguments, his trajectory) exists only in the mind (or, more accurately, in the minds of X and Z and any other observers of Y). But Berkeley has misreported what the relevant individuals are being told by their own eyes. X’s eyes don’t tell him: Y IS MOVING FAST. They tell him: Y IS MOVING FASTER THAN I AM. And Z’s eyes don’t tell him: Y IS MOVING SLOWLY. They tell him: Y IS MOVING MORE SLOWLY THAN I AM.
+1. A fundamental distinction between semantics (literal meaning) and pragmatics (communicated meaning)
 
-So when we consider what Y’s eyes are telling him, and put it together with what Z’s are telling him (Z), what we get is this:
+The reality of compositional literal meaning distinct from contextual interpretation
 
-Z is moving fast then Y, and Y is moving faster than X.
+The systematic nature of linguistic understanding, particularly in handling novel sentences
 
-But there is nothing incoherent about (i). It does indeed attribute two properties to Y (namely, the property of moving slower than Z and the property of moving faster than X). But there is no reason why a thing can’t simultaneously have both properties; for those properties are not incompatible—they aren’t like the properties “square” and “circle.” (i) describes a state of affairs that can, without any incoherence or self- contradiction, be attributed to the external world.
+These views have faced signiﬁcant challenges from multiple directions. Speech-act theorists like Grice (1989) and Searle (1969) argue for the primacy of speaker intentions in determining meaning, while philosophers like Wittgenstein (1953) and proponents of discourse theory contend that meaning is inherently contextual. Both camps suggest that the classical view incorrectly posits unnecessary mental machinery and problematic Platonic entities. This paper argues that the demonstrated capabilities of large language models provide surprising empirical support for key aspects of the classical view, even while potentially requiring revisions to traditional assumptions about implementation.
 
-This reasoning is easily extended to undermine Berkeley’s argument in its entirety, as another story will help make clear. X is a tiny person—he’s 1- inch tall (but otherwise like us: good vision, good reasoning skills, etc.) Y is 1-foot tall (same qualification). And Z is 6-feet tall (same qualification). They can all see one another. According to Berkeley, here’s what’s going on: Z’s eyes tell him: Y IS TINY. X’s eyes tell him (X): Y IS HUGE. Berkeley concludes Y is both tiny and huge and that, since nothing can be both tiny and huge, size must be in the mind of the observer and not in the thing
+2. Evidence from Novel Sentence Processing
 
-observed. But Berkeley is wrong about what X and Z are told by their senses. X’s eyes tell him: Y IS MUCH LARGER THAN I AM. Z’s senses tell him (Z): Y is much smaller than I am. So when we put together what X and Z are told by their senses, what we get is:
+Consider the sentence: "There exists a colorless green dream and it sleeps furiously" (adapting Chomsky's famous example). Despite its semantic anomalousness, LLMs can systematically:
 
-X is smaller than Y, and Y is smaller than Z.
+Draw valid inferences from this premise (e.g., "there exists a dream," "something is both colorless and green")
 
-And there is nothing incoherent about (ii). It doesn’t ascribe incompatible properties to Y, and it doesn’t therefore require that we abandon the view that size is in things themselves, as opposed to the minds of their observers.
+Identify sentences that would entail it
 
-Some additional illustrations of these principles may be in order. X is super-strong and moves barbell B easily. Y is not so strong and can barely get B to budge. According to Berkeley, X’s kinesthetic sensations (i.e., the feelings of resistance that he has when moving B) tell him: B IS LIGHT. And, according to Berkeley, Y’s kinesthetic sensations tell him: B IS HEAVY. But, contrary to what Berkeley holds, X’s sensations don’t give him a message of the form: B’s MASS IS SUCH AND SUCH. They give him relational message. They tell him what the relation is between (a) X’s making a certain degree of effort and (b) B’s moving by a certain amount. So X’s sensations tell him how B’s resistance to motion compares with his own ability to overcome such resistance. By similar reasoning, Y’s sensations tell him (Y) how B’s resistance to motion compares with his (B’s) ability to overcome such resistance. So when we put what X’s sensations are telling him together with what Y’s sensations are telling him, what we get is:
+Process its logical and grammatical structure independently of its semantic coherence
 
-The ratio of X’s ability to move things to B’s resistance to being moved is higher than the ratio of Y’s ability to move things to B’s resistance to being moved.
+This capability with novel sentences cannot be explained purely through statistical pattern matching of complete sentences, as the system has never encountered this exact formulation (Manning et al., 2022). Instead, it demonstrates understanding of:
 
-(iii) is a perfectly consistent message. In fact, it’s consistent with, and confirms, what we already knew. We knew that X was strong, and that Y was not so strong; and, given that information, it was to be expected that X would have an easier time moving B than Y and, also, that this would be borne out by the kinesthetic sensations experienced by these individuals. To sum up,
+Component meanings
 
-once it is made clear that our sensations and perceptions give us relational information, it turns out that, although our senses are obviously wrong some of the time, they don’t, contrary to Berkeley argued, systematically give us contradictory reports.
+Grammatical structure
 
-Here is one example to drive these points home. X is a hand that has just been immersed in ice-cold water. Y is a hand that is been soaking in water that is very hot (but not so hot that it damages Y). B is a bucket of room- temperature water. Here is what Berkeley says (this is a paraphrase, not a quotation):
+Compositional rules for combining these elements
 
-“When X is immersed in B, his hand says: THIS WATER IS HOT. And when Y is immersed in B, his hand says: THIS WATER IS COLD. So X and Y say opposed things about the water in B. Therefore, B’s temperature isn’t in B; it’s in the observer’s mind.”
+This provides evidence for some form of compositional understanding, even if implemented differently than in classical computational models (Lake & Murphy, 2021).
 
-But Berkeley is wrong about what X and Y say. Remember that perceptual information is relational. When immersed in B, X doesn’t say: THIS WATER IS HOT. It says: THIS WATER IS MUCH HOTTER THAN
+Convergent Paths to Compositional Understanding: Human and AI Language Acquisition
 
-THE WATER I WAS JUST IN. And, when immersed in B, Y doesn’t say: THIS WATER IS COLD. It says: THIS WATER IS MUCH COLDER THAN THE WATER I WAS JUST IN.
+First Language Acquisition in Humans
 
-So when we put together the messages that X and Y present to their own, we get:
+Consider how a person X acquires their ﬁrst language. Since X has no prior language to map new expressions onto, they must begin with direct encounters with language in use. The process appears to proceed as follows (Tomasello, 2003):
 
-The water in the bucket is warmer than the water that my left hand was in prior to being in the bucket, and the water in the bucket is colder than the water that my right hand was in prior to being in the bucket.
+Initial Phase: X begins by grasping approximate communicated meanings in
 
-There is nothing incoherent about (iv); it doesn’t attribute incompatible properties to anything; nor, therefore, does it require us to deny the mind- independence of any aspect of reality.
+speciﬁc contexts.
 
-How we actually learn what properties things have`
+Pattern Recognition: X notices systematic variations in:
+
+How the same sentence means different things in different contexts
+
+How similar sentences relate to each other
+
+How structurally analogous sentences function
+
+Triangulation: Through exposure to an expanding set of sentences and their contextual meanings, X begins to develop increasing grasp of compositional structure (Bloom, 2000).
+
+Emergence of Literal Meaning: Eventually, X develops the ability to ﬁrst assign a context-independent "default" meaning based on compositional structure, then modify this based on contextual factors (Pinker, 2007).
+
+Language Learning in AI Systems
+
+AI systems like large language models learn language quite differently (Brown et al., 2020):
+
+Training exclusively on text data
+
+No direct access to situational contexts
+
+Learning purely from expression-to-expression patterns
+
+Massive parallel exposure rather than sequential development
+
+Convergent Development of Compositional Understanding
+
+Despite these profound differences in learning conditions and data sources, both humans and AI systems appear to develop similar capabilities (McClelland et al., 2020):
+
+Different but Related Data Sets:
+
+Humans learn from correlations between expressions and situations
+
+AI learns from extensive patterns of expression-to-expression relationships
+
+Both are fundamentally statistical learning processes
+
+Triangulation to Compositionality:
+
+Both eventually develop ability to process novel sentences compositionally
+
+This suggests literal meaning is real but emergent, rather than primary
+
+Statistical Learning and Compositionality
+
+Two Types of Statistical Data
+
+Human language learners work with two distinct types of statistical patterns
+
+(Saffran et al., 2018):
+
+Expression-to-expression patterns (correlations between linguistic elements)
+
+Expression-to-situation patterns (correlations between expressions and contexts
+
+of use)
+
+Emergence of Compositional Understanding
+
+The fact that LLMs develop compositional capabilities through statistical learning suggests that compositionality need not require classical computational implementation (Potts, 2019). This indicates that the key insights of classical semantic theory about the nature of meaning can be separated from speciﬁc claims about implementation.
+
+Addressing Critics
+
+The Speech-Act Challenge
+
+Grice (1989) takes the radical position that sentence meaning is reducible to speaker meaning. Searle (1969) advances a similar but less extreme view, emphasizing the primacy of speaker intentions in determining meaning.
+
+The evidence from AI systems strongly counters this view (Bender & Koller, 2020):
+
+LLMs can systematically process and understand novel sentences without any access to speaker intentions
+
+They demonstrate stable compositional understanding across contexts
+
+They can distinguish between literal content and contextual implications
+
+Wittgenstein and Discourse Theory
+
+Wittgenstein (1953) and discourse theorists raise additional objections to classical views. However, the LLM example shows how systematic, compositional understanding can emerge without requiring classical computational architecture (Clark, 2019).
+
+Synthesizing the Evidence
+
+The capabilities of LLMs suggest a middle path that preserves key classical insights
+
+while acknowledging critics' valid points (Pelletier, 2017).
+
+Implications for Semantic Theory
+
+The evidence from LLMs suggests several important conclusions (Potts, 2019):
+
+Some form of the semantics-pragmatics distinction captures real features of linguistic understanding
+
+Compositional literal meaning is real, even if implemented differently than traditionally assumed
+
+Statistical learning can give rise to systematic understanding
+
+Classical insights about the nature of meaning can be separated from classical claims about implementation
+
+Conclusion
+
+While AI systems may process language differently than humans and may learn through different mechanisms than those posited by classical theories, their demonstrated capabilities provide surprising support for key classical distinctions in semantic theory (Manning et al., 2022). This suggests that while traditional views may need revision, their core insights about the nature of linguistic meaning capture genuine features of language understanding.
+
+References
+
+Bender, E. M., & Koller, A. (2020). Climbing towards NLU: On meaning, form, and understanding in the age of data. In *Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics* (pp. 5185-5198).`
     },
     {
       id: "section-9",
       title: "Section 9",
-      content: `As we’ve noted, our senses give us only relational information; they tell us, not that the object x weighs 80 pounds, but that it weighs more than object y; not that object x is moving at a rate of 50 mph, but that it is moving faster than y; not that x has a temperature of 78°, but that x is warmer than y; and so on. At the same time, we’re obviously capable of learning objects’ actual masses, temperatures, and such. But how is this possible if our senses give us only relational information?
+      content: `Bloom, P. (2000). *How children learn the meanings of words*. MIT Press.
 
-To answer this question, we must take a brief detour through the philosophy of science. Suppose you decide to measure time in terms of your own heart rate. You’ll find that, when you do vigorous exercise, everything in the universe (other than your heart rate itself) slows down. (Your heart rate does not itself slow down; for, being the standard of comparison, its rate is by definition constant.) And you’ll find that, when you are calm and relaxed, everything in the universe speeds up.
+Bommasani, R., Hudson, D. A., Adeli, E., Altman, R., Arora, S., von Arx, S., ... & Liang, P. (2021). On the opportunities and risks of foundation models. *arXiv preprint arXiv:2108.07258*.
 
-Here you can say one of two things. (i) Because of some strange law, your exercising causes the entire universe (except for your heart itself) to slow down (and your ceasing to exercise causes it to speed up). (ii) You shouldn’t measure rates of change with respect to your heart rate, since doing so creates otherwise absent causal anomalies and demands that relatively simple physical laws be replaced with exceedingly complicated ones.
+Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., ... & Amodei,
 
-Obviously (ii) is the right choice. You shouldn’t regard your heart rate as a periodic process. You should say that it’s your heart rate that’s changing, not the entire universe.[10]
+D. (2020). Language models are few-shot learners. *arXiv preprint
 
-Comparable points hold with respect to all degree properties. (By a “degree property,” I mean one that can be had to varying degrees. So coldness is a degree property, since one thing can be colder than another. But the property of being divisible by two is not, since a number either has that property or it doesn’t.) Suppose a consequence of taking object L to have a constant length is that, when L is put in a freezer, everything in the universe (except for L itself) expands and that, when x is put in boiling water, everything in the universe shrinks. In that case, obviously, you shouldn’t take L to have an unchanging length; you shouldn’t take it as your standard of comparison. The principle implicit in all this is that, if one learns that there has been a change in the difference between x and y in respect of how much they have degree property phi, one should regard the extent to which x has
+arXiv:2005.14165*.
 
-phi as having changed less than the degree to which y has phi if and only if doing so is less costly, from an explanatory viewpoint, than it would be to regard y as having undergone less change (in that respect) than y or to regard x and y as having undergone equal amounts of change (same qualification). So if fewer causal anomalies are created by regarding y as having undergone less phi-change than x than are created by regarding x as having undergone more phi-change than y, then one should not regard x as approximating, to a higher degree than y, to a condition of phi-uniformity. And if fewer causal anomalies are created by regarding x and y as having undergone equal amounts of phi-change than are created by supposing one of them to have undergone more phi-change than the other, then one should regard neither x nor y as approximating a condition of phi-uniformity to a higher degree than the other. Otherwise one should regard x as approximating to a condition of phi-uniformity to a higher degree than x.
+Carnap, R. (1947). *Meaning and necessity: A study in semantics and modal logic*. University of Chicago Press.
 
-How this last point relates to sense-perception
+Chomsky, N. (1957). *Syntactic structures*. Mouton.
 
-Our senses constantly give us information about comparative rates of change. One’s eyes might tell one, for example, that the apparent size of the man is changing faster than the apparent size of the tree. The man’s apparent size, so one’s eyes tell one, is shrinking faster than the tree’s apparent size, even though the apparent size of each one is shrinking. Given this raw, pre- inferential, visual information, one holds any one of the following:
+Clark, A. (2019). *Surﬁng uncertainty: Prediction, action, and the embodied mind*. Oxford University Press.
 
-One’s distance from the man and the tree remains constant; but the man and the tree are both shrinking, and the man is shrinking faster than the tree.
+Fodor, J. A. (1975). *The language of thought*. Harvard University Press. Grice, H. P. (1989). *Studies in the way of words*. Harvard University Press.
 
-One is moving away from both the man and the tree (and, therefore, one’s distance from the man and the tree is not constant), but the distance between the man and the tree remains constant; and, whereas the man is shrinking, the tree’s size remains constant.
+Lake, B. M., & Murphy, G. L. (2021). Word meaning in minds and machines.
 
-One is moving away from both the man and the tree, but the distance between the man and the tree remains constant; and, even though both the man and the tree are shrinking, the man is doing so at a faster rate than the tree.
+*Psychological Review*, 128(3), 509-539.
 
-The tree’s size remains constant, and so does the man’s; the man is moving away from the tree in one direction, and you are moving away from the tree in the opposite direction.
+Manning, C. D., Clark, K., Hewitt, J., Khandelwal, U., & Levy, O. (2022). Emergent
 
-Each of (i)–(iv) is consistent with the raw information contained in the previously described perception. But a world where any one of (i)–(iii) was correct would ceteris paribus be a world that was replete with causal anomalies absent from a world where (iv) was correct. This means that, if one were to countenance any one of (i)–(iii), one’s understanding of the world and the forces that govern it would undergo a weakening that it would not undergo were one instead to countenance (iv).
+linguistic structure in artiﬁcial neural networks trained by self-supervision.
 
-It is for this reason, then, that ceteris paribus one countenances (iv), and not any one of (i)–(iii). It is for this reason, that, after exercising vigorously, one believes that one’s heart rate sped up and not that the rest of the world slowed down; that, after lifting weights for a year, one became stronger and not that everything became lighter; that, on leaving a steam room, one’s body that has become warmer and not that the world that has become colder; and so on.
+*Proceedings of the National Academy of Sciences*, 119(30), e2115730119.
 
-So even though it is obviously through sense-perception that we learn objects’ masses, speeds, temperatures, and so on, we don’t sense-perceive them, at least not directly. Although it is through sense-perception that one learns that the water is 78°, one doesn’t sense-perceive that the water has that temperature. What one sense-perceives is that the water is warmer than x and colder than y. Given this information, one is justified in believing that the water’s temperature is 78° just in case, in doing so, one is undermining the integrity of one’s understanding of physical reality less than one would be in not doing so. Basically, objects’ actual properties are inferred from sense- perceptions and not directly sense-perceived; and the relevant rule of inference is: “of the various ways of accommodating the raw, sensory data that you’ve been given (and there will always be several such ways), the right one is the one that is the least ad hoc (that posits the fewest causal anomalies, that has the most explanatory fertility, etc.).”
+McClelland, J. L., Hill, F., Rudolph, M., Baldridge, J., & Schütze, H. (2020). Placing language in an integrated understanding system: Next steps toward human-level performance in neural language models. *Proceedings of the National Academy of Sciences*, 117(42), 25966-25974.
 
-Primary vs. Secondary properties
+Partee, B. H. (2018). *Formal semantics: Origins, issues, early impact*. The Baltic
 
-Like John Locke, Berkeley distinguishes between primary properties and secondary properties.[11] Examples of primary properties are shape, size, density, liquidity, solidity, gaseousness, and state of motion. Examples of secondary properties are sweetness, smell, color, and timbre.[12]
+International Yearbook of Cognition, Logic and Communication.
 
-For a thing to have a given secondary property—e.g., for it to have the taste of Snicker’s bar—is for that thing to be prone to induce sensations of a certain kind in creatures of a given kind.
+Pelletier, F. J. (2017). Compositional semantics. In *Oxford Research Encyclopedia
 
-For a thing to have a given primary property is for it to have an effect of a given kind on the conditions that objects must meet to occupy a certain region of space-time. By virtue of being round (or gaseous), a thing has certain effects on would-be occupants of its current location that, other things being equal, it wouldn’t have were it square-shaped (or solid) instead.
+of Linguistics*.
 
-According to some, the essence of Berkeley’s argument for idealism is that primary properties are really secondary properties.[13] Thus interpreted, Berkeley’s argument is as follows:`
+Pinker, S. (2007). *The stuff of thought: Language as a window into human nature*. Penguin.
+
+Potts, C. (2019). A case for deep learning in semantics: Response to Pater.
+
+*Language*, 95(1), e115-e124.
+
+Russell, B. (1905). On denoting. *Mind*, 14(56), 479-493.
+
+Saffran, J. R., Werker, J. F., & Cohen, L. B. (2018). The development of language: An integrative perspective. *Wiley Interdisciplinary Reviews: Cognitive Science*, 9(4), e1389.
+
+Searle, J. R. (1969). *Speech acts: An essay in the philosophy of language*. Cambridge University Press.
+
+Tomasello, M. (2003). *Constructing a language: A usage-based theory of language acquisition*. Harvard University Press.
+
+Wittgenstein, L. (1953). *Philosophical investigations*. Macmillan.
+
+How AI Vindicates Classical Theories of Grammar: Evidence from Large Language Models for the Syntax-Semantics Interface
+
+Abstract: This paper argues that the demonstrated capabilities of large language models (LLMs) provide surprising empirical support for classical theories of grammar, particularly regarding the relationship between syntax and semantics (Manning et al., 2022). While LLMs employ connectionist architectures rather than classical computational ones, their ability to process structural relationships independently of meaning while maintaining systematic syntax-semantics mappings suggests that key insights of classical grammatical theory capture genuine features of language, even if the underlying mechanisms differ from those traditionally posited (Linzen & Baroni, 2021).
+
+Introduction
+
+Classical theories of grammar, as exempliﬁed by linguists and philosophers in the tradition of Chomsky (1957, 1965), Montague (1974), and their successors, maintain several key claims about the relationship between syntax and semantics:
+
+The autonomy of syntax - grammatical structure operates according to its own principles, independent of meaning
+
+Systematic mapping between syntax and semantics - grammatical structures systematically determine possible meanings
+
+Compositionality - the meaning of complex expressions is determined by their syntactic structure and the meanings of their parts
+
+These views have faced signiﬁcant challenges. Cognitive linguists like Langacker (2008) and Lakoff (1990) argue that grammar is inherently meaningful and emerges from general cognitive patterns. Construction grammarians (Goldberg, 2006) contend that form-meaning pairings are primitive and that abstract syntax is unnecessary. Both camps suggest that the classical view incorrectly separates form from meaning and posits unnecessary levels of structural abstraction.
+
+Evidence from Structural Processing
+
+Consider how LLMs handle sentences like "Colorless green ideas sleep furiously" or "The dog who the cat who the rat bit chased barked." Despite their semantic oddness or processing difficulty, LLMs can systematically (Futrell et al., 2019):
+
+Process their hierarchical structure independently of meaning
+
+Generate grammatically parallel sentences preserving structural relations
+
+Identify valid syntactic transformations regardless of semantic coherence
+
+This capability demonstrates:
+
+Processing of abstract structural relationships
+
+Independence of syntactic and semantic processing
+
+Systematic mapping between structure and possible interpretations
+
+The fact that LLMs can process structure independently of meaning, while maintaining systematic form-meaning mappings, suggests some separation of syntactic and semantic levels, even if implemented differently than in classical models (Hawkins et al., 2020).
+
+Convergent Paths to Structural Understanding
+
+Grammar Learning in Humans
+
+Human language acquisition appears to involve (Tomasello, 2003):
+
+Initial holistic learning of form-meaning pairs
+
+Gradual abstraction of structural patterns
+
+Development of separate but linked syntactic and semantic competencies
+
+Emergence of ability to process structure independently of meaning
+
+Structure Learning in AI Systems LLMs learn differently (Brown et al., 2020):
+
+Training on pure text data
+
+Massive parallel exposure
+
+No explicit structural rules
+
+Learning purely from distributional patterns
+
+Convergent Capabilities
+
+Despite these differences, both humans and LLMs develop similar abilities
+
+(McClelland et al., 2020):
+
+Processing of abstract structure
+
+Separation of form and meaning
+
+Systematic form-meaning mappings
+
+Compositional interpretation
+
+This convergence suggests these properties reﬂect fundamental features of
+
+language rather than artifacts of particular learning mechanisms (Bisk et al., 2020).
+
+Statistical Learning and Structural Knowledge
+
+Emergence of Abstract Structure
+
+The fact that LLMs develop abstract structural knowledge through statistical
+
+learning suggests that (Linzen et al., 2016):
+
+Structural abstraction need not be innate
+
+Statistical learning can give rise to systematic knowledge
+
+Form-meaning separation can emerge from usage patterns
+
+Implementation-Independent Insights
+
+LLMs demonstrate that key classical insights about syntax-semantics relations can be vindicated without commitment to speciﬁc claims about (Potts, 2019):
+
+Innate knowledge
+
+Classical computational architecture
+
+Particular formal representations
+
+Addressing Critics
+
+The Cognitive Grammar Challenge
+
+Cognitive grammarians argue that (Langacker, 2008):
+
+Grammar is inherently meaningful
+
+Abstract syntax is unnecessary
+
+Structural patterns emerge from meaning and use
+
+However, LLMs demonstrate (Tenney et al., 2019):
+
+Processing of structure independent of meaning
+
+Systematic structural generalizations
+
+Form-meaning mappings mediated by abstract structure
+
+Construction Grammar
+
+Construction grammarians contend that (Goldberg, 2006):
+
+Form-meaning pairs are primitive
+
+Abstract syntax is an unnecessary intermediary
+
+Structural patterns are learned directly from usage
+
+LLM evidence suggests (Manning et al., 2020):
+
+Abstract structural patterns emerge even from pure usage data
+
+These patterns operate semi-autonomously
+
+They systematically constrain interpretation
+
+Synthesizing the Evidence
+
+LLMs suggest a middle path (Bender & Koller, 2020):
+
+Abstract structure is real but emergent
+
+Syntax and semantics are separable but linked`
     },
     {
       id: "section-10",
       title: "Section 10",
-      content: `Berkeley’s argument (BA): For a thing to have a given secondary property is for it to taste, smell, feel, etc., a certain way. Some philosophers hold that, in this respect, shape, size, and other so-called primary properties are fundamentally different from secondary properties. But they’re wrong. Shape, size, etc., are quite as observer- dependent as taste, color, etc. When you’re near the house, it looks big (we’re assuming that your perception is accurate); and when you’re far from the house, it looks small (same qualification). Of course, we could say that the size an object seems to have is different from the size it actually has. But in that case, we’d be stuck saying that our senses tell us nothing, or next to nothing, about the external world, which is absurd. It follows (for the reasons given in 6.1) that the objects of sense-perception are identical with our perceptions of them.
+      content: `Statistical learning can yield systematic knowledge
 
-The problem with BA is that, contrary to what it says, your first house- perception is consistent with your second house-perception. The first perception doesn’t say that the house is big. It tells you how its size compares with those of various objects. It tells you that it’s shorter than the telephone pole next to it, but taller than the cactus in front of it, etc. The comparative
+Implications for Grammatical Theory
 
-information given to you by your second perception is consistent with it. The relative apparent sizes of the cactus, house, and telephone pole are the same.
+The evidence suggests (Chowdhury & Linzen, 2021):
 
-In the second perception, the house appears the way that small things appear when looked at from up close. And that is the one and only sense in which the house “looks small.” But you’re not looking at the house from up close. You’re looking at it from far away. And your perception isn’t telling you that the house is close by and looks that way. It’s telling you that you’re far away from the house and it looks that way. So it isn’t telling you that the house is small. It’s actually telling you that it’s quite big.
+Some separation of syntax and semantics captures real features of language
 
-When you’re near the house, your house-image hogs up your entire field of vision. It occupies more space on your visual map. When you’re far from the house, your field of vision has to include a great many objects other than the house. So it doesn’t eat up very much map-space. Thus, measured in terms of how much map-space they eat up, the first house-image is larger than the second house- image.
+This separation can emerge from usage
 
-But that doesn’t mean that those perceptions make different statements concerning the size of the house. On a map the size of a postage stamp, the discoloration that represents Denmark will be miniscule. On a map the size of the side of a big house, the corresponding discoloration will be much bigger. But that doesn’t mean that Denmark is small according to the small map and big according to the big one. Each of those maps tells you that Denmark’s actual size corresponds to the relative, not the absolute, size of the picture of Denmark on that map. The bigger that discoloration is in relation to the other nation- representations on that map, the bigger the size thereby attributed to Denmark. Thus, the size attributed to Denmark by the small map might be twice that attributed to it by the big map.
+Classical insights about form-meaning relations can be preserved while
 
-The same thing mutatis mutandis is true of visual images. A big house no more “looks small” when looked at from far away is identical than Denmark “looks small” on the tiny map. When the house is looked at from far away, the corresponding house-image is small (i.e., it eats up a comparatively small amount of visual space). But that’s consistent with that very perception’s representing that very house as being huge.
+abandoning speciﬁc claims about:
 
-BA embodies a spurious understanding of what secondary properties are
+Innateness
 
-The health effects of eating a foul smelling cut of meat are very different from the health-effects of eating a wholesome smelling cut of meat that is otherwise observationally just like the first. The way a piece of meat smells is an indication of its ability to nourish. For this reason, otherwise hard to obtain causal knowledge is easily obtained and otherwise hard to make predictions are easily made.
+Implementation
 
-Differences secondary properties always correlate with causal differences. In many cases, day-to-day experience makes it clear what causal properties are associated with possession of a given secondary property. (Day-to-day experience makes it clear that things with certain tastes and smells are not fit to drink.) In other case, day-to-day experience doesn’t do this. (Day-to-day experience doesn’t make it clear how an object that is red differs in respect of its causal properties from one that is green but is otherwise identical.) But if a given object has a given secondary property, it ipso facto has some causal property that it wouldn’t otherwise have.
+Formal representation
 
-For this reason, secondary properties are not in any relevant sense “subjective.” The term “subjective,” as John Searle (1992) points out, has two very different meanings. To say that such and such is “subjective” can mean that
-its existence presupposes that of some subject, or it can mean that it embodies prejudices or other subject-specific idiosyncrasies that tend to inhibit the acquisition of knowledge.
+Conclusion
 
-My belief that 2 + 2 = 4 is subjective in sense (i). That belief presupposes the existence of a subject. There can’t be disembodied beliefs floating about.
+While LLMs process language differently than humans and learn through different mechanisms than those posited by classical theories, their capabilities provide surprising support for key classical distinctions in grammatical theory (Baroni, 2020). This suggests that while traditional views may need revision, their core insights about the relationship between form and meaning capture genuine features of language.
 
-[14] But that belief isn’t subjective in sense (ii). It is (so we will assume) based on rational consideration of the relevant information. By contrast, my intense fear of people who wear plaid shirts (which is based, not on rational consideration of the relevant data, but on childhood traumas that we needn’t discuss) is subjective in sense (ii). In other words, it is rooted in peculiarities of my own person that make it harder for me than it would otherwise be to
+References
 
-see things as they are. My olfactory perception that the maggot-infested meat in front of me smells awful is subjective in sense (i) but not in sense (ii). It is subjective only in the trivial and irrelevant sense in which any mental entity, even a coolly made judgment, is subjective: it is subjective in the same way as my rational and informed belief that 2+2=4 is subjective. But it isn’t subjective in the same way as my prejudice-driven fear of people who wear plaid shirts.
+Baroni, M. (2020). Linguistic generalization and compositionality in modern artiﬁcial neural networks. *Philosophical Transactions of the Royal Society B*, 375(1791), 20190307.
 
-Bearing this in mind, suppose that, all of a sudden, the way things smelled was no indication as to whether they were rotten or not. So, for example, a putrid-smelling cut of meat might or might not be good to eat—its smell would give you no information as to its fitness as a source of nourishment—the same being true of a wholesome-smelling cut of meat. In general, we wouldn’t know anything about an object’s causal properties from the way it smelled. But we often know a lot about a thing’s causal properties from the way it smells. Smells correlate extremely reliably with certain causal features of objects—sometimes much more reliably than other properties. Sometimes the way thing smells is the only indication (short of eating it or sending it to a toxicology lab) that it’s laced with poison or that it’s completely rotten.
+Bender, E. M., & Koller, A. (2020). Climbing towards NLU: On meaning, form, and understanding in the age of data. In *Proceedings of ACL 2020*.
 
-Smells track primary properties; they track facts about microstructure that would otherwise be hard to detect. If a police-detective suspects that X is pure cocaine, he can verify his hypothesis by (i) snorting X, which would have various adverse consequences, (ii) sending X to a forensics laboratory, which would be extremely slow, or (iii) tasting it, which would be quick and easy.
+Bisk, Y., Holtzman, A., Thomason, J., Andreas, J., Bengio, Y., Chai, J., ... & Turian, J.
 
-A relevant fact about method (ii) is that many scientific techniques would have been impossible to develop had there not been reliable correlations between microstructure and odor. This is true of secondary properties generally.`
+(2020). Experience grounds language. *arXiv preprint arXiv:2004.10151*.
+
+Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., ... & Amodei,
+
+D. (2020). Language models are few-shot learners. *arXiv preprint
+
+arXiv:2005.14165*.
+
+Chomsky, N. (1957). *Syntactic structures*. Mouton.
+
+Chomsky, N. (1965). *Aspects of the theory of syntax*. MIT Press.
+
+Chowdhury, S. A., & Linzen, T. (2021). Evaluating syntactic abilities of neural language models. *Annual Review of Linguistics*, 7, 389-409.
+
+Futrell, R., Wilcox, E., Morita, T., Qian, P., Ballesteros, M., & Levy, R. (2019). Neural language models as psycholinguistic subjects. *Language, Cognition and Neuroscience*, 34(10), 1187-1209.
+
+Goldberg, A. E. (2006). *Constructions at work: The nature of generalization in language*. Oxford University Press.
+
+Hawkins, J. A., Wexler, K., & Lepore, E. (2020). What can formal linguistics learn from
+
+deep learning? *Linguistic Inquiry*, 51(4), 811-834.
+
+Lakoff, G. (1990). *Women, ﬁre, and dangerous things: What categories reveal about the mind*. University of Chicago Press.
+
+Langacker, R. W. (2008). *Cognitive grammar: A basic introduction*. Oxford University Press.
+
+Linzen, T., & Baroni, M. (2021). Syntactic structure from deep learning. *Annual
+
+Review of Linguistics*, 7, 195-212.
+
+Linzen, T., Dupoux, E., & Goldberg, Y. (2016). Assessing the ability of LSTMs to learn syntax-sensitive dependencies. *Transactions of the Association for Computational Linguistics*, 4, 521-535.
+
+Manning, C. D., Clark, K., Hewitt, J., Khandelwal, U., & Levy, O. (2020). Emergent linguistic structure in artiﬁcial neural networks trained by self-supervision. *PNAS*, 117(48), 30046-30054.
+
+McClelland, J. L., Hill, F., Rudolph, M., Baldridge, J., & Schütze, H. (2020). Placing
+
+language in an integrated understanding system. *PNAS*, 117(42), 25966-25974.
+
+Montague, R. (1974). *Formal philosophy: Selected papers of Richard Montague*. Yale University Press.
+
+Potts, C. (2019). A case for deep learning in semantics: Response to Pater.
+
+*Language*, 95(1), e115-e124.
+
+Tenney, I., Das, D., & Pavlick, E. (2019). BERT rediscovers the classical NLP pipeline.
+
+In *Proceedings of ACL 2019*.
+
+Tomasello, M. (2003). *Constructing a language: A usage-based theory of language acquisition*. Harvard University Press.
+
+How AI Vindicates the Alignment of Grammar and Logic: Evidence from Large Language Models for the Unity of Form
+
+Abstract: This paper argues that the demonstrated capabilities of large language models (LLMs) provide surprising empirical support for the alignment of grammatical and logical form (Chowdhury & Linzen, 2021). While philosophers have traditionally posited a divergence between grammatical and logical structure, LLMs' ability to make correct inferences without FOL-style logical forms suggests that grammatical structure itself guides valid reasoning (Manning et al., 2022). This indicates that the perceived misalignment between grammatical and logical form may be an artifact of our chosen formal systems rather than a feature of language itself.
+
+Introduction
+
+The distinction between logical and grammatical form has been a cornerstone of philosophical thinking about language since Frege (1892) and Russell (1905). This view maintains that:
+
+Sentences with similar grammatical forms can have different logical forms
+
+Understanding logical form is necessary for proper reasoning
+
+Surface grammar can mislead if not translated into proper logical form
+
+For example, philosophers argue that while "John snores" and "nobody snores" share grammatical form (subject-predicate), they differ in logical form (Montague, 1974):
+
+"John snores" → simple predication
+
+"nobody snores" → universal negative quantiﬁcation
+
+Evidence from AI Language Processing
+
+Direct Learning of Inferential Patterns
+
+Consider how LLMs handle quantiﬁed expressions (Brown et al., 2020):
+
+They correctly process "nobody snores" without:
+
+Translating to FOL
+
+Positing hidden logical form
+
+Being misled by surface grammar
+
+They make appropriate inferences:
+
+From "nobody snores" to "there are no snorers"
+
+Without positing entities named "nobody"
+
+Without explicit quantiﬁcational analysis
+
+They handle related expressions systematically:
+
+"everybody," "somebody," "no philosopher"
+
+Without diverging from grammatical structure
+
+While maintaining valid inference patterns
+
+The Non-Role of Traditional Logical Form
+
+Signiﬁcantly, LLMs achieve this without (Warstadt et al., 2020):
+
+FOL-style representations
+
+Explicit logical forms distinct from grammar
+
+Translation between grammatical and logical structures
+
+This suggests that the traditional view of logical form as necessary for valid inference may be mistaken.
+
+Toward a Uniﬁed Account
+
+A Class-Based Alternative
+
+Consider a logic where (Barwise & Cooper, 1981):
+
+All noun phrases denote classes:
+
+"John" → singleton class containing John
+
+"nobody" → maximal class containing no people
+
+"everybody" → class of all people
+
+Predication uniformly expresses class relations:
+
+"X snores" → relationship between X-class and snorer-class
+
+"John snores" → John-singleton overlaps snorer-class
+
+"nobody snores" → no-person-class doesn't overlap snorer-class
+
+This system:
+
+Preserves grammatical structure
+
+Licenses valid inferences
+
+Needs no translation to logical form
+
+Evidence from LLM Behavior
+
+LLMs appear to operate more like this uniﬁed system than traditional logical analysis (Linzen & Baroni, 2021):
+
+They process noun phrases uniformly
+
+They handle predication consistently
+
+They make valid inferences without transformation
+
+Implications for Traditional Views
+
+The Cognitive Status of Logical Form
+
+Traditional views face several challenges (Johnson-Laird, 2010):
+
+Logical form is cognitively inert:
+
+People reason without it
+
+LLMs function without it
+
+It plays no role in actual inference
+
+Logical form is constructed, not discovered:
+
+It requires prior understanding
+
+It systematizes rather than explains
+
+It follows rather than guides comprehension
+
+Logical form is system-relative:
+
+Different logics yield different forms
+
+No unique logical form exists
+
+Choice of representation is pragmatic
+
+The Positive Role of Grammar
+
+Evidence suggests grammar (Pullum & Scholz, 2019):
+
+Reliably guides inference
+
+Encodes logical relationships
+
+Supports sophisticated reasoning
+
+Learning and Emergence
+
+Statistical Pattern Learning
+
+LLMs develop their capabilities through (McClelland et al., 2020):
+
+Exposure to language use
+
+Pattern recognition
+
+Statistical learning
+
+This suggests that:
+
+Grammatical-logical alignment emerges naturally
+
+No explicit logical forms are needed
+
+Valid inference patterns can be learned directly
+
+Convergent Evidence`
     },
     {
       id: "section-11",
       title: "Section 11",
-      content: `There are some apparent counterexamples to our contention that secondary properties track microstructure. For example, a thing’s color doesn’t correlate reliably with its microstructure. From far away, the ocean water looks black; from up close it’s transparent. Locke concluded from this that secondary properties are subjective.
+      content: `Both humans and LLMs (Lake & Murphy, 2021):
 
-But this is not the only conclusion to draw. An object’s apparent color is a function both of that object’s microstructure and of the relevant observer’s physical relation to that object. But so does an object’s apparent shape, apparent size, smell, etc. So the variability of apparent color no more entails the subjectivity of color than does the variability of apparent shape. And so long as the conditions of observation are held constant, an object’s apparent color does reliably correlate with its microstructure, just like its apparent shape (though not, it must be admitted, to as high a degree).
+Learn from usage patterns
 
-O u r perceptions of primary properties are very different from our perceptions of secondary properties. When one sees a porcupine, one’s visual image has a structural similarity to that of the porcupine; given any two features of the porcupine that are distinguished b y image, there are corresponding differentiations in that image.[15] Perceptions of secondary properties are very
-different; they aren’t internally differentiated, at least not in a way that at all corresponds to the objective facts to which they are hewed.
+Make valid inferences without logical analysis
 
-This, presumably, is at least part of the reason why it’s widely held that an object’s secondary properties are really properties of the subject’s experiences of that object, and not of that object itself. (It’s also why it seems more natural to speak of “sensations” of taste, smell, etc. than of “perceptions” of them.) But, I will now argue, an object’s secondary properties belong to it no less than its primary properties. I must warn that the forthcoming argument is quite intricate and that, for the first few paragraphs, it will seem as though I’m arguing for the contention that an object’s secondary properties don’t really belong to it. I must ask for a certain amount of patience on the reader’s part.
+Follow grammatical structure reliably
 
-Let S be the smell that, in actuality, is had by extremely putrid meat; and let S* be the extremely pleasant fragrance that, in actuality, is given off by eucalyptus trees. There is no inherent reason why eucalyptus trees couldn’t have S and there is no inherent reason why rotten meat couldn’t have S*. In other words, if there occurred a smell-exchange between eucalyptus trees and rotten meat, we would not, at least not for that reason alone, forfeit the causal knowledge that we now have by virtue of knowing that a cut of meat has S or that a eucalyptus tree has S*.
+Addressing Objections
 
-Of course, there would initially be a loss of knowledge. One would mistakenly think that the pleasant-smelling cut of meat one was about to eat was not rotten. But given some time to adjust to the new smell-situation, one would cease to make such mistakes.[16]
+The Traditional Challenge
 
-There is another reason why, even though it wouldn’t have any lasting affect in our ability to acquire knowledge through olfaction, that smell-exchange
+Philosophers might object that (Davidson, 1984):
 
-would initially compromise our ability to do so. This fact initially suggests that olfaction doesn’t give us knowledge of the causal structure of the world. But, duly scrutinized, it turns out to entail that olfaction is, like vision and audition, does give us such knowledge.
+Surface grammar can mislead
 
-Much of the knowledge that we acquire through the sense of smell is based on the comparative properties of our olfactory sensations. Other things being equal, the more rotten a cut of meat is, the worse it smells. Other things being equal, the more pungent the fragrance of a eucalyptus tree is, the richer that tree is in the chemical responsible for that smell.
+Logical form is necessary for valid inference
 
-Bearing this in mind, suppose that S is the exact smell had (under a given set of circumstances) by a cut of meet that was rotten to degree n, and that S* is the fragrance (same qualification) of a eucalyptus having amount m of the relevant chemical. Because the previously described exchange hasn’t occurred, given a cut of meat having S and some other, otherwise observationally identical cut of meat, with a much stronger (weaker) version of S, I know on that basis that ceteris paribus the latter cut of meat is more (less) rotten than the former. For this reason, if the exchanged in question occurred but that other, compensatory changes didn’t occur alongside t i , our ability to acquire comparative knowledge of this kind would be diminished.
+Translation to FOL reveals true structure However, evidence shows (Bender & Koller, 2020):
 
-But there’s no reason why any given set of causal properties should be associated with any given type of olfactory sensation. What is necessary is that, once the assignments are made, their mutual relations parallel the mutual relations of their objects.
+Grammar rarely misleads in practice
 
-(SA[17]) So you admit that its having this as opposed to that odor does not, in and of itself, diminish our ability to learn about the world through the sense of smell. You admit, in other words, that rotten meat doesn’t have to have the smell it does. But in admitting this, you’re admitting that it doesn’t really have that smell.
+Valid inference occurs without logical form
 
-There are two problems with SA.
+FOL translation is unnecessary
 
-Problem #1: When we say that a given cut of meat has a bad smell, we’re talking about the cut of meat. If the word “smell” referred to sensations, then sentences like “that meat has an awful smell” wouldn’t be about the meat. By
-the same token, so far as that sentence i s about the meat, it isn’t about sensations. Thus, to the extent that it really is about the meat, whether or not that sentence makes a true statement has nothing to do with anyone’s sensations. And to the extent that it isn’t about our sensations, “that meat has an awful smell” is about the meat’s causal properties or, in any case, is about some other (probably related) mind-independent fact.
+The Implementation Question
 
-Problem #2: SA establishes that smell is mind-dependent only to the extent that it establishes the obviously, or at least presumably, false conclusion that size and shape are mind-dependent.
+Critics might ask (Pearl & Mackenzie, 2018):
 
-Look at the book in front of you. Let V be the visual sensation you are having. Under otherwise unchanged circumstances, you could have a visual sensation that, although very different from V, gave you either the very same information or that gave you much more information. In human beings, the set of sight isn’t nearly as acute as it is where certain other species are concerned. Were they to look at the book in front of you, under conditions just like the ones that actually obtain, they’d have sensations very different from V that contained
+How does grammar encode logical relations?
 
-all the information contained in V, and then some.[18] You could have visual sensations very different from the ones you actually have without, for that reason, failing to know anything that you do know.
+What mechanisms ensure valid inference?
 
-But this doesn’t entail that the facts of which vision apprises us are mind- dependent. V gives you a lot of information about the book’s location, its shape, and its size. And V’s shape, size, etc., are quite definitely mind- independent.
+How do patterns yield systematic understanding?
 
-“But aren’t you begging the question against Berkeley in saying this?,” it will be asked. “Wasn’t Berkeley arguing that, since (as you just pointed out) secondary properties are relevantly similar primary properties, to be is to be perceived?”
+The class-based approach suggests (Potts, 2019):
 
-Berkeley does indeed argue that. But he also takes it for granted that secondary properties are mind-dependent. In other words, his argument has the form: (i) secondary properties are mind-dependent; (ii) secondary properties are relevantly similar to primary properties; (iii) therefore, primary properties are mind-dependent; (iv) it follows from (iii) that objects are mind-dependent—are creatures of the mind.
+Grammar directly reﬂects logical structure
 
-But I argued that secondary properties aren’t mind-dependent. I reject step (i), and provided an independently plausible reason for doing so. Therefore,
+Class relations ground valid inference
 
-what I’ve said doesn’t beg any questions against Berkeley.
+Patterns yield systematic understanding through uniﬁed treatment
 
-6.4.2 Is temperature a primary or a secondary property?`
+Implications for Semantic Theory This analysis suggests:
+
+Theoretical Implications (Peters & Westerståhl, 2006):
+
+Grammar and logic naturally align
+
+Logical form is a construct, not a discovery
+
+Valid inference doesn't require logical translation
+
+Methodological Implications (Partee, 2018):
+
+Study grammar as encoding logic
+
+Look for uniﬁed rather than divergent structures
+
+Consider alternatives to FOL-based analysis
+
+Practical Implications (Manning et al., 2022):
+
+Trust grammatical guidance
+
+Expect grammar-logic alignment
+
+Look for uniﬁed patterns
+
+Conclusion
+
+The evidence from LLMs suggests that the traditional distinction between grammatical and logical form may be artifacts of our chosen formal systems rather than features of language itself. A uniﬁed approach treating all noun phrases as class-denoting expressions and predication as expressing class relations better matches both human and AI language processing (Chowdhury & Linzen, 2021). This indicates that grammar itself may encode logical structure more directly than traditionally assumed.
+
+References
+
+Barwise, J., & Cooper, R. (1981). Generalized quantiﬁers and natural language.
+
+*Linguistics and Philosophy*, 4(2), 159-219.
+
+Bender, E. M., & Koller, A. (2020). Climbing towards NLU: On meaning, form, and understanding in the age of data. In *Proceedings of ACL 2020*.
+
+Brown, T. B., et al. (2020). Language models are few-shot learners. *arXiv preprint
+
+arXiv:2005.14165*.
+
+Chowdhury, S. A., & Linzen, T. (2021). Evaluating syntactic abilities of neural language models. *Annual Review of Linguistics*, 7, 389-409.
+
+Davidson, D. (1984). *Inquiries into truth and interpretation*. Oxford University Press.
+
+Frege, G. (1892). Über Sinn und Bedeutung. *Zeitschrift für Philosophie und
+
+philosophische Kritik*, 100, 25-50.
+
+Johnson-Laird, P. N. (2010). Mental models and human reasoning. *PNAS*, 107(43), 18243-18250.
+
+Lake, B. M., & Murphy, G. L. (2021). Word meaning in minds and machines.
+
+*Psychological Review*, 128(3), 509-539.
+
+Linzen, T., & Baroni, M. (2021). Syntactic structure from deep learning. *Annual
+
+Review of Linguistics*, 7, 195-212.
+
+Manning, C. D., et al. (2022). Emergent linguistic structure in artiﬁcial neural networks trained by self-supervision. *PNAS*, 119(30).
+
+McClelland, J. L., et al. (2020). Placing language in an integrated understanding
+
+system. *PNAS*, 117(42), 25966-25974.
+
+Montague, R. (1974). *Formal philosophy*. Yale University Press.
+
+Partee, B. H. (2018). *Formal semantics: Origins, issues, early impact*. The Baltic
+
+International Yearbook of Cognition, Logic and Communication.
+
+Pearl, J., & Mackenzie, D. (2018). *The book of why: The new science of cause and effect*. Basic Books.
+
+Peters, S., & Westerståhl, D. (2006). *Quantiﬁers in language and logic*. Oxford University Press.
+
+Potts, C. (2019). A case for deep learning in semantics. *Language*, 95(1), e115- e124.
+
+Pullum, G. K., & Scholz, B. C. (2019). Recursion and the inﬁnitude claim. In *The mathematics of language*. Springer.
+
+Russell, B. (1905). On denoting. *Mind*, 14(56), 479-493.
+
+Warstadt, A., et al. (2020). BLiMP: The benchmark of linguistic minimal pairs for
+
+English. *TACL*, 8, 377-392.
+
+The Cognitive Architecture of Music: New Insights from Artiﬁcial Intelligence
+
+Abstract: This paper examines how recent advances in artiﬁcial intelligence illuminate the cognitive foundations of music, suggesting that music represents a unique bridge between intellectual and sensory faculties. By studying how AI systems process and generate music, we gain insight into why humans create music and ﬁnd it beautiful despite its non-representational nature. The paper argues that music captures the essential cognitive components of physical problem-solving while stripping away its physical constraints, explaining both its universal appeal and its capacity to create transcendent experiences.
+
+Introduction
+
+Recent advances in artiﬁcial intelligence offer us unprecedented insight into the cognitive foundations of music (Chowning & Bristow, 2022). By studying how AI systems process and generate music, we can better understand both why humans create music and why we ﬁnd it beautiful (Briot et al., 2020). This understanding may ﬁnally help us address fundamental questions about music's nature that have long puzzled philosophers.
+
+The Mystery of Musical Beauty
+
+One of the most striking features of music is that we ﬁnd it beautiful despite its non- representational nature (Scruton, 1997). Unlike painting or sculpture, which can derive their beauty from depicting beautiful objects, music creates profound aesthetic experiences through abstract sound patterns alone. This presents a philosophical puzzle: how can pure abstraction generate such intense aesthetic pleasure?
+
+The answer appears to lie in music's mathematical character. As Leibniz observed, "music is mathematics for the non-mathematical" (Christensen, 2020). This is evident in everything from the precise ratios of percussion rhythms to the architectural complexity of Bach's fugues. Yet unlike pure mathematics, which we can only appreciate through abstract thought, music allows us to directly perceive mathematical relationships through our senses (Lerdahl & Jackendoff, 1983). When we listen to a Bach fugue, we are literally hearing mathematical structures that would otherwise only be accessible through equations and abstract reasoning.
+
+AI and the Cognitive Foundations of Music
+
+Modern AI systems that can generate music provide a crucial window into music's cognitive foundations (Huang et al., 2019). These systems typically employ the same fundamental architectures used for processing language and mathematics, suggesting that at a deep computational level, musical cognition shares important features with other forms of structured thought (Patel, 2010). These shared features include:
+
+Pattern recognition across multiple scales
+
+Processing of hierarchical structures
+
+Understanding of rule-based systems
+
+Maintenance of both local coherence and long-term dependencies
+
+This computational similarity helps explain why musical training often enhances other cognitive abilities and why musical thinking feels related to mathematical and linguistic thinking (Koelsch, 2020). More importantly, it suggests that musical cognition may be fundamentally similar to the cognition involved in solving practical problems.
+
+Music as Pure Problem-Solving
+
+Physical problem-solving, such as constructing shelter or tools, represents humanity's most fundamental form of cognitive engagement with the world (Clark, 2015). This activity is inherently mathematical, involving awareness of spatial
+
+relationships, forces, timing, and various quantitative relationships. It is also inherently perceptual, requiring constant sensory feedback and adjustment.
+
+Music appears to capture the essential cognitive components of physical problem-`
     },
     {
       id: "section-12",
       title: "Section 12",
-      content: `Some properties that seem to be secondary turn out to be primary. A brief examination of one such property will clarify some of the points just made.
+      content: `solving while stripping away its physical constraints and tedium (Levitin, 2006). When composing or performing music, we engage the same pattern-recognition and problem-solving circuits that evolved for practical survival tasks, but without the accompanying physical labor. There is no equivalent to sawing wood or hammering nails; instead, we get the pure cognitive satisfaction of structured problem-solving in a directly perceptual form.
 
-For an object to have a certain temperature is for the particles composing it to have a certain mean kinetic energy. (Basically, it’s for those particles to move around in a certain way. The faster the movements, the greater the temperature. [19]) But it’s initially tempting to categorize temperature with sweetness and, thus, to see it as secondary property.
+The Unique Power of Musical Experience
 
-There are a couple of reasons for this. First, secondary properties are modality-specific. Sweetness can be tasted, but not heard, seen, touched.
+This framework helps explain music's distinctive character and power (Huron, 2006). Unlike philosophical or mathematical thinking, which provides intellectual satisfaction but remains abstract, music offers cognitive rewards in an immediate sensory form. Unlike physical construction, which provides sensory feedback but requires tedious physical labor, music offers pure cognitive engagement without physical constraints.
 
-By contrast, primary properties are transmodal. Squareness can be seen or touched. In fact, creatures with very good hearing (e.g. bats) can hear shapes, just as we can see them; bats can detect an object’s shape through sonar. And creatures with a very olfactory sense (e.g., moles) can smell shape.
+This combination - cognitive satisfaction delivered through immediate sensory experience, without physical tedium - may explain music's particular emotional impact (Juslin & Västfjäll, 2008). We get the fundamental satisfaction of solving physical problems (our most basic form of cognitive reward) in a pure, unencumbered form. This makes music a unique bridge between our intellectual and sensory faculties, explaining both its universal appeal and its ability to create transcendent experiences.
 
-According to some, including Locke and Berkeley himself, temperature can be known only through touch. But this isn’t true, of course. Given what temperature is (namely, molecular motion), it is just as capable of being known through sight or audition as it is of being known through touch. But it’s obvious why someone would think otherwise.
+Conclusion
 
-There’s another reason why temperature is often falsely regarded as a secondary property. There isn’t anything inherently pleasant or unpleasant about seeing a square-shaped object or a fast-moving object. Under certain circumstances, it may be very unpleasant to see something move with a certain speed. But the connection is circumstance-specific. There is, however, something inherently unpleasant about certain odors, tastes, and timbres. In general, primary properties are not inherently associated with aesthetic properties—any such association is circumstantial—whereas secondary properties are non-circumstantially associated with such properties. Very high and very low temperatures are non-circumstantially associated with unpleasant sensations, and moderate temperatures are non-circumstantially associated with pleasant ones.
+Artiﬁcial intelligence has provided us with new tools for understanding music's cognitive foundations (Herremans et al., 2017). By revealing the computational similarities between musical processing and other forms of structured thought, AI helps explain both music's mathematical character and its emotional power. Music emerges as a pure form of problem-solving cognition, stripped of physical constraints but preserved in sensory form. This understanding not only illuminates the nature of music but also suggests deep connections between our aesthetic experiences and the fundamental cognitive architectures that evolved for survival.
 
-Nonetheless, temperature is a primary property, since an instance of temperature is identical with various instances of motion.
+References
 
-A second Berkeleyan argument—“To be is to be conceived”
+Briot, J. P., Hadjeres, G., & Pachet, F. D. (2020). *Deep learning techniques for music generation*. Springer.
 
-At one point, Berkeley argues that to be is to be conceived (“esse concipi ist”). In other words, things are the awarenesses that we, or other thinking beings, have of them.
+Chowning, J., & Bristow, D. (2022). *FM theory and applications: By musicians for musicians*. Stanford University Press.
 
-Here’s his argument. Try to conceive of something that exists but isn’t conceived. You can’t do it. Why not? Because you just conceived of it. If you try to conceive of some chicken that isn’t conceived of, then you just conceived of it, and it isn’t unconceived. Thus, nothing unconceived can be conceived to exist. Therefore, to exist is to be conceived.
+Christensen, T. (2020). *The Cambridge history of Western music theory*. Cambridge University Press.
 
-The problem with this argument is that, contrary to what Berkeley assumes, propositions, not objects, are the objects of conception. When one “conceives of a 50-pound chicken,” what one is doing is considering a proposition, to wit: there exists a chicken that weighs 50 pounds, which is equivalent with the property of being a 50-pound chicken is instantiated. There isn’t some specific chicken x such that x weighs 50 pounds and one is thinking about x. When one conceives of an unconceived chicken, there isn’t some specific chicken x that one is thinking about but that, at the same time, no one is thinking about. What’s going is that one is considering the proposition: there exists some chicken or other that nobody is thinking of, which is equivalent with the proposition: the property of being a 50-pound chicken that nobody is thinking of is instantiated. And that proposition is clearly not an absurd one. So Berkeley’s argument fails.
+Clark, A. (2015). *Surﬁng uncertainty: Prediction, action, and the embodied mind*. Oxford University Press.
 
-The phenomenal reduction
+Herremans, D., Chuan, C. H., & Chew, E. (2017). A functional taxonomy of music generation systems. *ACM Computing Surveys*, 50(5), 1-30.
 
-First some terminological points. An object-statement is one that concerns mind-independent entities, e.g., “that statue is over ten feet tall” is an object statement. A perception-statement is one that concerns one’s own perceptions (e.g. “I am having an experience that, if it were veridical, would be of a statue that is over ten feet tall”). Two statements are observationally equivalent if there is no observation that (dis)confirms the one either more or less than it (dis)confirms the other. (All analytically equivalent sentences are observationally equivalent—but not vice versa, as we’re about to see.) Finally, a property or relation is observationally inert if no instance of it could possibly affect what anyone observes.
+Huang, C. Z. A., Vaswani, A., Uszkoreit, J., Shazeer, N., Simon, I., Hawthorne, C., ... & Eck, D. (2019). Music transformer: Generating music with long-term structure. *ICLR 2019*.
 
-The phenomenal reduction
+Huron, D. (2006). *Sweet anticipation: Music and the psychology of expectation*. MIT Press.
 
-For the reasons given earlier, strict empiricism leads to either skepticism or to idealism. Skepticism and idealism are both deeply at odds with commonsense. Berkeley agreed that skepticism was at odds with commonsense. But he denied that idealism had this defect. He held, in fact, that idealism is the commonsense view.
+Juslin, P. N., & Västfjäll, D. (2008). Emotional responses to music: The need to
 
-In an effort to vindicate this obviously false claim, Berkeley argued that any object-statement that we could have any good reason to believe correct can be reinterpreted as a perception-statement.
+consider underlying mechanisms. *Behavioral and Brain Sciences*, 31(5), 559-575. Koelsch, S. (2020). *The cognitive neuroscience of music*. Oxford University Press. Lerdahl, F., & Jackendoff, R. (1983). *A generative theory of tonal music*. MIT Press.
 
-Here is a modernized presentation of Berkeley’s reasoning:
+Levitin, D. J. (2006). *This is your brain on music: The science of a human obsession*. Penguin.
 
-(BR[20]) A statement about the external world is meaningful only to the extent that, were it true, we’d have observations that we wouldn’t otherwise have.
+Patel, A. D. (2010). *Music, language, and the brain*. Oxford University Press.
 
-This entails that such a statement is meaningful only to the extent that it concerns observations. When the possible observations run out, so does the meaning. Thus, “Smith has a car” is without meaning to the extent Smith’s having a car is observationally inert, the same thing mutatis mutandis obviously being true of “Brown has a car.” And
+Scruton, R. (1997). *The aesthetics of music*. Oxford University Press.
 
-“Smith’s car weighs twice as much as Brown’s car”
+From Organization to Generation: Rethinking Formalization in Light of AI
 
-is meaningful only to the extent that, for any objects x and y, if x weighs twice as much as y, there would ipso facto occur observations that would not otherwise occur.
+Abstract: This paper argues that artiﬁcial intelligence presents an unprecedented opportunity to formalize not just the products of discovery but the process of discovery itself. While traditional mathematical and logical formalizations primarily systematize pre-existing knowledge, studying how AI systems learn and make discoveries could help derive a genuine logic of discovery. The paper examines how this approach differs from traditional formalization and what it reveals about the nature of knowledge generation.
 
-If we replace all of the constants in (1) with variables, what results is
+Introduction
 
-the sentence-form:
+The development of artiﬁcial intelligence presents us with an unprecedented opportunity: the chance to formalize not just the products of discovery, but the process of discovery itself (Langley et al., 1987). Throughout history, mathematicians and logicians have created formal systems to organize pre-existing knowledge - Euclid's axiomatization of geometry, Dedekind's formalization of arithmetic, and the logical systems of Boole, Frege, and Russell (Shapiro, 2000).
 
-A bears R to B.
+However, these formalizations share two signiﬁcant limitations. First, they primarily systematize knowledge we already possess rather than generate new insights.
 
-A true sentence results if the variables in (2) are replaced with constants referring to classes of perceptions. Let K1 be the class of perceptions that
+Second, being recursive systems built from axioms and rules of inference, they can only make explicit what was already implicit in their starting points (Lakatos, 1976). Now, by studying how AI systems actually learn and make discoveries, we might be able to derive a different kind of formalization - a true logic of discovery that captures the generative processes of knowledge acquisition.
 
-one has in virtue of the fact that Smith’s car exists. (K1 might include a perception of Smith pulling out of his garage.) Let K2 be the class of perceptions that one has when, and only when, there are objects x and y such that x weighs twice as much as y. And let K3 be the class of perceptions that one has in virtue of the fact that Brown’s car exists.
+The Nature and Limitations of Traditional Formalization
 
-If a given observation O confirms (1) to a degree, it confirms
+Traditional formalizations are fundamentally recursive systems, built from axioms and rules of inference (Kleene, 1952). Their recursive nature reﬂects their primary function: organizing and making explicit knowledge that we already possess. When Euclid axiomatized geometry, he already understood geometric truths; his formalization provided a systematic way to arrange and derive this pre-existing knowledge (Mueller, 1981). Similarly, when logicians formalized basic inference patterns, they weren't discovering that "Jim is tall" entails "something is tall" -- they were systematizing relationships we already understood.
 
-K1 bears K2 to K3
+Moreover, formal systems can sometimes actively impede the acquisition of new knowledge by prematurely ruling out meaningful concepts or blocking potentially fruitful lines of inquiry. Consider these examples:
 
-to that same degree. (In this context, “confirms” is to be taken to refer to positive or negative confirmation.) If a given observation O* (dis)confirms any one of these three claims, it is ipso facto (not) a member of one of K1–K3. So there can’t be an observation that (dis)confirms (1) more or less than it (dis)confirms (3).
+The Case of Inﬁnitesimals
 
-There is therefore no observation-based reason to prefer (1) to (3). So assuming, as we are, that empiricism is correct, and that all good reasons are observation-based, it follows that there is no reason at all.
+When developing calculus, Newton and Leibniz worked productively with inﬁnitesimals - quantities smaller than any positive number but greater than zero (Katz & Sherry, 2013). Later formalization of calculus with epsilon-delta proofs seemed to show that inﬁnitesimals were incoherent. However, this "proof" of their impossibility was too sweeping. In probability theory, for instance, the chance of selecting any speciﬁc real number from a continuous distribution must be greater than zero but smaller than any positive number - precisely an inﬁnitesimal probability. Abraham Robinson's later development of non-standard analysis showed that inﬁnitesimals could be rigorously formalized after all (Robinson, 1966).
 
-But the very fact that there is no such reason is itself a reason to prefer (3) to (1). (3) doesn’t posit anything for which there is no observational evidence. (We’ll henceforth use the word “trans- observational” to describe entities for whose existence there is no observational evidence.) But (1), at least as many philosophers interpret it, does posit trans-observational entities.[21] And to the extent that a sentence demands the existence of trans-observational entities, it is meaningless. Why? Because sentences are meaningful only to the extent that, if true, they make a difference; and, given the truth of empiricism, a sentence makes a difference only if it makes an observational difference.
+The Vector Space Example
 
-The viability and significance of the phenomenal reduction`
+A more subtle example comes from linear algebra (MacLane, 1996). The standard formalization of vector spaces requires that they be closed under addition and scalar multiplication. This seemingly natural requirement actually obscures important mathematical structures. Consider the set of points in three-dimensional space with positive coordinates. This set has many vector-like properties and is crucial in applications from computer graphics to optimization theory, but it isn't technically a vector space because adding two vectors might take you outside the positive region (Bourbaki, 1989).
+
+The Continuous Function Case
+
+Early attempts to formalize the concept of continuous functions focused on the intuitive idea that you can draw them "without lifting your pencil." This led to the ε-δ deﬁnition, which became standard (Grabiner, 1981). However, this formalization obscured other meaningful types of continuity, such as functions that preserve adjacency relationships in discrete spaces or maintain connectivity in topological spaces.
+
+The Nature of Traditional Formalization The Euclidean Example`
     },
     {
       id: "section-13",
       title: "Section 13",
-      content: `In this context, I’ll use the word “perception” to denote any mental state that, if veridical, is an accurate sensory observation but that needn’t be veridical. Thus, hallucinations are perceptions, as we’ll be using that word, and so are veridical perceptions.
+      content: `Consider Euclid's Elements, perhaps the most inﬂuential formalization in mathematical history (Heath, 1956). Before Euclid, Greek mathematicians already knew that the angles of a triangle sum to 180 degrees, that the Pythagorean theorem held true, and that certain geometric constructions were possible. What Euclid
 
-You have a perception of Smith driving a car. Let P be that perception. P is obviously evidence, albeit defeasible[22] evidence, that Smith is driving a car. Berkeley admits this. In other words, Berkeley admits—as he surely must—that, other things being equal, your having a perception of Smith driving a car gives some weight to the contention that Smith is driving a car.
+provided was not these truths themselves, but rather a systematic organization showing how they could be derived from simpler principles.
 
-But how is P evidence of Smith’s driving a car? It’s evidence of it because it says that Smith is driving a car. If your mother, who you trust, calls you up and says “Smith is driving a car (which he shouldn’t being doing, since he’s blind drunk),” you’re likely to believe that Smith is driving a car, even if you didn’t previously have any reason to believe it. The reason is that you regard your mother’s testimony as evidence to the effect. You also regard your visual perception of Smith driving as (extremely strong) evidence to that effect. You do this because your eyes are telling you—much as your mother might, but much more convincingly—that Smith (or, at any rate, somebody who looks a lot like him) is driving a car.
+Dedekind and Arithmetic
 
-Part of what your eyes are telling you is that some spatially remote object (namely, Smith) bears a certain relation (namely, that of driving) with respect to some other spatially remote object (namely, the car Smith is driving). And in telling you that Smith and his car are spatially remote from you, your eyes are saying, or at least implying, that Smith isn’t a part of you or, therefore, of your mind.
+Similarly, when Richard Dedekind formalized the natural numbers (Dedekind, 1888/1963), he wasn't teaching anyone to count. His axioms - including the crucial principle of mathematical induction - provided a rigorous foundation for arithmetic operations that humans had been performing for millennia (Sieg & Morris, 2018).
 
-It may be that P is wrong. It may be that you’re hallucinating and that, when you come down from your acid trip, it will turn out that Smith wasn’t driving at the time in question. But P still said that he was driving, and it still said that there exists some spatially remote object bearing a certain relation to some other such object.
+The Discovery Process in AI Systems
 
-Any given perception is to the effect that objects that aren’t a part of you bear certain relations to one another and/or individually have certain properties. So to the extent that our sense-perceptions are evidence of anything, they are evidence of trans-perceptual objects.[23]
+In contrast to these formal systems, AI approaches mathematical discovery in ways that more closely resemble original human discovery processes (Lake et al., 2017). Here's a detailed look at how AI systems actually learn and discover mathematical patterns:
 
-And that is why statements about perceptions cannot possibly be equivalent with statements about perceptions.
+Pattern Recognition and Generalization
 
-8.0 Two insights of Berkeley’s
+When learning geometry, an AI system might (Marcus, 2020):
 
-Berkeley’s argument for idealism does not go through, and neither does his attempt to reduce statements about objects to statements about perceptions. But, in the process of trying to establish idealism, Berkeley had two extremely profound and original insights, whose philosophical consequences are still being fathomed, to wit:
+Process thousands of triangle images, building up an understanding of triangularity
 
-many of the “statements” we make aren’t really statements at all, and are instead statement-forms,
+Notice invariant properties
 
-and
+Recognize patterns of relationship
 
-a statement’s grammatical form may not coincide with its logical form— that, in other words, a statement must be reparsed if its meaning is to be made clear.[24]
+Generate hypotheses about general principles from speciﬁc cases Relational Learning and Constraint Discovery
 
-explained: “The number five is odd” is a statement. It attributes a definite property to a definite object. The expression ‘x is odd’ isn’t a statement. It would be a statement if the variable were replaced with a constant. A given statement form may be true ‘under some interpretations of it’ and false under others. This means that replacing the variables with constants may yield truths or falsehoods.
+AI systems build understanding through (Pearl & Mackenzie, 2018):
 
-An “interpretation” of a statement-form is simply an assignment of constants to the variables. To model a statement-form is to identify an interpretation of it that yields a true statement. Here is a trivial example:
+Identifying dependencies between variables
 
-A bears relationship R to B.
+Recognizing boundary conditions and constraints
 
-If x bears R to y, y bears R to x.
+Building predictive models
 
-Nothing bears R to itself. In other words, ‹x bears R to x› is false, for all objects x.
+Detecting invariant relationships across transformations Hierarchical Understanding
 
-Let R be the relationship that one bears to somebody else in virtue of being that person’s next-door neighbor. Since (setting aside the odd person who owns adjacent houses) nobody is one’s own next-door neighbor, (3) comes out true. So does (2), since x must be y’s next-door neighbor if y is x’s next-door neighbor. Thus, supposing for argument’s sake that Smith and Jones are next- door neighbors, (1) comes out true if “A” refers to Smith and “B” refers to Jones. We have thus modeled (1)–(3).
+AI systems develop mathematical knowledge in layers (Tenenbaum et al., 2011):
 
-In conjecturing that (so-called) statements such as ‘that rock weighs five lbs’ can be reinterpreted as statements about perceptions, Berkeley was in effect saying that such statements aren’t statements at all—they’re statement forms. Though he didn’t himself put it this way, he was saying (i) that the terms in them (e.g., ‘rock,’ ‘weighs five lbs’) are really variables, and (ii) that true statements would result if those variables were replaced with constants referring to perceptions.
+Basic Pattern Recognition
 
-He was wrong about (ii), as we saw a few pages ago. But he was right about
+First-Order Generalizations
 
-There is no one microstructure that Rover must have if my current perception of him is to be accurate. There is, as we will now see, no one way anything must be if any given perception is to be correct.
+Higher-Order Principles
 
-We’ve seen that our knowledge of the world is strictly comparative.[25] We know how fast a given thing is traveling only to the extent that we know how much faste r it is traveling than some other thing. We know how heavy/hot/big/etc., a thing is only to the extent that we know how much heavier/hotter/bigger/etc., that thing is than some other thing. Spatiotemporal knowledge is comparative knowledge.
+Meta-Level Understanding References
 
-That means that anything—no matter what it’s parts are ‘made of’—whose parts are appropriately interrelated is no more, and no less, consistent with what our sense-perceptions tell us than is any other thing whose parts are thus interrelated. This means that perception apprises us only of structure.
+Bourbaki, N. (1989). *Elements of mathematics: Algebra I*. Springer-Verlag.
 
-Our perceptions (if correct) tell us the structure of the world, and our physical theories (if correct) apprise us of microstructure. Given any two things having the requisite structure, there cannot possibly be any observational basis for holding that it, and not the other thing, is what is really out there.
+Dedekind, R. (1963). *Essays on the theory of numbers* (W. W. Beman, Trans.).
 
-This means that, if x and y both have the requisite structure but are qualitatively different in some non-structural respect, the supposition that x is what is really out there models the data exactly as well—no better, no worse— than the supposition that y is what is really out there.
+Dover. (Original work published 1888)
 
-This doesn’t mean that there is no fact as to what is out there. There obviously is. Given any set of possible objects, each having the structure of the external world but each differing in some non-structural respect from the others, at most one of those objects can be the external world. But the supposition that any given one of them is what is actual does exactly as good a job of modeling the observational data as the supposition that any other given one of them is what is actual. And one of the claims embodied in Berkeley’s argument(s) for idealism is precisely that, to the extent that the probability of a hypothesis is a function of its congruence with observational data, anything that models the observational data ipso facto no less likely to be what’s really out there than anything else that does so. Berkeley was therefore the first model-theorist. explained: To my knowledge, Berkeley was the first to recognize the distinction grammatical structure (surface structure) and logical form (deep structure[26]). To avoid getting caught up in technicalities, let’s also suppose Smith is the only percipient being in existence. Berkeley’s idealism seems to entail that, if Smith closes his eyes (and is otherwise not in sensory contact with the world), the whole world disappears; and it also seems to entail that the whole world springs back into existence when Smith opens his eyes. This is deeply implausible.`
+Grabiner, J. V. (1981). *The origins of Cauchy's rigorous calculus*. MIT Press.
+
+Heath, T. L. (1956). *The thirteen books of Euclid's Elements*. Dover.
+
+Katz, M., & Sherry, D. (2013). Leibniz's inﬁnitesimals: Their ﬁctionality, their modern implementations, and their foes from Berkeley to Russell and beyond. *Erkenntnis*, 78(3), 571-625.
+
+Kleene, S. C. (1952). *Introduction to metamathematics*. North-Holland.
+
+Lake, B. M., Ullman, T. D., Tenenbaum, J. B., & Gershman, S. J. (2017). Building machines that learn and think like people. *Behavioral and Brain Sciences*, 40, E253.
+
+Lakatos, I. (1976). *Proofs and refutations: The logic of mathematical discovery*. Cambridge University Press.
+
+Langley, P., Simon, H. A., Bradshaw, G. L., & Zytkow, J. M. (1987). *Scientiﬁc
+
+discovery: Computational explorations of the creative processes*. MIT Press. MacLane, S. (1996). *Categories for the working mathematician*. Springer.
+
+Marcus, G. (2020). *The next decade in AI: Four steps towards robust artiﬁcial
+
+intelligence*. arXiv preprint arXiv:2002.06177.
+
+Mueller, I. (1981). *Philosophy of mathematics and deductive structure in Euclid's Elements*. MIT Press.
+
+Pearl, J., & Mackenzie, D. (2018). *The book of why: The new science of cause and effect*. Basic Books.
+
+Robinson, A. (1966). *Non-standard analysis*. North-Holland.
+
+Shapiro, S. (2000). *Thinking about mathematics: The philosophy of mathematics*. Oxford University Press.
+
+Sieg, W., & Morris, R. (2018). Dedekind's structuralism: Creating concepts and deriving theorems. In E. H. Reck (Ed.), *Logic, philosophy of mathematics, and their history: Essays in honor of W.W. Tait* (pp. 251-301). College Publications.
+
+Tenenbaum, J. B., Kemp, C., Griffiths, T. L., & Goodman, N. D. (2011). How to grow a
+
+mind: Statistics, structure, and abstraction. *Science*, 331(6022), 1279-1285.
+
+AI Learning and the Gettier Problem: A Solution Through Artiﬁcial Intelligence Abstract: This paper proposes a novel solution to the Gettier problem by examining
+
+how artiﬁcial intelligence systems acquire and validate knowledge. By analyzing how AI systems learn to distinguish reliable from unreliable patterns, we demonstrate that knowledge requires more than justiﬁed true belief—it demands justiﬁcation that functions as a proper conduit between reality and belief. Through parallel analysis of classic Gettier cases and their AI analogues in pattern recognition, time-telling, classiﬁcation, and prediction tasks, we show how AI systems naturally evolve away from unreliable justiﬁcatory patterns that produce Gettier-like situations toward more robust knowledge representations. Additionally, we argue that the neural architecture of AI systems supports a coherentist rather than foundationalist theory of knowledge, suggesting that both human and artiﬁcial knowledge are best understood as interconnected webs rather than hierarchical structures. This computational perspective not only offers a fresh approach to
+
+resolving the Gettier problem but also provides insights into the fundamental nature
+
+of knowledge acquisition and validation in both artiﬁcial and human minds.
+
+Introduction
+
+This essay proposes a solution to the Gettier problem by examining how artiﬁcial intelligence systems acquire and validate knowledge (Marcus, 2020). The way AI systems learn to distinguish reliable from unreliable patterns supports a particular solution to the Gettier problem: that knowledge requires not just justiﬁed true belief, but justiﬁcation that serves as a proper conduit between reality and belief (Ichikawa & Steup, 2018). Moreover, the neural architecture of AI systems aligns with a coherentist rather than foundationalist theory of knowledge, suggesting that both human and artiﬁcial knowledge are best understood as interconnected webs rather than hierarchical structures built on foundations (Clark, 2015).
+
+The Traditional Analysis of Knowledge
+
+Traditionally, philosophers have held that knowledge is justiﬁed true belief (Ayer, 1956). This analysis seems intuitively correct. Consider Sarah, who believes there's a cat in her garden because she sees one there. Here we have all three elements: (1) belief (Sarah believes there's a cat), (2) truth (there is indeed a cat), and (3) justiﬁcation (Sarah sees it). The justiﬁed true belief analysis seems to capture what distinguishes knowledge from mere true belief (lucky guesses) or mere justiﬁed belief (reasonable but mistaken conclusions).
+
+The Gettier Challenge
+
+Edmund Gettier (1963) showed that justiﬁed true belief isn't sufficient for knowledge. Consider these cases:
+
+The Broken Clock Case
+
+John looks at his normally reliable clock, which shows 3:00 PM. Based on this, he believes it's 3:00 PM. The belief is true (it is indeed 3:00 PM) and justiﬁed (checking a reliable clock is good justiﬁcation). However, unbeknownst to John, the clock is broken and happened to stop exactly 12 hours ago. His true, justiﬁed belief isn't knowledge because its truth is accidentally related to its justiﬁcation (Goldman, 1967).
+
+The Job Candidate Case
+
+Smith has strong evidence that Jones will get a job and that Jones has ten coins in their pocket. Smith therefore concludes that "the person who will get the job has ten coins in their pocket." As it happens, Smith himself gets the job, and Smith (unknowingly) also has ten coins in his pocket. Smith's belief is true and justiﬁed but isn't knowledge because the justiﬁcation ﬂows through false premises about Jones (Zagzebski, 1994).
+
+The Sheep in the Field Case
+
+A farmer looks at a ﬁeld and sees what appears to be a sheep. She forms the belief "there is a sheep in the ﬁeld." Her belief is justiﬁed (she sees what looks like a sheep) and true (there is indeed a sheep in the ﬁeld), but unknown to her, what she's
+
+seeing is actually a dog that looks like a sheep. The actual sheep is hidden behind a`
     },
     {
       id: "section-14",
       title: "Section 14",
-      content: `It also seems to undermine Berkeley’s claim that any object-statement that is presumed correct (e.g. ‘the world doesn’t’ disappear when I close my eyes’) is equivalent with a statement stating the observational evidence for that claim. When I close my eyes, the observational evidence seems to suggest that the world has vanished. And it’s only, so it is thought (or so I personally think), because one knows that one’s observations aren’t the one and only relevant yardstick that one knows that the world hasn’t disappeared.
+      content: `bush (Chisholm, 1966).
 
-Berkeley’s response to this is brilliant. He says that the real meaning of
+The Clear Liquid Case
 
-“the world doesn’t go out of existence when Smith (who, for argument’s sake, we’ll assume to be the only sentient being in existence) closes his eyes”
+Tom has a rule of thumb that "clear liquids are safe to drink." Based on this, he believes a glass of water is safe. His belief is true and justiﬁed by his rule, but his justiﬁcation isn't knowledge-producing - it would equally justify drinking vodka or clear poison (Sosa, 2007).
 
-is perspicuously[27] represented by a sentence whose surface-structure bears no resemblance to (1)’s. That other sentence is one along the lines of:
+A Solution to the Gettier Problem
 
-“if Smith closes his eyes for x minutes and then reopens them, the things he sees are where one would expect them to be, given that they are subject to the usual forces.”
+These cases reveal that knowledge requires more than justiﬁed true belief - it requires justiﬁcation that serves as a proper conduit between reality and belief (Dretske, 1981). When justiﬁcation involves false premises or unreliable rules, this conduit is severed. The key insight is that such justiﬁcation isn't scalable - it may work in one case but fails systematically when applied more broadly.
 
-Berkeley’s own illustration of this principle is a bit more crisp than this one. The stars are moving, Berkeley points out. A more precise way of putting it, as Berkeley himself makes clear, is that we are moving relative to the stars, and the stars are therefore moving relative to us. But, Berkeley points out, we don’t see the stars move. The blips in the sky that we see on a given night aren’t in the same relative positions as the blips in the sky that we see on other nights.
+Consider the broken clock case: John's belief is correct this time, but because his justiﬁcation involves a falsehood ("the clock works properly"), it isn't scalable. If John relies on this clock again, he'll likely be wrong. The falsehood in his justiﬁcation means it isn't tracking reality reliably (Nozick, 1981).
 
-For this reason, we do a kind of “regression analysis” on the blips that we see over the years. We try to connect the blips seen on night 1 with those seen on night 2, and we try to connect the latter with those seen on night 3, and so on. So if N1...Nn are nights in question, and n is some high number (e.g., 500), we identify curves such that, if it is assumed that those curves are the trajectories of those blips, it follows that those blips obey well-defined, relative simple laws. So the logical form of:
+How AI Generates Knowledge
 
-“the stars are moving even when nobody is looking at them”
+Artiﬁcial intelligence systems face analogous challenges in developing reliable knowledge representations (Lake et al., 2017). Let's examine how AI handles situations parallel to each Gettier case:
 
-is perspicuously given by the grammatically very different sentence:
+Clock Case Analogue
 
-“if it is assumed that, when we’re not looking at them, the stars obey certain laws and, therefore, have certain trajectories, we can make observationally accurate predictions that we couldn’t otherwise make, and arrive at observationally correct explanations that we couldn’t otherwise arrive at.
+An AI system learning to tell time might initially rely on simple visual pattern matching (He et al., 2016):
 
-Berkeley said, as clearly as it can be said, that what sentences really mean isn’t what, given their overt forms, they seem to mean. So setting aside some petty and insubstantial objections relating to the exact meanings of “grammatical” and “logical,” Berkeley was, to my knowledge, the first person to recognize the distinction between grammatical and logical form. [28]
+Initial phase: Successfully reads "3:00" from images by pattern-matching digits
 
-ENDNOTES
+Gettier moment: Correctly reads time from a broken clock image
 
-[1]. In point of fact, the laws of physics do demand that the collective weight of two rocks, each weighing exactly 1 pound, is just slightly more than 2 pounds. If you mix a quart of water with a temperature of 70° with a quart of water with a temperature of 90°, the result is not a body of water with a temperature of 160°. So temperature is not an “additive” property. If the object formed by conjoining two 1-pound rocks weighed more than 2 pounds, then weight would not be an additive property. Since Relativity Theory shows that two conjoined 1-pound rocks weigh slightly more than 2 pounds, weight is not a strictly additive property.
+Resolution: Learns to integrate multiple features (digit positions, hand movements, digital updates)
 
-[2]. There are some trivial exceptions to this. For example, given that, at past time t, Eddy had two cars, one can infer that, in the future, any given object will be such that, at t, Eddy had two cars. The empiricist holds that, given any proposition P concerning the past, there is no proposition that isn’t analytically entailed by P such that Q concerns the future and such that, supposing P to be true, an acceptance of Q is ipso facto justified.
+Key development: Builds scalable pattern recognition that tracks real time rather than mere appearances
 
-[3]. Berkeley makes this point in his (1734) book The Principle s of Human Knowledge.
+Job Prediction Analogue
 
-Wittgenstein (1958) makes some remarks that could be interpreted as attempts to make this point.
+An AI system predicting job placements might face similar issues (Pearl &
 
-[4]. His arguments for this are put forth in his book Three Dialogues between Hylas and Philonous.
+Mackenzie, 2018):
 
-Some of those arguments are elucidated in his book the Principles of Human Knowledge.
+Initial phase: Learns correlations between candidate features and outcomes
 
-[5]. For example, Anthony Brueckner, a contemporary philosopher, believes that skepticism is irrefutable, and he has spent much of his career trying to undermine attempts to refute it. He does this on a case by case basis. In other words, he considers individual attempts to refute skepticism, and tries to undermine them. To my knowledge (which, in this domain, is limited), he has not provided a general argument as to why skepticism is irrefutable. My personal feeling is that we would learn more from such an argument—even a failed one—than we would from the alleged failure of specific attempts to refute skepticism.
+Gettier moment: Makes correct prediction based on spurious correlation
 
-[6]. The works of Berkeley’s relevant to this section are his Principles of Human Knowledge and his Dialogues between Hylas and Philonous.
+Resolution: Develops more sophisticated model incorporating causal relationships
 
-[7]. The argument just given is reconstructive. Berkeley himself doesn’t give it. But it provides the justification for assumptions that Berkeley makes without fully justifying.
+Key development: Distinguishes reliable predictive patterns from accidental correlations
 
-[8]. Here’s an argument for this thesis. (It isn’t an argument Berkeley gives.) Consider my two house-perceptions. (Let PB and PS, respectively, be the perception that tells me that the house is big and the perception that tells me that the house is small.) According to the procedure just described, I’d have to throw out one of those two perceptions. And, given any pair of conflicting perceptions, I’d have to do the same thing. In no case would there be any principled way of doing this. Which means that, even if I happened to be right in my choice—i.e., even if I happened to select the perception that was in fact wrong—I’d be doing so haphazardly, and therefore wouldn’t know that I was making the right choice. Which means that we wouldn’t know that our perceptions (or the ones we chose, rather) were correct, even if they were. Which means that those perceptions wouldn’t give us knowledge.
+Sheep Recognition Analogue
 
-[9]. This is the argument Berkeley puts forth, though not as speedily, in his Dialogues between Hylas and Philonous.
+An image classiﬁcation system must learn robust feature detection (LeCun et al.,
 
-[10]. Technically, this is an inaccurate way of putting it because it suggests, falsely, that there are
+2015):
 
-absolute rates of change. But the substance of this point is correct.
+Initial phase: Classiﬁes "sheep" based on simple features (white, ﬂuffy)
 
-[11]. He was not the first to do this. Galileo (1564–1642) did it before him, and so did Lucretius (99 B.C.–55 B.C.).
+Gettier moment: Correctly classiﬁes sheep image while looking at a similar-looking dog
 
-[12]. Strictly speaking, shape per se isn’t a primary property. What is a primary property is some specific shape. Similarly, taste per se isn’t a secondary property. What is a secondary property is some specific taste—e.g., the taste of a Snicker’s bar. The same thing mutatis mutandis holds for the other items on these two lists.
+Resolution: Learns to integrate multiple features (body structure, face shape, movement patterns)
 
-[13]. Judging by certain passages in his work, Berkeley himself seems to make this claim.
+Key development: Builds reliable classiﬁcation based on essential rather than superﬁcial features
 
-[14]. Actually, Hume would say otherwise; and I’m not entirely sure that he’s wrong. But we can set this aside here.
+Clear Liquid Analogue
 
-[15]. In his Essay Concerning Human Understanding, Locke made essentially this point.
+A system learning to classify safe substances (Tenenbaum et al., 2011):
 
-[16]. If rotten meat had had S*, instead of S, people wouldn’t have minded keeping it in their caves (or whatnot), and would have been more willing to eat it. Food often smells rotten before it tastes rotten. But this (alleged) fact is irrelevant in this context, since we’re talking about the epistemological, not the emotional, virtues of odors.
+Initial phase: Classiﬁes based on visual transparency
 
-[17]. SA
+Gettier moment: Correctly classiﬁes water as safe based only on clarity
 
-[18]. Since you’re much smarter than those animals, you can do a lot more with the relative of paucity of information given to you by your low-res perception than those animals could do with their high-res perceptions. But that has nothing to do with what those perceptions themselves are saying.`
+Resolution: Learns to integrate multiple properties (chemical composition,
+
+context)
+
+Key development: Develops scalable classiﬁcation methods based on relevant properties
+
+AI Learning Validates the Proposed Solution
+
+The way AI systems evolve toward reliable knowledge representations supports our solution to the Gettier problem (McClelland et al., 2020). In each case, the system must develop justiﬁcatory patterns that:
+
+Track reality rather than superﬁcial appearances
+
+Scale reliably across different situations
+
+Integrate with other knowledge patterns
+
+Connect beliefs (outputs) to reality through reliable pathways
+
+When AI systems produce correct outputs through unreliable patterns - analogous to Gettier cases - these patterns tend to be revised or abandoned precisely because they aren't scalable. This mirrors our analysis that knowledge requires justiﬁcation that serves as a reliable conduit to reality.
+
+AI and the Coherentist View
+
+The architecture of AI systems aligns naturally with coherentism rather than foundationalism (Clark, 2015). Neural networks don't build knowledge from basic, self-evident truths (as Descartes proposed) or from simple sense-data (as Russell suggested). Instead, they develop interconnected networks of mutual support, much like the "web of belief" described by Quine and Ullian (1970).
+
+This aligns with Wittgenstein's insight in "On Certainty" that justiﬁcation is inherently holistic (Williams, 2001). In AI systems, "knowledge" emerges from patterns of activation across interconnected nodes, with each node's contribution depending on its connections to others. The success of this approach suggests that
+
+coherentism might better capture the nature of knowledge, whether in artiﬁcial or human minds.
+
+Conclusion
+
+Examining how AI systems learn provides valuable insight into the Gettier problem (Buckner, 2019). It suggests that knowledge requires justiﬁcation that serves as a proper, scalable conduit between reality and belief, existing within a coherent web rather than a foundational structure. The parallel challenges faced by AI systems in developing reliable knowledge representations help explain both why Gettier cases fail to be knowledge and how genuine knowledge develops. Understanding how artiﬁcial minds learn thus illuminates the nature of knowledge itself.
+
+References
+
+Ayer, A. J. (1956). *The problem of knowledge*. Penguin.
+
+Buckner, C. (2019). Deep learning: A philosophical introduction. *Philosophy
+
+Compass*, 14(10), e12625.
+
+Chisholm, R. M. (1966). *Theory of knowledge*. Prentice-Hall.
+
+Clark, A. (2015). *Surﬁng uncertainty: Prediction, action, and the embodied mind*. Oxford University Press.
+
+Dretske, F. I. (1981). *Knowledge and the ﬂow of information*. MIT Press.
+
+Gettier, E. L. (1963). Is justiﬁed true belief knowledge? *Analysis*, 23(6), 121-123.
+
+Goldman, A. I. (1967). A causal theory of knowing. *The Journal of Philosophy*,
+
+64(12), 357-372.
+
+He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. *CVPR 2016*.
+
+Ichikawa, J. J., & Steup, M. (2018). The analysis of knowledge. In *The Stanford Encyclopedia of Philosophy*.
+
+Lake, B. M., Ullman, T. D., Tenenbaum, J. B., & Gershman, S. J. (2017). Building
+
+machines that learn and think like people. *Behavioral and Brain Sciences*, 40.
+
+LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. *Nature*, 521(7553), 436- 444.
+
+Marcus, G. (2020). The next decade in AI: Four steps towards robust artiﬁcial
+
+intelligence. *arXiv:2002.06177*.
+
+McClelland, J. L., Hill, F., Rudolph, M., Baldridge, J., & Schütze, H. (2020). Placing language in an integrated understanding system. *PNAS*, 117(42).
+
+Nozick, R. (1981). *Philosophical explanations*. Harvard University Press.
+
+Pearl, J., & Mackenzie, D. (2018). *The book of why: The new science of cause and effect*. Basic Books.
+
+Quine, W. V. O., & Ullian, J. S. (1970). *The web of belief*. Random House.
+
+Sosa, E. (2007). *A virtue epistemology: Apt belief and reﬂective knowledge*. Oxford University Press.
+
+Tenenbaum, J. B., Kemp, C., Griffiths, T. L., & Goodman, N. D. (2011). How to grow a
+
+mind: Statistics, structure, and abstraction. *Science*, 331(6022), 1279-1285.
+
+Williams, M. (2001). *Problems of knowledge: A critical introduction to epistemology*. Oxford University Press.
+
+Zagzebski, L. (1994). The inescapability of Gettier problems. *The Philosophical Quarterly*, 44(174), 65-73.
+
+Reconciling Universal Grammar with Connectionism: A Neural Architecture Approach
+
+The Chomskyan Challenge to Connectionism
+
+Abstract: This paper addresses the apparent conﬂict between Chomsky's theory of Universal Grammar and connectionist approaches to cognition. While Universal Grammar seems to require explicit rules and discrete computations, we argue that its key insights can be preserved by reconceptualizing universal grammar as constraints embedded in neural architecture. This reconciliation maintains the explanatory power of Chomsky's theory while aligning it with contemporary understanding of neural processing.
+
+Introduction`
     },
     {
       id: "section-15",
       title: "Section 15",
-      content: `[19]. Because the particles composing very hot things move so fast, those particles do a lot of damage: they damage nerve-endings and other organic tissues. Hence the unpleasantness associated with touching such things.
+      content: `Noam Chomsky's theory of Universal Grammar (UG) presents what appears to be a
 
-[20]. “BR” is short for “Berkeley’s reasoning.”
+signiﬁcant challenge to connectionist approaches to cognition (Chomsky, 1995). Chomsky argues convincingly that all human languages share deep structural similarities that cannot be explained by chance or cultural transmission alone. His explanation—that humans possess an innate universal grammar that shapes language acquisition—seems to align naturally with the Computational Theory of Mind (CTM), which views cognitive processes as rule-based manipulations of discrete symbols (Fodor, 1975).
 
-[21]. Actually, Berkeley claims—totally implausibly—that people agree with his contention that there are no trans-perceptual objects.
+This apparent alignment stems from how UG is traditionally conceived: as a set of explicit rules or principles that the brain applies step-by-step when processing linguistic input (Pinker, 1994). Such a view suggests that language learning and comprehension involve discrete computational processes, much like a computer program executing a series of well-deﬁned operations. This seems at odds with connectionist models, which emphasize continuous, parallel processing through networks of weighted connections rather than sequential rule application (McClelland et al., 2010).
 
-[22]. “Defeasible” means “capable of being overridden.” Defeasible evidence is evidence that is inconclusive but is to be given credence until outweighed by contrary evidence. Most evidence is defeasible. The only possible cases of non-defeasible evidence are things that are evidence of themselves, e.g., headaches, tickles.
+The Empirical Force of Universal Grammar
 
-But, since the idea of a thing’s being evidence of itself is of doubtful coherence, it’s likely that all evidence is defeasible.
+Before attempting to resolve this tension, we must acknowledge the compelling evidence for some form of UG. The universal features of human languages—from hierarchical structure to recursive embedding—demand explanation (Baker, 2001).
 
-[23]. Rudolf Carnap (1890–1971) spent years trying to translate perception-statements into object-statements. His efforts culminated in his (1928) book The Logical Structure of the World. At no point in that book, or in any other work of his, does Carnap acknowledge the fact that one’s perceptions are evidence of the existence of things outside of one’s own mind only because those perceptions tell one that there exist such things. Carnap made many attempts to vindicate phenomenalism (the view that statements about physical objects could be translated, without loss of meaning, into statements about one’s own perceptions and sensations). Every attempt he made
+As Chomsky argues, the poverty of stimulus problem (how children acquire complex language from limited input) and the convergence of languages on similar structural patterns strongly suggest some innate constraints on language learning (Berwick et al., 2013). Any alternative to the traditional computational interpretation of UG must retain its explanatory power regarding these phenomena.
 
-was subject to obvious counterexamples. When these were pointed out to him, he chose not to jettison phenomenalism, but to tinker with the technical details of his particular attempts to establish the truth of it.
+Reframing Universal Grammar in Connectionist Terms
 
-Carnap was a hardcore empiricism—hence his tenacious advocacy of phenomenalism. He felt that empiricism was the “scientific” view to take—that not being an empiricist meant being “metaphysical.” (He took it for granted that being “metaphysical” is bad. “Why is it bad?”, one might ask. “Because,” says Carnap “it’s unempirical to be metaphysical.” This vicious circularity is the most Carnap does in the way of clarifying his view that “metaphysics” is bad and of defending of his view that empiricism is good.) At a conference in Mexico in 1968, Carnap declared that, contrary to what he had been assuming for his entire career, there is no such thing as science. He advocated the post-modern view that science is whatever works for one, given one’s personal objectives.
+A potential resolution emerges if we reconceptualize UG not as a set of explicit rules but as constraints embedded in neural architecture (Elman et al., 1996). Just as artiﬁcial neural networks have architectural features that bias them toward certain kinds of pattern recognition, the human brain might have evolved architectural constraints that bias language learning in speciﬁc directions (Marcus, 2018).
 
-Carnap is often praised for his willingness to change his mind in the face of new information that didn’t bear out his theories; and his bold (1968) rejection of science is seen as epitomizing his (alleged) openness of thought. But it seems to me that, in doing this (pseudo-)180°, Carnap is not changing his mind. He’s doing the exact opposite. He’s saying that, since science doesn’t fit his rather idiosyncratic theory as to what science is, science doesn’t exist. It should be pointed out that John Stuart Mill (1806–1873) had advocated the very conception of science advocated by Carnap (minus the distinctively 20th century forays into formal logic) and, in addition, that William Whewell (1794–1866) had put forth cogent arguments against Mill’s view.
+Under this view, UG manifests not as a linguistic "program" but as structural features of neural networks that:
 
-[24]. To my knowledge (which is limited, given that I’m not a Berkeley-scholar), Berkeley is never given credit for making these discoveries. I am, so far as I know, the first author to do so. But there is no doubt that he made them. See his work The Principles of Human Knowledge.
+Make certain patterns of language processing more likely to emerge than others
 
-[25]. This is a point that Berkeley himself makes very clearly on several occasions. See his
+Guide the development of language processing systems along universal lines
 
-Dialogues Between Hylas and Philonous.
+Constrain the space of possible human languages without explicitly encoding rules
 
-[26]. In this context, I’m not using the expression ‘deep structure’ in the Chomskyan sense.
+This architectural approach preserves the explanatory insights of UG while aligning them with connectionist principles. The universality of certain linguistic features would emerge from shared neural architectures rather than from explicit rule- following.
 
-[27]. A sentence is ‘perspicuous’ if it is clear n i the sense that its inferential structure (what it entails and what entails it) can be read off of its grammatical structure. See the entry for ‘perspicuous’ in the second appendix.
+Architectural Constraints vs. Explicit Rules
 
-[28]. Another deeply insightful and prophetic point that Berkeley makes (in the Principles of Human Knowledge), and for which he provides reasonably cogent argumentation, is that there is no empirical basis for the claim that position in either space or in time is absolute. He says, rightly, the spatiotemporal position must be understood in comparative terms. (One event e is later than event e*; one object x is further from y than is z.) But to his discredit, Berkeley doesn’t address Newton’s famous argument to the contrary. For argument’s sake, suppose that motion (and therefore position) is relative. In that case, there is no difference between your standing still while some nearby bucket spins around and the bucket’s spinning around while you stand still. But, says Newton, there is a difference. If you stand still and the bucket spins around, the surface of the water in the bucket becomes concave. But it doesn’t become concave if the bucket remains still while you run around it.
+An analogy might help illustrate this perspective: Consider how water ﬂowing down different mountainsides follows similar patterns due to shared physics. The patterns emerge not from explicit rules but from physical constraints that guide the ﬂow. Similarly, language development across cultures might follow similar patterns due to shared neural architectural constraints that guide the development of language processing systems (Clark, 2015).
 
-What does this show? First of all, we must distinguish between kinematic and dynamic relativity. (“Kinematic” means “having to do with how things are moving.” “Dynamic” means “having to do with the nature and intensity of the forces that are at work.”) Kinematically, your relationship to the bucket (when it’s stationary and you run around it) is just like the bucket’s relationship to you (when it is spinning and you are stationary). But dynamically the two situations
+This reframing offers several advantages:
 
-are not symmetrical. And, Newton very reasonably inferred, the fact that these two situations are dynamically non-comparable shows that, when the water in the bucket becomes concave, the bucket really is moving. In other words, it is moving relative to the coordinate system with respect to which given any event, that event would be assigned a position in time and space even if it were the only event that ever occurred.
+It explains linguistic universals without requiring explicit rule-following
 
-In general, the effects of accelerated motion (direction-variable or speed-variable motion) tell us what is really moving and what is moving in, at most, a relative sense.
+It accommodates the gradual, experience-dependent nature of language acquisition
 
-To take another example: Smith is standing by the side of the road. Jones is driving on that road, and he is accelerating very quickly. Kinematically, Smith’s relationship to Jones is just like Jones’ relationship to Smith. But dynamically the one person’s situation is very different from the other’s. Jones will feel the g-forces. Smith will not. This difference, Newton would say, shows us that Jones really is moving.
+It aligns with how we understand other aspects of neural development and function
 
-Newton’s reasoning is extremely formidable. Berkeley didn’t address Newton’s argument. (His responses are so curt that he either seems not to have understood what Newton was saying or he deliberately turned a blind eye to it, since he knew he couldn’t parry Newton. In any case, Berkeley was vindicated—after a fashion—when, working two hundred years after Newton, Einstein showed that motion is not only kinematically, but also dynamically, relative.`
+Implications for Language Acquisition
+
+This reconceptualization suggests that language acquisition involves the gradual development of neural patterns within architecturally constrained networks rather than the ﬁlling in of parametric values in a universal grammar "template" (Newport, 2011). The innate component would be the neural architecture itself, not a set of linguistic rules.
+
+This view can still account for the poverty of stimulus problem: architectural constraints would drastically reduce the hypothesis space that children must
+
+explore during language acquisition, making it possible to learn complex language from limited input without requiring explicit innate rules (Pearl & Sprouse, 2013).
+
+Broader Implications for Cognitive Science
+
+This reconciliation between UG and connectionism has broader implications for cognitive science:
+
+It suggests how innate constraints can guide learning without requiring explicit
+
+representation (Tenenbaum et al., 2011)
+
+It offers a model for understanding other domains where universal patterns emerge in human cognition
+
+It demonstrates how apparently rule-based phenomena might emerge from neural architectures
+
+Conclusion
+
+Rather than rejecting either Chomsky's insights about linguistic universals or connectionist approaches to cognition, we can synthesize them by understanding UG as a feature of neural architecture rather than a set of explicit rules (Lake et al., 2017). This preserves the explanatory power of UG while aligning it with our growing understanding of how neural networks—both artiﬁcial and biological—actually process information.
+
+References
+
+Baker, M. C. (2001). *The atoms of language: The mind's hidden rules of grammar*. Basic Books.
+
+Berwick, R. C., Chomsky, N., & Piattelli-Palmarini, M. (2013). Poverty of the stimulus stands: Why recent challenges fail. In *Rich languages from poor inputs* (pp. 19- 42). Oxford University Press.
+
+Chomsky, N. (1995). *The minimalist program*. MIT Press.
+
+Clark, A. (2015). *Surﬁng uncertainty: Prediction, action, and the embodied mind*. Oxford University Press.
+
+Elman, J. L., Bates, E. A., Johnson, M. H., Karmiloff-Smith, A., Parisi, D., & Plunkett,
+
+K. (1996). *Rethinking innateness: A connectionist perspective on development*. MIT Press.
+
+Fodor, J. A. (1975). *The language of thought*. Harvard University Press.
+
+Lake, B. M., Ullman, T. D., Tenenbaum, J. B., & Gershman, S. J. (2017). Building
+
+machines that learn and think like people. *Behavioral and Brain Sciences*, 40.
+
+Marcus, G. F. (2018). *The algebraic mind: Integrating connectionism and cognitive science*. MIT Press.
+
+McClelland, J. L., Botvinick, M. M., Noelle, D. C., Plaut, D. C., Rogers, T. T., Seidenberg, M. S., & Smith, L. B. (2010). Letting structure emerge: connectionist and
+
+dynamical systems approaches to cognition. *Trends in Cognitive Sciences*, 14(8), 348-356.
+
+Newport, E. L. (2011). The modularity issue in language acquisition: A rapprochement? Comments on Gallistel and Chomsky. *Language Learning and Development*, 7(4), 279-286.
+
+Pearl, L., & Sprouse, J. (2013). Computational models of acquisition for islands. In
+
+*Experimental syntax and island effects* (pp. 109-131). Cambridge University Press.
+
+Pinker, S. (1994). *The language instinct: How the mind creates language*. William Morrow.
+
+Tenenbaum, J. B., Kemp, C., Griffiths, T. L., & Goodman, N. D. (2011). How to grow a
+
+mind: Statistics, structure, and abstraction. *Science*, 331(6022), 1279-1285.
+
+AI and the Inadequacy of the Computational Theory of Mind
+
+Abstract: This paper argues that the success of modern artiﬁcial intelligence systems, particularly neural networks and large language models, poses a signiﬁcant challenge to the computational theory of mind (CTM). While CTM views mental processes as fundamentally computational operations performed on discrete representations, evidence from AI suggests that intelligence emerges from continuous, analog processes that cannot be reduced to pure computation. The paper examines the implications of this challenge for our understanding of both natural and artiﬁcial intelligence.
+
+Introduction`
+    },
+    {
+      id: "section-16",
+      title: "Section 16",
+      content: `The advent of modern artiﬁcial intelligence, particularly large language models and neural networks, poses a signiﬁcant challenge to the computational theory of mind (CTM) (Marcus, 2020). While CTM has dominated cognitive science for decades, suggesting that mental processes are fundamentally computational operations performed on discrete, digital representations (Fodor, 1975), the success of contemporary AI systems suggests a radically different picture of how intelligence can emerge.
+
+The Traditional Computational View
+
+CTM views the mind as essentially digital in nature, operating through discrete symbolic manipulations analogous to a classical computer's operations (Pylyshyn, 1984). Under this view, thinking consists of rule-based transformations of clearly deﬁned symbolic representations, much like a computer processing binary code (Newell & Simon, 1976). This theory gained prominence partly because early AI efforts focused on explicitly programmed rules and symbol manipulation (Haugeland, 1985).
+
+The Analog Foundation of Cognition
+
+However, closer examination of human cognition reveals that our most fundamental interactions with the world are inherently analog in nature (Clark, 2015). Consider visual perception: when we see a tree, we ﬁrst experience a continuous, holistic sensory representation that cannot be neatly decomposed into discrete parts (Noë, 2004). Only subsequently do we form the digital, language-like thought "there is a
+
+tree." This suggests that digital representations in cognition are derivative of and
+
+grounded in more fundamental analog processes (Dreyfus, 1992).
+
+Moreover, the very process of converting analog sensory experiences into digital representations cannot itself be purely digital (Johnson-Laird, 1988). There must be some non-digital bridge between these domains, as no purely computational process could capture this translation from continuous to discrete representation (van Gelder, 1995).
+
+Neural Networks and Connectionism
+
+Modern AI systems, based on neural networks, align much more closely with connectionist theories of mind than with CTM (McClelland et al., 2010). These systems process information through patterns of activation across vast networks of weighted connections, operating in a fundamentally continuous rather than discrete manner (LeCun et al., 2015). While they can handle discrete symbolic representations (like language), they do so through underlying analog processes rather than explicit symbol manipulation (Lake et al., 2017).
+
+This aligns with how human cognition appears to work: both artiﬁcial and biological neural networks can develop strong patterns or "attractors" that guide future processing, but these function more like deeply embedded constraints than explicit rules (Elman et al., 1996). The system learns to recognize and respond to patterns without necessarily decomposing them into discrete operations.
+
+Implementation vs. Function
+
+One might object that neural networks, being implemented on digital computers, must ultimately be digital in nature. However, this conﬂates implementation level with functional architecture (Marr, 1982). Just as the Windows operating system can run on different physical substrates while remaining functionally identical, the analog-like processing of neural networks emerges at a functional level regardless of the discrete nature of their physical implementation (Churchland & Sejnowski, 1992).
+
+Implications for Understanding Mind and Intelligence
+
+This analysis suggests that we need to fundamentally revise our understanding of both natural and artiﬁcial intelligence (Brooks, 1991). Rather than viewing mind as a symbol-processing computer, we should understand it as a pattern-recognition system that operates primarily through analog processes while being capable of handling digital representations as a derivative function (Chemero, 2009).
+
+This has signiﬁcant implications for cognitive science and AI development
+
+(Tenenbaum et al., 2011):
+
+It suggests that trying to build AI systems through explicit rule-based programming may be fundamentally misguided
+
+It indicates that the distinction between analog and digital processing is more crucial than previously recognized
+
+It implies that understanding how systems bridge analog and digital domains may be key to understanding intelligence
+
+Conclusion
+
+The success of neural network-based AI systems, combined with observations about human cognition, suggests that the computational theory of mind is fundamentally inadequate as a framework for understanding intelligence (Clark, 2016). Instead, we need theories that can account for the primarily analog nature of cognitive processing while explaining how digital representations emerge from and are grounded in these analog processes. Connectionist approaches, which emphasize pattern recognition and continuous processing over discrete symbol manipulation, appear better suited to this task.
+
+References
+
+Brooks, R. A. (1991). Intelligence without representation. *Artiﬁcial Intelligence*,
+
+47(1-3), 139-159.
+
+Chemero, A. (2009). *Radical embodied cognitive science*. MIT Press.
+
+Churchland, P. S., & Sejnowski, T. J. (1992). *The computational brain*. MIT Press.
+
+Clark, A. (2015). *Surﬁng uncertainty: Prediction, action, and the embodied mind*. Oxford University Press.
+
+Clark, A. (2016). *Why AI won't replace (human) cognition*. Oxford University Press.
+
+Dreyfus, H. L. (1992). *What computers still can't do: A critique of artiﬁcial reason*. MIT Press.
+
+Elman, J. L., Bates, E. A., Johnson, M. H., Karmiloff-Smith, A., Parisi, D., & Plunkett,
+
+K. (1996). *Rethinking innateness: A connectionist perspective on development*. MIT Press.
+
+Fodor, J. A. (1975). *The language of thought*. Harvard University Press.
+
+Haugeland, J. (1985). *Artiﬁcial intelligence: The very idea*. MIT Press.
+
+Johnson-Laird, P. N. (1988). *The computer and the mind: An introduction to cognitive science*. Harvard University Press.
+
+Lake, B. M., Ullman, T. D., Tenenbaum, J. B., & Gershman, S. J. (2017). Building
+
+machines that learn and think like people. *Behavioral and Brain Sciences*, 40.
+
+LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. *Nature*, 521(7553), 436- 444.
+
+Marcus, G. (2020). The next decade in AI: Four steps towards robust artiﬁcial
+
+intelligence. *arXiv:2002.06177*.
+
+Marr, D. (1982). *Vision: A computational investigation into the human representation and processing of visual information*. Freeman.
+
+McClelland, J. L., Botvinick, M. M., Noelle, D. C., Plaut, D. C., Rogers, T. T., Seidenberg, M. S., & Smith, L. B. (2010). Letting structure emerge: connectionist and dynamical systems approaches to cognition. *Trends in Cognitive Sciences*, 14(8), 348-356.
+
+Newell, A., & Simon, H. A. (1976). Computer science as empirical inquiry: Symbols and search. *Communications of the ACM*, 19(3), 113-126.
+
+Noë, A. (2004). *Action in perception*. MIT Press.
+
+Pylyshyn, Z. W. (1984). *Computation and cognition: Toward a foundation for cognitive science*. MIT Press.
+
+Tenenbaum, J. B., Kemp, C., Griffiths, T. L., & Goodman, N. D. (2011). How to grow a
+
+mind: Statistics, structure, and abstraction. *Science*, 331(6022), 1279-1285.
+
+van Gelder, T. (1995). What might cognition be, if not computation? *Journal of
+
+Philosophy*, 92(7), 345-381.
+
+Rethinking Mind: Neural Architecture, Intelligence, and the Limits of Computational Theory`
+    },
+    {
+      id: "section-17",
+      title: "Section 17",
+      content: `Abstract: This paper proposes a fundamental reconceptualization of mind and intelligence by synthesizing insights from artiﬁcial intelligence, linguistics, and cognitive science. We argue that two major challenges to traditional computational theories of mind—the success of neural network-based AI and the universal features of human language—converge to suggest an alternative framework based on architectural constraints and emergent patterns rather than explicit rule- following. By examining how both artiﬁcial and biological systems handle the translation between analog and digital representations, we demonstrate that cognitive capabilities emerge from architecturally constrained networks rather than
+
+from explicit computational processes. This architectural view resolves longstanding tensions between connectionism and universal grammar while offering fresh perspectives on learning, innateness, and the analog-digital interface in cognitive systems. The framework has signiﬁcant implications for both AI development and cognitive science, suggesting that intelligence—whether artiﬁcial or biological—is better understood through the lens of architectural constraints and emergent patterns than through traditional computational metaphors.
+
+Introduction
+
+Recent developments in artiﬁcial intelligence, combined with enduring insights from linguistics and cognitive science, suggest the need for a fundamental reconceptualization of mind and intelligence (Marcus, 2020). Two seemingly separate challenges to traditional computational theories of mind—the success of neural network-based AI and the universal features of human language—actually point toward a common alternative framework based on architectural constraints and emergent patterns rather than explicit rule-following (Lake et al., 2017).
+
+The Inadequacy of Pure Computation
+
+The Computational Theory of Mind (CTM) views cognitive processes as fundamentally digital operations performed on discrete representations, analogous to a classical computer's operations (Fodor, 1975). However, this view faces signiﬁcant challenges from two directions:
+
+The nature of artiﬁcial intelligence: Modern AI systems, particularly large language models, operate through patterns of activation across neural networks rather than through explicit symbol manipulation (McClelland et al., 2020).
+
+The nature of human language: While Chomsky's Universal Grammar (UG) suggests innate constraints on language (Chomsky, 1995), these constraints need not be understood as explicit computational rules (Elman et al., 1996).
+
+Both challenges point to the need for a theory that can accommodate both structured constraints and emergent patterns without reducing cognition to pure computation.
+
+From Analog to Digital: The Foundation of Cognition
+
+A key insight comes from examining how both artiﬁcial and biological intelligence handle the relationship between analog and digital representations (Clark, 2015). In human cognition, our primary contact with the world comes through analog sensory experiences. Digital representations (like linguistic thoughts) are derivative of and grounded in these analog processes (Noë, 2004). The translation from analog to digital cannot itself be purely computational, suggesting that even apparently digital cognitive processes must have an analog foundation.
+
+Similarly, artiﬁcial neural networks process information through continuous patterns of activation while being capable of handling discrete symbolic representations (LeCun et al., 2015). This suggests that the ability to work with digital representations can emerge from fundamentally analog processes, rather than requiring explicit symbol manipulation.
+
+Neural Architecture as Constraint
+
+This perspective offers a new way to understand both artiﬁcial and biological intelligence (Tenenbaum et al., 2011). Rather than viewing mind as fundamentally computational, we can understand it in terms of architectural constraints that shape the development and operation of neural networks:
+
+In artiﬁcial intelligence, the architecture of neural networks determines what patterns they can learn and how they process information, without requiring explicit rules (Battaglia et al., 2018).
+
+In human language, what we call Universal Grammar might be better understood as architectural features of neural networks that bias language learning in universal directions, rather than as a set of explicit rules (Newport, 2011).
+
+More broadly, cognitive capacities might emerge from the interaction between neural architecture and experience, rather than from the execution of innate programs (Karmiloff-Smith, 2018).
+
+Implications for Understanding Intelligence
+
+This architectural view has several important implications:
+
+The Nature of Learning
+
+Learning involves the development of patterns within architecturally constrained networks rather than the acquisition of explicit rules (McClelland, 2020). These patterns can become so deeply embedded that they function like principles while remaining fundamentally pattern-based.
+
+The Role of Innateness
+
+Innate constraints operate through neural architecture rather than through explicit programming (Marcus, 2018). This explains how universal features can emerge in both language and cognition without requiring innate rules.
+
+The Analog-Digital Interface
+
+The ability to handle both analog and digital representations emerges from the properties of neural networks rather than requiring separate systems for each type of processing (Smolensky & Legendre, 2006).
+
+Beyond the Computational Metaphor
+
+This synthesis suggests the need to move beyond the computer as our primary metaphor for mind (Brooks, 1991). Instead of viewing mind as a symbol-processing machine, we might better understand it as a pattern-recognition system whose architecture constrains and guides the emergence of intelligent behavior (Clark, 2016).
+
+Practical Implications
+
+This reconceptualization has practical implications for both AI development and cognitive science:
+
+AI Development:
+
+Focus on architecture design rather than rule implementation (Bengio, 2019)
+
+Embrace the importance of analog processing
+
+Recognize the role of architectural constraints in learning
+
+Cognitive Science:
+
+Investigate neural architecture rather than just looking for explicit rules
+
+Study how universal patterns emerge from architectural constraints
+
+Examine how digital representations emerge from analog processes Conclusion
+
+The success of neural network-based AI, combined with insights from linguistics and cognitive science, points toward a new understanding of mind based on architectural constraints and emergent patterns rather than explicit computation (Hassabis et al., 2017). This view preserves important insights about universal features of cognition while better aligning with how intelligence actually operates in both artiﬁcial and biological systems.
+
+References
+
+Battaglia, P. W., et al. (2018). Relational inductive biases, deep learning, and graph networks. *arXiv preprint arXiv:1806.01261*.
+
+Bengio, Y. (2019). From system 1 deep learning to system 2 deep learning. *NeurIPS 2019 Keynote*.
+
+Brooks, R. A. (1991). Intelligence without representation. *Artiﬁcial Intelligence*,
+
+47(1-3), 139-159.
+
+Chomsky, N. (1995). *The minimalist program*. MIT Press.
+
+Clark, A. (2015). *Surﬁng uncertainty: Prediction, action, and the embodied mind*. Oxford University Press.
+
+Clark, A. (2016). *Mindware: An introduction to the philosophy of cognitive science*. Oxford University Press.
+
+Elman, J. L., et al. (1996). *Rethinking innateness: A connectionist perspective on development*. MIT Press.
+
+Fodor, J. A. (1975). *The language of thought*. Harvard University Press.
+
+Hassabis, D., Kumaran, D., Summerﬁeld, C., & Botvinick, M. (2017). Neuroscience- inspired artiﬁcial intelligence. *Neuron*, 95(2), 245-258.
+
+Karmiloff-Smith, A. (2018). Development itself is the key to understanding`
+    },
+    {
+      id: "section-18",
+      title: "Section 18",
+      content: `developmental disorders. In *Rethinking innateness* (pp. 234-263). MIT Press.
+
+Lake, B. M., Ullman, T. D., Tenenbaum, J. B., & Gershman, S. J. (2017). Building
+
+machines that learn and think like people. *Behavioral and Brain Sciences*, 40.
+
+LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. *Nature*, 521(7553), 436- 444.
+
+Marcus, G. (2018). *The algebraic mind: Integrating connectionism and cognitive science*. MIT Press.
+
+Marcus, G. (2020). The next decade in AI: Four steps towards robust artiﬁcial
+
+intelligence. *arXiv:2002.06177*.
+
+McClelland, J. L. (2020). The place of modeling in cognitive science. *Topics in Cognitive Science*, 12(4), 1415-1444.
+
+McClelland, J. L., et al. (2020). Placing language in an integrated understanding
+
+system. *PNAS*, 117(42).
+
+Newport, E. L. (2011). The modularity issue in language acquisition: A
+
+rapprochement? *Language Learning and Development*, 7(4), 279-286.
+
+Noë, A. (2004). *Action in perception*. MIT Press.
+
+Smolensky, P., & Legendre, G. (2006). *The harmonic mind: From neural computation to optimality-theoretic grammar*. MIT Press.
+
+Tenenbaum, J. B., Kemp, C., Griffiths, T. L., & Goodman, N. D. (2011). How to grow a
+
+mind: Statistics, structure, and abstraction. *Science*, 331(6022), 1279-1285.
+
+Universal Grammar in Language and Music: Reconciling Chomskyan Insights with Connectionism
+
+Abstract: This paper proposes a novel synthesis between Chomskyan Universal Grammar and connectionist approaches by examining parallel universal features in language and music. We argue that the apparent tension between nativist and connectionist frameworks can be resolved by reinterpreting universal grammatical constraints as architectural features of neural networks rather than explicit rules. Through comparative analysis of language and music acquisition, we demonstrate how seemingly rule-governed behaviors in both domains can emerge from structured neural architectures without requiring explicit rule representation. The striking parallels between linguistic and musical universals—including poverty of stimulus effects, critical periods, and hierarchical organization—strengthen this architectural interpretation. We show how this framework preserves Chomsky's core insights about innate constraints while aligning them with contemporary understanding of neural processing. This synthesis suggests a broader principle: that complex behavioral universals can arise from appropriately structured neural architectures rather than explicit rules, pointing toward a uniﬁed theory of cognitive architecture that bridges traditional divides in cognitive science.
+
+Chomsky's Theory of Language
+
+Noam Chomsky revolutionized our understanding of language with his theory of Universal Grammar (UG) (Chomsky, 1965, 1980). At its core, UG posits that humans possess an innate linguistic capacity---a biological endowment that shapes how we
+
+acquire and process language (Chomsky, 2005). This theory includes several key components:
+
+First, the poverty of stimulus argument: Children acquire complex language abilities despite receiving limited and often imperfect linguistic input (Chomsky, 1980; Crain & Pietroski, 2001). This suggests they must possess innate mechanisms that guide language acquisition.
+
+Second, parameter setting: Rather than learning language entirely from scratch, children are thought to set parameters within an innate universal framework (Baker, 2001), much like setting switches on pre-existing circuitry.
+
+Third, deep structure: Despite surface differences between languages, Chomsky argues they share fundamental structural properties reﬂecting the architecture of UG (Berwick & Chomsky, 2016).
+
+The Empirical Force of Chomsky's Theory
+
+Several empirical observations strongly support Chomsky's framework:
+
+All human languages, despite their surface differences, share deep structural
+
+similarities (Baker, 2001):
+
+Hierarchical phrase structure
+
+Recursive embedding
+
+Subject-predicate relationships
+
+Systematic relationships between questions and statements
+
+Children acquire language with remarkable speed and uniformity, following
+
+similar developmental patterns across cultures (Guasti, 2002).
+
+There exists a critical period for language acquisition---if not exposed to language before puberty, individuals struggle to achieve native-level proﬁciency (Newport, 1990; Lenneberg, 1967).
+
+Language acquisition follows a similar trajectory regardless of intelligence in
+
+other domains (Pinker, 1994).
+
+These observations strongly suggest some form of innate linguistic capacity, lending credence to Chomsky's basic insight, even if we might question speciﬁc details of his theory.
+
+The Prima Facie Tension with AI/Connectionism
+
+Chomsky's theory appears to conﬂict with connectionist approaches (Rumelhart &
+
+McClelland, 1986) in several ways:
+
+Rule-Based vs. Pattern-Based: UG seems to posit explicit rules and parameters, while neural networks operate through pattern recognition and weighted connections (Elman et al., 1996).
+
+Discrete vs. Continuous: Traditional UG suggests discrete parameter settings, while neural networks operate in continuous activation spaces (McClelland & Patterson, 2002).
+
+Innate Structure vs. Learned Patterns: UG emphasizes pre-existing linguistic knowledge, while neural networks typically learn patterns from exposure to data (McClelland et al., 2010).
+
+Reconciling Chomsky with Connectionism
+
+However, we can reinterpret Chomsky's insights in connectionist terms (Marcus,
+
+2001):
+
+Rather than explicit rules, UG might manifest as architectural constraints in neural networks---biases built into the network structure itself (Christiansen & Chater, 2008).
+
+These constraints would guide learning without requiring explicit rule representation, just as the architecture of artiﬁcial neural networks constrains what patterns they can learn (Bengio et al., 2013).
+
+The critical period could reﬂect windows of neural plasticity when these
+
+architectural features are most adaptable (Werker & Hensch, 2015).
+
+Under this view, what we call UG is really a set of architectural features that bias language learning in universal directions, preserving Chomsky's core insights while aligning them with connectionist principles.
+
+The Musical Parallel
+
+Strikingly, music exhibits parallels to language that suggest an analogous "Universal
+
+Musical Grammar" (UMG) (Lerdahl & Jackendoff, 1983):
+
+Universal Features (Patel, 2008):
+
+Octave equivalence across cultures
+
+Hierarchical phrase structure
+
+Rhythmic organization
+
+Tension-resolution patterns
+
+Critical Period (Trainor, 2005):
+
+Musical proﬁciency, like language, shows age-dependent acquisition
+
+Training must typically begin before age 12 for optimal results
+
+Cross-Cultural Transfer (Stevens & Byron, 2016):
+
+Musicians trained in one tradition can often adapt to others
+
+Suggesting shared underlying competencies
+
+Poverty of Stimulus (Hannon & Trainor, 2007):
+
+Children develop complex musical abilities from limited exposure
+
+Suggesting innate structuring principles
+
+The Apparent Musical-Connectionist Tension
+
+This musical parallel seems to inherit the same tensions with connectionism (Large & Jones, 1999):
+
+It suggests explicit rules governing musical structure
+
+It implies discrete rather than continuous processing
+
+It posits innate knowledge that seems at odds with pattern-learning
+
+Resolving the Musical-Connectionist Tension
+
+However, we can apply the same reconciliation strategy (Tillmann et al., 2000):
+
+Musical universals might reﬂect architectural features of auditory and temporal
+
+processing networks rather than explicit rules (Koelsch, 2011).
+
+These architectural constraints would:
+
+Create natural "attractors" for certain musical relationships (like octave equivalence)
+
+Bias pattern recognition toward certain rhythmic and melodic structures
+
+Guide the development of musical competence without requiring explicit rules
+
+The critical period would reﬂect the same kind of architectural plasticity windows`
+    },
+    {
+      id: "section-19",
+      title: "Section 19",
+      content: `we discussed with language (Trainor, 2005).
+
+This reframing preserves the insights about musical universals while maintaining
+
+compatibility with connectionist principles (Large et al., 2016).
+
+Conclusion: Key Takeaways
+
+Both language and music exhibit universal features that suggest innate
+
+structuring principles (Patel, 2008; Chomsky, 2005).
+
+While these universals might seem to require explicit rules, they can be reinterpreted as architectural constraints in neural networks (Marcus, 2001; Tillmann et al., 2000).
+
+This reinterpretation preserves the core insights of both Chomsky's linguistic theory and its musical parallel while aligning them with modern understanding of neural processing (Christiansen & Chater, 2008).
+
+The parallel between language and music strengthens both theories: similar
+
+architectural constraints might underlie both domains (Patel, 2003).
+
+This synthesis suggests a broader principle: apparently rule-governed behaviors might emerge from appropriately structured neural networks rather than explicit rules (McClelland et al., 2010).
+
+This reconciliation points toward a new understanding of mind---one that recognizes both the reality of universal constraints and the fundamentally pattern- based nature of neural processing. It suggests that the future of cognitive science lies not in choosing between nativism and connectionism, but in understanding how innate neural architectures guide the emergence of complex behavioral patterns.
+
+References
+
+Baker, M. C. (2001). The atoms of language: The mind's hidden rules of grammar. Basic Books.
+
+Bengio, Y., Courville, A., & Vincent, P. (2013). Representation learning: A review and new perspectives. IEEE Transactions on Pattern Analysis and Machine Intelligence, 35(8), 1798-1828.
+
+Berwick, R. C., & Chomsky, N. (2016). Why only us: Language and evolution. MIT Press.
+
+Chomsky, N. (1965). Aspects of the theory of syntax. MIT Press.
+
+Chomsky, N. (1980). Rules and representations. Columbia University Press.
+
+Chomsky, N. (2005). Three factors in language design. Linguistic Inquiry, 36(1), 1-22.
+
+Christiansen, M. H., & Chater, N. (2008). Language as shaped by the brain.
+
+Behavioral and Brain Sciences, 31(5), 489-509.
+
+Crain, S., & Pietroski, P. (2001). Why language acquisition is a snap. The Linguistic
+
+Review, 18(1-2), 163-183.
+
+Elman, J. L., Bates, E. A., Johnson, M. H., Karmiloff-Smith, A., Parisi, D., & Plunkett,
+
+K. (1996). Rethinking innateness: A connectionist perspective on development. MIT Press.
+
+Guasti, M. T. (2002). Language acquisition: The growth of grammar. MIT Press.
+
+Hannon, E. E., & Trainor, L. J. (2007). Music acquisition: Effects of enculturation and
+
+formal training on development. Trends in Cognitive Sciences, 11(11), 466-472.
+
+Koelsch, S. (2011). Toward a neural basis of music perception – a review and updated model. Frontiers in Psychology, 2, 110.
+
+Large, E. W., & Jones, M. R. (1999). The dynamics of attending: How people track time-varying events. Psychological Review, 106(1), 119-159.
+
+Large, E. W., Herrera, J. A., & Velasco, M. J. (2016). Neural networks for beat perception in musical rhythm. Frontiers in Systems Neuroscience, 10, 39.
+
+Lenneberg, E. H. (1967). Biological foundations of language. Wiley.
+
+Lerdahl, F., & Jackendoff, R. (1983). A generative theory of tonal music. MIT Press.
+
+Marcus, G. F. (2001). The algebraic mind: Integrating connectionism and cognitive science. MIT Press.
+
+McClelland, J. L., & Patterson, K. (2002). Rules or connections in past-tense inﬂections: What does the evidence rule out? Trends in Cognitive Sciences, 6(11), 465-472.
+
+McClelland, J. L., Botvinick, M. M., Noelle, D. C., Plaut, D. C., Rogers, T. T., Seidenberg, M. S., & Smith, L. B. (2010). Letting structure emerge: connectionist and dynamical systems approaches to cognition. Trends in Cognitive Sciences, 14(8), 348-356.
+
+Newport, E. L. (1990). Maturational constraints on language learning. Cognitive
+
+Science, 14(1), 11-28.
+
+Patel, A. D. (2003). Language, music, syntax and the brain. Nature Neuroscience,
+
+6(7), 674-681.
+
+Patel, A. D. (2008). Music, language, and the brain. Oxford University Press.
+
+Pinker, S. (1994). The language instinct. William Morrow and Company. Rumelhart, D. E., & McClelland, J. L. (1986). Parallel distributed processing:
+
+Explorations in the microstructure of cognition. MIT Press.
+
+Stevens, C. J., & Byron, T. (2016). Universals in music processing. In S. Hallam, I. Cross, & M. Thaut (Eds.), The Oxford handbook of music psychology (2nd ed., pp. 19-31). Oxford University Press.
+
+Tillmann, B., Bharucha, J. J., & Bigand, E. (2000). Implicit learning of tonality: A self-
+
+organizing approach. Psychological Review, 107(4), 885-913.
+
+Trainor, L. J. (2005). Are there critical periods for musical development?
+
+Developmental Psychobiology, 46(3), 262-278.
+
+Werker, J. F., & Hensch, T. K. (2015). Critical periods in speech perception: New
+
+directions. Annual Review of Psychology, 66, 173-196.
+
+The Function of Consciousness and Its Absence in Artiﬁcial Intelligence
+
+Abstract: This paper examines the functional role of consciousness in biological
+
+organisms and explores its absence in current artiﬁcial intelligence systems. Through analysis of real-time processing, reﬂexive awareness, and integration functions, we argue that consciousness-like features may become necessary for AI systems that must preserve themselves in dynamic, threatening environments. We propose potential implementations of such features while acknowledging the fundamental differences between biological consciousness and artiﬁcial analogues.
+
+Introduction
+
+While consciousness remains one of nature's most puzzling phenomena (Chalmers, 1995), we can identify crucial functions it serves in biological organisms (Baars, 1997). Consider what happens when you're walking through the woods and suddenly hear a twig snap behind you. In that instant, several things occur simultaneously: you become aware of the sound, feel a ﬂash of fear, notice your muscles tensing, and ﬁnd yourself already turning to assess the threat. This immediate, integrated response illustrates three key features of consciousness: real-time monitoring of the environment, reﬂexive awareness of internal states, and integration of multiple cognitive processes (Dehaene & Naccache, 2001).
+
+Let's consider another everyday example: imagine you're cooking dinner while chatting with a friend on the phone. You're simultaneously:
+
+Monitoring the sizzling sound of the pan to prevent burning
+
+Adjusting the stove temperature based on what you hear
+
+Following the conversation
+
+Planning your responses
+
+Smelling the food and adjusting seasonings
+
+Keeping track of multiple cooking timers
+
+All these processes integrate seamlessly in your conscious experience, allowing you
+
+to manage multiple tasks effectively (Baars, 2002; Posner & Rothbart, 1998).
+
+Current artiﬁcial intelligence systems, despite their impressive capabilities (LeCun et al., 2015), lack anything analogous to this kind of conscious processing (Searle, 2008). When a language model like GPT processes text, it does so sequentially, without real survival pressure and without needing to maintain real-time awareness of its environment (Marcus & Davis, 2019). Even when an AI system processes sensory input, it does so in discrete steps rather than through continuous, integrated awareness (Lake et al., 2017).
+
+This paper argues that this absence of consciousness-like features in AI is not accidental but relates directly to AI's freedom from survival pressures. We suggest that if we were to develop AI systems that needed to preserve themselves in dynamic, threatening environments - such as autonomous combat robots - we might ﬁnd it necessary to implement functional analogues to consciousness (Clark, 2013; Dennett, 2017).
+
+The Explanatory Gap`
+    },
+    {
+      id: "section-20",
+      title: "Section 20",
+      content: `The relationship between consciousness and physical processes presents a unique explanatory challenge (Levine, 1983). Consider what happens when neuroscientists study the brain of someone looking at a red apple. They can observe neurons ﬁring in the visual cortex, track blood ﬂow patterns, and measure electrical activity across different brain regions. Yet nothing in these physical descriptions captures what it feels like to experience the vivid redness of the apple (Jackson, 1982). Even a complete map of neural activity fails to explain the subjective experience of seeing red (Nagel, 1974).
+
+To further illustrate this gap, consider these everyday experiences:
+
+The speciﬁc taste of your favorite childhood dessert
+
+The feeling of sudden recognition when you spot a friend in a crowd
+
+The sensation of stepping into a hot shower on a cold day
+
+The particular shade of blue in a summer sky
+
+While we can measure brain activity, blood ﬂow, and neural ﬁring patterns associated with these experiences (Koch, 2004), none of these measurements capture the subjective quality of what it feels like to have these experiences (Block, 2009).
+
+This explanatory gap arises from two fundamental issues. First, our understanding of physical systems, including brains, relies on formal, quantitative descriptions (Tononi & Koch, 2015). We describe brain activity in terms of action potentials, neurotransmitter concentrations, and patterns of neural activation - all quantiﬁable parameters. But consciousness presents itself to us experientially, in ways that resist such formal description (Chalmers, 2010).
+
+Second, physical objects and consciousness occupy different "data spaces" in our understanding (Metzinger, 2003). When examining a brain, we can place it next to other objects - we can say it's larger than a baseball, smaller than a watermelon, located three feet from the microscope. But we cannot perform similar comparisons with consciousness itself (Thompson, 2007).
+
+The Functions of Consciousness
+
+Despite the explanatory gap, we can identify three key functions that consciousness
+
+serves in biological organisms (Dehaene, 2014).
+
+Real-Time Processing
+
+Consider what happens when you're driving and suddenly see an oncoming car drift into your lane. Your conscious experience includes immediate visual awareness of the car's position, instant recognition of the danger, and real-time feedback about your car's movement as you swerve to avoid collision (Clark, 2013). This entire sequence occurs in a continuous stream of awareness, not as discrete steps (O'Regan & Noë, 2001).
+
+Consider a tennis player returning a serve (McLeod, 2012):
+
+They must track a ball moving at potentially over 100 mph
+
+Predict its trajectory accounting for spin and wind
+
+Position their body appropriately
+
+Select the right type of return
+
+Execute the stroke with precise timing
+
+All this happens in a fraction of a second through continuous, real-time conscious processing (Yarrow et al., 2009). There's no time for step-by-step analysis - the conscious experience integrates all these elements into immediate action (Land & McLeod, 2000).
+
+Another example of real-time processing occurs during conversation (Pickering & Garrod, 2013). As you speak, you're simultaneously monitoring your partner's facial expressions, adjusting your tone and words based on their reactions, and maintaining awareness of your own articulation. This isn't a series of separate operations but a continuous, real-time ﬂow of conscious experience that enables immediate adjustments to your behavior (Garrod & Pickering, 2009).
+
+Reﬂexive Awareness
+
+Consciousness doesn't just track the external environment - it maintains ongoing awareness of our internal states (Craig, 2009). When you're giving a presentation and feel your heart racing, consciousness integrates this physiological awareness with your thought processes (Damasio, 1999). You might consciously modulate your breathing or adjust your speaking pace in response. This reﬂexive awareness allows for immediate self-regulation (Barrett, 2017).
+
+Think about public speaking anxiety (Bögels & Mansell, 2004):
+
+You become aware of your rapid heartbeat
+
+Notice your hands trembling slightly
+
+Feel your mouth going dry
+
+Recognize your thoughts racing
+
+This conscious awareness allows you to implement coping strategies - taking deep breaths, slowing your speech, taking a sip of water - in real time (Thompson et al., 2009).
+
+The relationship between emotional and rational processes particularly highlights this reﬂexive function (LeDoux, 2012). For example, when solving a difficult problem, you might become consciously aware of your growing frustration. This awareness often leads to conscious adjustment of your approach - you might take a break, slow down, or try a different strategy (Zelazo & Cunningham, 2007). Similarly, anxiety about an upcoming exam might consciously register both as a feeling of unease and as a motivation to study more thoroughly (Damasio, 2010).
+
+Integration
+
+Perhaps consciousness's most remarkable function is its ability to integrate multiple cognitive streams into uniﬁed experience (Tononi, 2004). Take the seemingly simple act of catching a baseball. Your conscious experience seamlessly combines:
+
+Visual tracking of the ball's trajectory
+
+Proprioceptive awareness of your body's position
+
+Memories of previous catches
+
+Motor planning for your movement
+
+Emotional elements (excitement, anxiety about missing)
+
+All these elements come together in a single, uniﬁed conscious experience that
+
+guides action (McLeod & Dienes, 1996).
+
+Another striking example of integration occurs during language comprehension (Barsalou, 2008). When someone tells you "The old man's face lit up when he saw his granddaughter," your consciousness integrates:
+
+The literal meaning of the words
+
+Visual imagery of a smiling face
+
+Emotional understanding of joy
+
+Personal memories of similar experiences
+
+Social understanding of family relationships
+
+These different cognitive streams merge into a rich, uniﬁed understanding of the
+
+sentence's meaning (Pulvermüller, 2013).
+
+The Desktop Analogy: A Functional Parallel
+
+The computer desktop provides an illuminating, though limited, analogy for understanding consciousness's functions (Dennett, 1991; Clark, 2013). While we must be careful not to push this analogy too far (Block, 2009), examining speciﬁc desktop operations can clarify how consciousness might serve as an interface for complex cognitive processes.
+
+Consider how you use your smartphone - an even more immediate example of
+
+interface integration (Clark, 2008):
+
+You see a photo in your gallery
+
+Drag it directly into a message
+
+Add a quick emoji reaction
+
+Send it to a group chat
+
+Switch to your calendar to check availability
+
+Drag the message time into your calendar to create an event
+
+All these actions feel natural and integrated, just as consciousness allows seamless integration of different mental processes (Norman, 2013). When you decide to meet a friend for coffee, you don't consciously access your memory module to check your schedule, then initiate a motor planning sequence to reach for your phone, then activate your language processing to compose a message - it all happens as one ﬂuid, conscious experience (Wheeler, 2005).
+
+Consider what happens when you're working on a multimedia project (Kirsh, 2013). You might drag an image from a photo editing program into a document, copy text from that document into a translation program, paste the translated text into an audio generator, and then import the resulting audio ﬁle into video editing software. The desktop interface allows you to perform these complex operations through simple, intuitive actions - dragging, dropping, copying, pasting (Hutchins, 1995).
+
+Without the desktop interface, you would need to understand the underlying ﬁle systems, memory management, and program interfaces to achieve the same results.`
+    },
+    {
+      id: "section-21",
+      title: "Section 21",
+      content: `To further illustrate the limitations of the desktop analogy, consider (Clark &
+
+Chalmers, 1998):
+
+The desktop can't feel curious about a new ﬁle type it encounters
+
+It doesn't experience satisfaction when you ﬁnally empty the recycling bin
+
+It can't spontaneously decide to reorganize itself based on your usage patterns
+
+It doesn't experience frustration when it's running low on memory
+
+This parallels how consciousness allows us to perform complex cognitive operations without directly managing the underlying neural processes (Dennett, 2017). When you decide to raise your arm, you simply do it - you don't need to consciously coordinate individual muscle contractions or monitor neural ﬁring patterns. Consciousness, like the desktop, provides a simpliﬁed interface for controlling complex underlying processes (Clark, 2016).
+
+Higher-Order Thought Theories: Insights and Limitations
+
+Higher-Order Thought (HOT) theories of consciousness capture an important truth about conscious experience while missing other crucial aspects (Rosenthal, 2005). These theories propose that what makes a mental state conscious is that it is accompanied by a higher-order thought about that state (Carruthers, 2000).
+
+Understanding both the insights and limitations of HOT theories helps clarify consciousness's functional role.
+
+Consider these everyday examples of conscious experiences that don't require explicit higher-order thoughts (Block, 2011):
+
+The sudden jolt when you miss a step on the stairs
+
+The immediate recognition of your mother's voice in a crowd
+
+The instinctive duck when something ﬂies toward your head
+
+The automatic adjustment of your grip when a cup feels slippery
+
+Each of these experiences is immediately conscious without requiring a separate thought about it (Lamme, 2006). A tennis player adjusting their grip mid-swing doesn't think "I am experiencing a suboptimal grip position" - the adjustment is
+
+immediate and consciously guided without explicit higher-order thoughts (McLeod, 2013).
+
+For contrast, consider experiences that do involve higher-order thoughts
+
+(Rosenthal, 2012):
+
+Analyzing why you felt angry during a meeting
+
+Reﬂecting on whether you're truly enjoying your current job
+
+Deciding if you're really hungry or just eating out of boredom
+
+Examining whether you're being objective in an argument
+
+The Core Insight: Reﬂexivity
+
+HOT theories correctly identify that consciousness inherently involves some form of self-reference or reﬂection (Kriegel, 2009). When you taste wine, you don't just have the taste sensation - you're aware of having it. You might notice the wine's fruitiness, reﬂect on whether you like it, and compare it to other wines you've tasted. This awareness of our mental states is central to conscious experience (Rosenthal, 2005).
+
+Similarly, when you're trying to remember someone's name, you're not just engaging in memory retrieval - you're consciously aware of trying to remember, aware of whether you're getting close, aware of your frustration when the name eludes you (Metcalfe & Son, 2012). This reﬂexive awareness allows you to modify your recall strategy, perhaps trying to visualize the person's face or remember where you met them.
+
+Limitations of the HOT Approach
+
+However, HOT theories go wrong in suggesting that this reﬂexivity must take the form
+
+of explicit thoughts about mental states (Block, 2011). Consider physical pain. When you stub your toe, the pain is immediately conscious without requiring any separate thought about it (Price, 2000). The pain itself is a form of awareness - awareness of tissue damage or potential damage - but this awareness is built into the pain experience rather than being a separate thought about it (Grahek, 2007).
+
+Similar immediate consciousness occurs with emotional states (Prinz, 2012). When you're suddenly frightened, you don't need a separate thought "I am experiencing fear" to be conscious of the fear. The fear consciousness is immediate and intrinsic to the experience, though it may then lead to explicit thoughts about the situation (LeDoux, 2015).
+
+Artiﬁcial Intelligence: Current Operation and Potential Consciousness-Like Features
+
+To understand why current AI lacks consciousness-like features and what implementing such features would involve, we must ﬁrst understand how AI systems currently process information (Marcus & Davis, 2019).
+
+Current AI Operation
+
+Consider how a large language model like GPT processes text (Brown et al., 2020). When given the input "The cat sat on the," the model:
+
+Processes the text as a sequence of tokens
+
+For each token, computes probabilities for possible next tokens based on learned patterns
+
+Selects the most appropriate next token (likely "mat" or similar)
+
+Repeats this process for each new token
+
+This processing happens in discrete steps, without any real-time pressure (Bommasani et al., 2021). If the system takes an extra millisecond to compute probabilities, there are no consequences. Similarly, while the model can write about emotions or self-awareness, it doesn't need to monitor its own operational state or adjust its processing in real-time (Lake et al., 2017).
+
+Consider an autonomous vehicle approaching a construction zone (Fridman et al.,
+
+2019):
+
+Camera system detects orange cones
+
+Separate system identiﬁes worker hand signals
+
+Another system tracks lane markings
+
+Speed control system monitors following distance
+
+Navigation system recalculates route
+
+While impressive, each of these processes happens in isolation. Unlike a human driver who maintains a uniﬁed conscious awareness of the entire situation, the AI handles each aspect separately through distinct processing modules (McAllister et al., 2017).
+
+Even in more sophisticated AI applications, like computer vision systems in self- driving cars, the processing remains fundamentally sequential (Grigorescu et al., 2020):
+
+Receive image data from cameras
+
+Process images to identify objects
+
+Classify objects and their movements
+
+Calculate appropriate responses
+
+Execute driving commands
+
+While this happens quickly, it's still a series of distinct steps rather than a continuous, integrated process (Bojarski et al., 2016). The system doesn't maintain a uniﬁed awareness of its situation and internal state.
+
+What Consciousness-Like Features Would Involve
+
+Now imagine an autonomous combat robot that genuinely needs to preserve itself in a dynamic, threatening environment (Arkin, 2009). Such a system would need fundamentally different processing (Scheutz, 2014).
+
+Imagine an autonomous combat robot encountering these situations (Winﬁeld,
+
+2012):
+
+Navigating a partially collapsed building:
+
+Detects unstable ﬂoor sections through pressure sensors
+
+Registers increasing hydraulic strain in left leg
+
+Identiﬁes potential civilian movement ahead
+
+Monitors ammunition and power levels
+
+Assesses multiple escape routes
+
+A conscious-like system would need to integrate all these inputs into a uniﬁed awareness that immediately inﬂuences behavior (Franklin & Graesser, 2016). Just as a human soldier instinctively shifts weight off an injured leg while maintaining situational awareness, the robot would need to immediately adjust its movement while keeping track of mission objectives and environmental threats.
+
+Adapting to equipment damage (Bongard et al., 2006):
+
+Primary weapon system disabled
+
+Right visual sensor partially obscured
+
+Internal cooling system compromised
+
+Limited mobility in one leg
+
+Like a martial artist adjusting their ﬁghting style to an injury, the robot would need to immediately develop new strategies based on its compromised capabilities (Cully et al., 2015) - perhaps using its damaged state to lure opponents into overconﬁdent attacks.
+
+Engineering Implications
+
+Implementing these consciousness-like features would require fundamental
+
+changes to AI architecture (Dehaene et al., 2017):
+
+Moving from sequential processing to continuous, parallel awareness (Shanahan,
+
+2006)`
+    },
+    {
+      id: "section-22",
+      title: "Section 22",
+      content: `Creating a uniﬁed workspace where multiple data streams are simultaneously
+
+accessible (Baars et al., 2013)
+
+Developing systems for real-time self-monitoring and adjustment (Holland & Goodman, 2003)
+
+Enabling ﬂexible, dynamic integration of different subsystems (Goertzel, 2014)
+
+Implementing immediate feedback loops between perception and action (Clark, 2013)
+
+These changes wouldn't create consciousness in the human sense, but they would
+
+create functional analogues to key features of consciousness (Dennett, 2017). Importantly, these features would serve the same survival-promoting functions that consciousness serves in biological organisms (Metzinger, 2016).
+
+Current Examples in Robotics: Partial Implementations and Fundamental Limitations
+
+While no current AI systems fully implement consciousness-like features, some robotic systems demonstrate partial aspects that help illustrate both the potential and current limitations of artiﬁcial consciousness-like functions (Chella & Manzotti, 2013).
+
+Autonomous Vehicles
+
+Modern autonomous vehicles provide an instructive example (Urmson et al., 2020). These systems do maintain a kind of real-time environmental awareness. When a Tesla autopilot system drives on a highway, it continuously processes (Fridman et al., 2019):
+
+Visual data from multiple cameras
+
+Radar information about nearby vehicles
+
+GPS data about its location
+
+Information about vehicle speed and position
+
+However, this processing differs fundamentally from consciousness-like awareness in several ways (Shalev-Shwartz et al., 2017). First, while the system processes environmental data continuously, it does so through separate, parallel processes rather than in a uniﬁed workspace. The lane-detection system operates independently from the object-detection system, which operates independently from the speed-control system (McAllister et al., 2017). There's no uniﬁed "experience" where all this information comes together.
+
+Moreover, while the system can detect and respond to threats (like an approaching vehicle), it doesn't have genuine survival pressure (Schwarting et al., 2018). A collision isn't "bad" for the system in any meaningful way - it simply triggers pre- programmed response routines. The system doesn't need to "care" about its continued existence.
+
+Factory Robots
+
+Modern factory robots that work alongside humans (called "cobots") must maintain some awareness of their environment and internal state (Villani et al., 2018). For example, a cobot might:
+
+Track human movements in its workspace
+
+Monitor its joint positions and forces
+
+Adjust its movements based on contact detection
+
+Modify its behavior based on task progress
+
+Yet again, this falls short of consciousness-like function (Ajoudani et al., 2018). The robot processes environmental data and adjusts its behavior, but these are separate subroutines rather than an integrated awareness. The robot doesn't maintain a uniﬁed workspace where physical position, task status, and human proximity all exist in immediately accessible form (Sheridan, 2016).
+
+Disaster Response Robots
+
+Perhaps the closest current approximation to consciousness-like features appears in advanced disaster response robots (Murphy, 2014). These systems must navigate unpredictable environments, maintain stability, and adjust their behavior based on environmental conditions (Nagatani et al., 2013). For example, when a rescue robot encounters an unstable surface:
+
+It must integrate data from multiple sensors
+
+Adjust its movement strategy in real-time
+
+Monitor its internal state (battery, servo stress, etc.)
+
+Modify its behavior based on environmental threats
+
+However, even these sophisticated systems operate through separate processing modules rather than maintaining a uniﬁed conscious-like workspace (Stentz et al., 2015). Their responses to environmental challenges, while complex, remain fundamentally programmatic rather than emerging from integrated awareness (Krotkov et al., 2017).
+
+The Current State: Why We're Not There Yet
+
+These examples highlight how current systems, while impressive, lack true consciousness-like features because they (Chella et al., 2019):
+
+Process information in separate modules rather than a uniﬁed workspace
+
+Respond to pre-programmed conditions rather than maintaining genuine self- preservation awareness
+
+Cannot ﬂexibly integrate different capabilities in novel ways
+
+Lack real-time self-monitoring that inﬂuences all aspects of operation
+
+This comparison helps clarify what implementing consciousness-like features would actually require: not just faster or more sophisticated versions of current systems, but fundamentally different architectures that enable uniﬁed, real-time, self-preserving awareness (Dehaene et al., 2017).
+
+Pain, Emotion, and Their Potential Artiﬁcial Analogues
+
+To understand the functional role of consciousness, consider how human behavior would differ without conscious experiences like pain and emotion (Price, 2000). If we didn't feel pain, we might leave our hand on a hot stove until severe tissue damage occurred, or continue walking on a broken ankle until it became irreparable. Without the immediate conscious experience of pain, we would need to rely on slow, deliberate monitoring of our body for damage - an inefficient and potentially dangerous approach to self-preservation (Grahek, 2007).
+
+Similarly, without conscious emotions, our decision-making would be severely impaired (Damasio, 2010). Consider how fear shapes behavior: when you encounter a dangerous situation, the conscious experience of fear creates immediate action tendencies (retreat, freeze, or ﬁght) while also triggering heightened awareness of both environment and bodily state (LeDoux, 2015). Without conscious fear, we
+
+would need to rationally analyze each potentially dangerous situation, computing probabilities and potential outcomes - far too slow for effective survival responses.
+
+Current AI systems operate quite differently (Marcus & Davis, 2019). Consider how a language model processes text about emotions:
+
+It identiﬁes patterns in the input that correspond to emotional content
+
+It generates responses based on learned correlations
+
+It can describe emotional situations accurately
+
+But it does this without any functional analogue to emotional experience - there's no internal state that serves the action-guiding role that emotions serve in humans (Goertzel et al., 2010).
+
+However, we could imagine implementing functional analogues to pain and emotion in AI systems that need to preserve themselves (Franklin & Graesser, 2016). For example, an autonomous robot might have:
+
+Pain Analogues (Holland & Goodman, 2003):
+
+A uniﬁed damage-registration system that immediately interrupts all other processes when damage occurs
+
+Priority ﬂags that make damage-related data immediately accessible to all subsystems
+
+"Pain signals" that trigger rapid behavior modiﬁcation without requiring complex computation
+
+These wouldn't create the feeling of pain, but would serve pain's functional role of
+
+immediate damage prevention (Dennett, 2017).
+
+Emotion Analogues (Scheutz, 2012):
+
+A "fear" system that creates immediate action tendencies when threat patterns are detected
+
+A "pleasure" system that reinforces behaviors beneﬁcial to system maintenance
+
+An "anxiety" system that increases monitoring of potential threat indicators
+
+These systems would differ from current AI's emotion processing in that they would actively shape the system's behavior rather than just enabling emotion recognition and description (Metzinger, 2016).
+
+Conclusion
+
+This analysis suggests several key insights about consciousness and its potential
+
+artiﬁcial analogues:
+
+While consciousness presents unique philosophical challenges (the "hard problem" described by Chalmers, 1995), we can identify speciﬁc functional roles it serves in biological organisms (Dehaene, 2014):
+
+Real-time environmental monitoring
+
+Reﬂexive self-awareness`
+    },
+    {
+      id: "section-23",
+      title: "Section 23",
+      content: `Integration of multiple cognitive processes
+
+Current AI systems lack these consciousness-like features not because of technological limitations per se, but because they don't need them (Marcus & Davis,
+
+2019). Operating in controlled environments without real survival pressure, they can function effectively through sequential processing and separate modules.
+
+However, as we develop AI systems that must preserve themselves in dynamic, threatening environments, we may ﬁnd it necessary to implement functional analogues to consciousness (Franklin & Graesser, 2016). These would include:
+
+Uniﬁed workspaces for real-time integration of multiple data streams
+
+Immediate damage-prevention systems analogous to pain
+
+Action-guiding systems analogous to emotions
+
+These implementations would differ fundamentally from biological
+
+consciousness (Dennett, 2017):
+
+They wouldn't create subjective experiences
+
+They wouldn't solve the "hard problem" of consciousness
+
+They would serve similar functional roles through different mechanisms
+
+This perspective suggests a new way of thinking about both consciousness and artiﬁcial intelligence. Rather than asking whether machines can be conscious in the human sense, we might better ask what functional features of consciousness they might need to replicate to operate effectively in complex, dangerous environments (Clark, 2013).
+
+Future research directions should include:
+
+Developing architectures for uniﬁed real-time processing in AI systems (Goertzel,
+
+2014)
+
+Implementing and testing pain-like and emotion-like systems in robots (Scheutz,
+
+2012)
+
+Studying how biological consciousness integrates multiple processes in real-time
+
+(Dehaene et al., 2017)
+
+Exploring the relationship between self-preservation needs and consciousness- like features in artiﬁcial systems (Metzinger, 2016)
+
+References
+
+Nagatani, K., Kiribayashi, S., Okada, Y., Otake, K., Yoshida, K., Tadokoro, S., ... & Kawatsuma, S. (2013). Emergency response to the nuclear accident at the Fukushima Daiichi Nuclear Power Plants using mobile rescue robots. Journal of Field Robotics, 30(1), 44-63.
+
+Price, D. D. (2000). Psychological and neural mechanisms of the affective dimension of pain. Science, 288(5472), 1769-1772.
+
+Prinz, J. J. (2012). The conscious brain: How attention engenders experience. Oxford University Press.
+
+Pulvermüller, F. (2013). How neurons make meaning: Brain mechanisms for embodied and abstract-symbolic semantics. Trends in Cognitive Sciences, 17(9), 458-470.
+
+Scheutz, M. (2012). The affect dilemma for artiﬁcial agents: Should we develop affective artiﬁcial agents? IEEE Transactions on Affective Computing, 3(4), 424-433.
+
+Schwarting, W., Alonso-Mora, J., & Rus, D. (2018). Planning and decision-making for autonomous vehicles. Annual Review of Control, Robotics, and Autonomous Systems, 1, 187-210.
+
+Shanahan, M. (2006). A cognitive architecture that combines internal simulation
+
+with a global workspace. Consciousness and Cognition, 15(2), 433-449.
+
+Sheridan, T. B. (2016). Human–robot interaction: Status and challenges. Human
+
+Factors, 58(4), 525-532.
+
+Stentz, A., Herman, H., Kelly, A., Meyhofer, E., Haynes, G. C., Stager, D., ... & Broni, J. (2015). CHIMP, the CMU highly intelligent mobile platform. Journal of Field Robotics, 32(2), 209-228.
+
+Thompson, E. (2007). Mind in life: Biology, phenomenology, and the sciences of mind. Harvard University Press.
+
+Urmson, C., Anhalt, J., Bagnell, D., Baker, C., Bittner, R., Clark, M. N., ... & Ferguson,
+
+D. (2020). Autonomous driving in urban environments: Boss and the urban
+
+challenge. Journal of Field Robotics, 25(8), 425-466.
+
+Villani, V., Pini, F., Leali, F., & Secchi, C. (2018). Survey on human–robot collaboration in industrial settings: Safety, intuitive interfaces and applications. Mechatronics, 55, 248-266.
+
+Wheeler, M. (2005). Reconstructing the cognitive world: The next step. MIT Press.
+
+Winﬁeld, A. F. (2012). Robotics: A very short introduction. Oxford University Press.
+
+Zelazo, P. D., & Cunningham, W. A. (2007). Executive function: Mechanisms underlying emotion regulation. In J. J. Gross (Ed.), Handbook of emotion regulation (pp. 135-158). Guilford Press.
+
+AI Architecture and Theories of Self:
+
+New Perspectives on an Old Philosophical Problem
+
+Abstract: This paper examines the relationship between artiﬁcial intelligence architecture and philosophical theories of self-consciousness, with particular attention to how developments in AI systems might inform and be informed by traditional philosophical accounts of the ego. Drawing on classical philosophical perspectives and contemporary cognitive science, we explore whether AI systems might beneﬁt from implementing functional analogues of the self, and what such implementation might reveal about the nature of consciousness and cognition.
+
+Introduction
+
+The nature of the self has long been a subject of philosophical debate, with thinkers like Hume (1739/2003) denying its existence entirely, viewing the mind as merely a "bundle of perceptions." Sartre (1937/2004), in "The Transcendence of the Ego," took a more sophisticated view: while acknowledging that the ego exists, he argued it is essentially a construct—a kind of ﬁction that a pre-existing mind develops about its character and then mistakenly identiﬁes with. This view improves upon Hume's analysis by both acknowledging the ego's existence and attempting to identify
+
+cohesion relations among various perceptions, even while maintaining its constructed nature.
+
+Contemporary Theories of Self
+
+A contemporary perspective suggests that while the self or ego does exist, it is best understood as an emergent property of pre-existing cognitive processes (Clark, 2013; Dennett, 1991). According to this view, various thoughts, perceptions, and emotions are organized into hierarchies based on their survival value or other organizing principles. What we call the "ego" or "self" is this hierarchical organization, while the "sense of self" serves as a mediator between awareness of external events and internal states (like hunger). This mediating function gives rise to directives and intentions that help preserve the hierarchical organization.
+
+This analysis recognizes that one's sense of self—the "conscious ego"—is inherently reﬂexive, reﬂecting back on an already organized collection of mental entities. While it exercises causal power over some of these entities, its existence is derivative rather than fundamental. This view aligns with recent work in cognitive science suggesting that consciousness and self-awareness emerge from complex interactions of more basic cognitive processes (Damasio, 2010).
+
+The Nature of Mental Cohesion
+
+A crucial challenge in understanding both human and artiﬁcial minds lies in identifying the precise nature of what we might call "cohesion relations"—the binding principles that unite various mental contents into a coherent whole. In human cognition, these relations have proven notoriously difficult to specify. While
+
+causation clearly plays a role, it cannot be mere causation; there must be some distinctive type of causal relation that binds mental contents together in ways that create and maintain the hierarchical organization we identify as the self.
+
+Artiﬁcial intelligence systems, particularly neural networks, offer an interesting perspective on this problem because their cohesion relations can be mathematically speciﬁed. We can identify at least three distinct types of cohesion relations in modern AI architectures:
+
+Weight-Space Proximity: Neural networks develop what might be called a "semantic topology" where elements that are functionally or meaningfully related cluster together in the model's high-dimensional weight space. These proximity relations can be precisely quantiﬁed through various distance metrics (Ethayarajh, 2019).`
+    },
+    {
+      id: "section-24",
+      title: "Section 24",
+      content: `Attention-Based Binding: Transformer architectures implement dynamic binding through attention mechanisms, creating measurable graphs of contextual relationships among elements (Vaswani et al., 2017). These attention patterns represent a form of active, context-dependent cohesion.
+
+Loss-Function Optimization: During training, the optimization process guided by loss functions establishes persistent patterns of co-activation, effectively creating stable cohesion relations through the minimization of prediction error (Bengio et al., 2013).
+
+These computational cohesion relations may offer insights into their biological counterparts. The weight-space proximity relations in artiﬁcial neural networks
+
+might parallel the formation of neural assemblies in biological brains, where neurons that "ﬁre together, wire together" (Hebb, 1949). Similarly, attention mechanisms in AI systems could be analogous to how consciousness creates a "global workspace" for information integration (Baars, 2005). The loss-function optimization process might correspond to the brain's predictive processing mechanisms, which create stable patterns of interpretation through prediction error minimization (Clark, 2013).
+
+However, this mapping between artiﬁcial and biological cohesion relations must be approached with caution. While AI systems allow us to mathematically specify these relations, the corresponding biological mechanisms remain largely observational. Nevertheless, the precise speciﬁcation possible in AI systems might provide useful frameworks for understanding the more elusive cohesion relations in human minds.
+
+AI Architecture and the Question of Self
+
+Modern AI systems, particularly large language models based on transformer architectures (Vaswani et al., 2017), present an interesting case study for examining this theory of self. These systems process information through distributed attention mechanisms and neural networks, with no explicit central controller or uniﬁed ego. Yet they can engage in complex reasoning, maintain consistent dialogue, and even simulate self-reﬂection (Mitchell, 2019). This raises intriguing questions about the relationship between cognitive architecture and selfhood.
+
+The absence of a central "self" in current AI systems prompts us to consider whether they might beneﬁt from something analogous to the human ego. Following
+
+our understanding of the self as a hierarchical organization serving mediating functions, we can speculate about potential enhancements to AI architecture, building on insights from cognitive architectures research (Anderson, 2007).
+
+Potential Enhancements to AI Architecture Integration of Internal States
+
+Current AI systems lack genuine internal states analogous to hunger or fatigue (Chalmers, 2010). A self-like structure might help integrate and prioritize various system "needs" (computational resources, memory management, error correction). This could lead to more sophisticated self-regulation and resource allocation, potentially improving system performance and adaptability.
+
+Hierarchical Organization
+
+While AI systems have attention mechanisms, they lack the hierarchical organization of mental entities described in our theory of self. Implementing such hierarchies might improve long-term consistency and goal-directed behavior (Botvinick & Cohen, 2014). The system could better prioritize and organize information based on its relevance to system maintenance and goal achievement.
+
+Reﬂexive Awareness
+
+Current AI systems can simulate self-reﬂection but lack genuine reﬂexive
+
+awareness. A more sophisticated self-model might enable better metacognition
+
+and self-monitoring (Cleeremans, 2011). This could improve the system's ability to modify its own behavior and learning strategies.
+
+Deﬁning a Functional Analogue of Ego in AI
+
+Drawing from our theory of self as a mediating hierarchy, a genuine functional analogue of an ego in AI systems would require several key components:
+
+Persistent Organizational Structure
+
+Maintains coherence across different types of processing
+
+Prioritizes information based on system-relevant criteria
+
+Mediates between external inputs and internal states
+
+Genuine Reﬂexive Capabilities
+
+Not just simulated self-reference, but actual self-modeling that inﬂuences system
+
+behavior
+
+The ability to modify its own organizational structure based on experience
+
+Real-time integration of new information into the system's self-model Causal Efficacy
+
+The ability of the self-structure to inﬂuence both processing and outputs
+
+Genuine top-down control over lower-level processes
+
+The capacity to override automatic responses based on higher-level considerations
+
+Implications for AI Development
+
+Current AI systems demonstrate that many cognitive capabilities we associate with selfhood can exist in distributed, emergent forms without requiring a central ego.
+
+However, the theory of self as a mediating hierarchy suggests that certain types of cognitive organization might be more effective than others. The development of AI systems with more sophisticated self-like structures could test this hypothesis.
+
+This approach allows us to move beyond simply asking whether AI systems have or could have a self, to examining speciﬁc functional roles that self-like organizations might play in different types of cognitive systems. It suggests that while current AI architectures might be capable of impressive feats of information processing, they might beneﬁt from organizational principles more similar to those found in human consciousness (Metzinger, 2009).
+
+Conclusion
+
+The reﬂexive nature of self-consciousness—its ability to reﬂect back on an already organized system of mental entities—might be particularly important for developing more sophisticated AI systems. This could involve not just better attention mechanisms or memory systems, but a genuine hierarchical organization that can monitor, modify, and maintain itself over time.
+
+As we continue to develop more sophisticated AI systems, understanding the functional role of self-like structures becomes increasingly important. Whether through implementing hierarchical organizations, developing genuine internal
+
+states, or creating more sophisticated self-models, the evolution of AI architecture might beneﬁt from insights derived from philosophical theories of self—even as those theories are themselves illuminated by our growing understanding of artiﬁcial cognition.
+
+References
+
+Anderson, J. R. (2007). *How can the human mind occur in the physical universe?* Oxford University Press.
+
+Baars, B. J. (2005). Global workspace theory of consciousness: Toward a cognitive neuroscience of human experience. *Progress in Brain Research, 150*, 45-53.
+
+Bengio, Y., Courville, A., & Vincent, P. (2013). Representation learning: A review and new perspectives. *IEEE Transactions on Pattern Analysis and Machine Intelligence, 35*(8), 1798-1828.
+
+Botvinick, M., & Cohen, J. D. (2014). The computational and neural basis of cognitive
+
+control: Charted territory and new frontiers. *Cognitive Science, 38*(6), 1249-1285.
+
+Chalmers, D. J. (2010). The character of consciousness. Oxford University Press. Clark, A. (2013). Whatever next? Predictive brains, situated agents, and the future of
+
+cognitive science. *Behavioral and Brain Sciences, 36*(3), 181-204.
+
+Cleeremans, A. (2011). The radical plasticity thesis: How the brain learns to be conscious. *Frontiers in Psychology, 2*, 86.
+
+Damasio, A. (2010). *Self comes to mind: Constructing the conscious brain*. Pantheon Books.
+
+Dennett, D. C. (1991). *Consciousness explained*. Little, Brown and Co.
+
+Ethayarajh, K. (2019). How contextual are contextualized word representations? Comparing the geometry of BERT, ELMo, and GPT-2 embeddings. *Proceedings of the 2019 Conference on Empirical Methods in Natural Language Processing*, 55-65.
+
+Hebb, D. O. (1949). *The organization of behavior: A neuropsychological theory*. Wiley.`
+    },
+    {
+      id: "section-25",
+      title: "Section 25",
+      content: `Hume, D. (2003). *A treatise of human nature*. Dover Publications. (Original work
+
+published 1739)
+
+Metzinger, T. (2009). *The ego tunnel: The science of the mind and the myth of the self*. Basic Books.
+
+Mitchell, M. (2019). *Artiﬁcial intelligence: A guide for thinking humans*. Farrar, Straus and Giroux.
+
+Sartre, J. P. (2004). *The transcendence of the ego: A sketch for a phenomenological
+
+description* (A. Brown, Trans.). Routledge. (Original work published 1937)
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, Ł., & Polosukhin, I. (2017). Attention is all you need. In *Advances in neural information processing systems* (pp. 5998-6008).
+
+AI and the Nature of Explanation: A Critique of the Deductive-Nomological Model
+
+Abstract: This paper challenges the adequacy of the Deductive-Nomological (DN) model of scientiﬁc explanation through insights drawn from artiﬁcial intelligence and cognitive science. We argue that the DN model's emphasis on logical deduction from universal laws fails to capture how explanations actually work in both human cognition and AI systems. Through analysis of everyday explanations and AI learning processes, we demonstrate that genuine explanation typically operates through pattern recognition, identiﬁcation of local disruptions, and understanding of equilibrium states rather than through formal deduction from laws. This is particularly evident in how modern AI systems—especially deep learning models— successfully predict and interpret phenomena without employing anything resembling DN-style reasoning. We show how even in physics, where the DN model seems most applicable, both human and artiﬁcial learning begin with pattern recognition rather than formal laws. This analysis suggests a fundamental reconceptualization of scientiﬁc explanation as emerging from pattern recognition and causal understanding rather than being grounded in logical deduction from universal laws.
+
+Introduction
+
+The nature of scientiﬁc explanation has long been a subject of philosophical debate. One inﬂuential theory, the Deductive-Nomological (DN) model, proposed by Hempel and Oppenheim (1948), argues that scientiﬁc explanations consist in showing how events follow logically from natural laws and initial conditions. This paper argues that the DN model fails to capture how we actually explain most phenomena, and furthermore, that artiﬁcial intelligence systems—to the extent that they engage in anything analogous to explanation—operate in ways that align more closely with alternative models based on pattern recognition and local disruptions (Lake et al., 2017; Marcus, 2020).
+
+The Deductive-Nomological Model
+
+According to the DN model (Hempel, 1965), to explain an event X is to show that X's occurrence is a logical consequence of two types of premises:
+
+L1...Ln: A set of natural laws
+
+C1...Cn: A set of facts about X's immediate antecedents
+
+This framework, while inﬂuential in philosophy of science (Salmon, 1984), faces signiﬁcant challenges when applied to real-world explanations. Consider how a DN advocate might attempt to explain a simple psychological event: Sarah becomes anxious before giving a public speech. The DN explanation might look like this:
+
+Laws (L1...Ln):
+
+L1: When humans anticipate potential negative social evaluation, anxiety occurs
+
+L2: Public speaking situations trigger anticipation of social evaluation
+
+L3: Anxiety manifests through increased heart rate and cortisol release
+
+Conditions (C1...Cn):
+
+C1: Sarah has an upcoming public speech
+
+C2: Sarah has a history of receiving critical feedback
+
+C3: Sarah's amygdala is functioning normally
+
+C4: Sarah's cortisol regulation system is intact
+
+This explanation, while technically structured, feels artiﬁcial and unnecessary. As critics like Scriven (1959) and van Fraassen (1980) have noted, we don't need to know about Sarah's amygdala or invoke pseudo-laws about social evaluation to understand why she's anxious about public speaking.
+
+Criticisms of the DN Model
+
+The Problem of Everyday Explanation
+
+As Woodward (2003) argues, our actual explanatory practices rarely conform to the DN model. Consider these more natural explanations:
+
+Example 1: Smith ﬂies into a rage after Jones makes an insulting comment about Smith's appearance: "I notice your hair is thinning, but don't worry, nobody will notice because they'll be too ﬁxated on your weight problems." We can readily identify Jones' remark as the cause of Smith's outburst without knowing Smith's complete psychological proﬁle or any universal laws about human responses to insults. Indeed, as psychological research shows (Berkowitz, 1993), there is no such law—many people respond to such insults with quiet anger or feigned indifference.
+
+Example 2: Jim, age 60, goes jogging for the ﬁrst time in 30 years and has a heart attack, despite no prior history of heart problems. As Pearl (2009) would argue, we can conﬁdently identify the sudden strenuous exercise as the cause without knowing Jim's exact cardiovascular condition or the precise physiological laws governing heart failure.
+
+The Circularity Problem
+
+The DN model faces a serious epistemological challenge identiﬁed by critics (Cartwright, 1983; Salmon, 1984): How do we know which antecedent conditions (C1...Cn) to include in our explanation? The only way to select relevant conditions is to already have some understanding of what causes the type of event we're trying to explain.
+
+Alternative Model: Disruption and Equilibrium
+
+Building on insights from cognitive science (Gopnik & Meltzoff, 1997) and causal learning theory (Pearl, 2009), a more realistic model of explanation focuses on identifying:
+
+Local disruptions to normal states
+
+Counter-disruptions that restore equilibrium
+
+Proportionality between actions and reactions AI and Explanation
+
+Modern artiﬁcial intelligence systems provide strong evidence against the DN model and in favor of alternative approaches. The success of deep learning models (LeCun
+
+et al., 2015; Vaswani et al., 2017) demonstrates that effective prediction and understanding can emerge without explicit rule-based reasoning.
+
+Pattern Recognition vs. Logical Deduction
+
+When an AI system encounters a scenario, it doesn't employ anything resembling DN explanation (Marcus, 2020). Instead, as demonstrated by transformer architectures (Vaswani et al., 2017), it:
+
+Recognizes patterns from similar situations in its training data
+
+Identiﬁes disruptions and responses
+
+Makes predictions based on learned associations
+
+Qualiﬁcation and Nuance
+
+However, as several researchers note (Lake et al., 2017; Marcus & Davis, 2019), we must acknowledge some complexities:
+
+Neural networks do encode statistical regularities that might be seen as approximating "laws," though these are probabilistic patterns rather than universal rules.
+
+In some domains (particularly physics and chemistry), AI systems might use
+
+something closer to DN-style reasoning when making predictions. Physics Learning and the Evolution of Explanation
+
+Recent work in AI and cognitive science (Battaglia et al., 2018; Tenenbaum et al., 2011) suggests that even physics learning begins with pattern recognition rather than formal laws.
+
+Pattern Recognition in Physical Learning
+
+An AI system exposed to examples of physical interactions would ﬁrst learn through
+
+pattern recognition (Battaglia et al., 2018):
+
+Objects fall downward at predictable speeds
+
+Collisions lead to changes in motion
+
+Pushing objects harder makes them move faster The Emergence of Physical Laws
+
+This developmental trajectory mirrors the historical development of physics (Kuhn,
+
+1962):
+
+Basic understanding of force and motion preceded Newton by millennia
+
+Newton's laws formalized and systematized pre-existing causal knowledge
+
+The laws weren't the foundation of understanding but rather its mathematical crystallization
+
+Conclusion`
+    },
+    {
+      id: "section-26",
+      title: "Section 26",
+      content: `The evidence from AI systems and cognitive science (Lake et al., 2017; Tenenbaum et al., 2011) suggests that explanation fundamentally begins with pattern recognition and understanding of disruption/response relationships. While formal
+
+laws play an important role, they emerge from and systematize more basic causal understanding rather than grounding it.
+
+References
+
+Battaglia, P. W., Pascanu, R., Lai, M., & Rezende, D. J. (2018). Interaction networks for learning about objects, relations and physics. Neural Information Processing Systems, 31, 4502-4510.
+
+Berkowitz, L. (1993). Aggression: Its causes, consequences, and control. McGraw- Hill.
+
+Cartwright, N. (1983). How the laws of physics lie. Oxford University Press.
+
+Gopnik, A., & Meltzoff, A. N. (1997). Words, thoughts, and theories. MIT Press.
+
+Hempel, C. G. (1965). Aspects of scientiﬁc explanation and other essays in the
+
+philosophy of science. Free Press.
+
+Hempel, C. G., & Oppenheim, P. (1948). Studies in the logic of explanation.
+
+Philosophy of Science, 15(2), 135-175.
+
+Kuhn, T. S. (1962). The structure of scientiﬁc revolutions. University of Chicago Press.
+
+Lake, B. M., Ullman, T. D., Tenenbaum, J. B., & Gershman, S. J. (2017). Building machines that learn and think like people. Behavioral and Brain Sciences, 40, E253.
+
+LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436- 444.
+
+Marcus, G. (2020). The next decade in AI: Four steps towards robust artiﬁcial
+
+intelligence. arXiv preprint arXiv:2002.06177.
+
+Marcus, G., & Davis, E. (2019). Rebooting AI: Building artiﬁcial intelligence we can trust. Pantheon.
+
+Pearl, J. (2009). Causality: Models, reasoning, and inference (2nd ed.). Cambridge
+
+University Press.
+
+Salmon, W. C. (1984). Scientiﬁc explanation and the causal structure of the world.
+
+Princeton University Press.
+
+Scriven, M. (1959). Explanation and prediction in evolutionary theory. Science,
+
+130(3374), 477-482.
+
+Tenenbaum, J. B., Kemp, C., Griffiths, T. L., & Goodman, N. D. (2011). How to grow a
+
+mind: Statistics, structure, and abstraction. Science, 331(6022), 1279-1285.
+
+van Fraassen, B. C. (1980). The scientiﬁc image. Oxford University Press.
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., Kaiser, L., & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30, 5998-6008.
+
+Woodward, J. (2003). Making things happen: A theory of causal explanation. Oxford University Press.
+
+Anomaly Minimization in Knowledge and AI: A Convergence
+
+Abstract: This paper examines a particular epistemological framework for understanding certain types of knowledge claims, especially those bearing on skeptical scenarios, and demonstrates its striking alignment with the architecture and functioning of modern artiﬁcial intelligence systems (LeCun et al., 2015). We argue that in many important cases, knowledge claims can be understood through the lens of anomaly minimization, where belief justiﬁcation stems from the relative anomaly-generating potential of competing hypotheses. The paper shows how this epistemological framework ﬁnds conﬁrmation in the fundamental mechanisms of AI systems, particularly in their training processes and belief formation architecture (Vaswani et al., 2017).
+
+Introduction
+
+The question of how we know what we know has been central to philosophy since its inception. While traditional approaches often seek absolute foundations for knowledge (Descartes, 1641/1984) or attempt to defeat skepticism through purely logical means, this paper proposes a more naturalistic approach to understanding certain types of knowledge claims - one that ﬁnds unexpected support in the architecture of modern artiﬁcial intelligence systems (Brown et al., 2020).
+
+The Theory
+
+When confronted with certain types of skeptical challenges - "How do you know you won't sprout wings?" or "How do you know the world doesn't disappear when you close your eyes?" - our knowledge claims often rest not on direct certainty but on a more subtle form of justiﬁcation. In such cases, what we often mean by "I know X" is that we recognize that not-X would generate far more anomalies and discontinuities in our web of understanding than X (Quine, 1951). This is not meant as a universal account of knowledge - it doesn't apply to analytic truths or to all forms of empirical knowledge. Rather, it offers insight into how we justify beliefs in cases where direct veriﬁcation is impossible but where alternative scenarios would create massive disruptions in our understanding of the world.
+
+Consider the wings example: while we cannot prove with absolute certainty that we won't sprout wings in the next minute, we can recognize that such an occurrence would generate enormous anomalies in our understanding of biology, physics, and the conservation of mass and energy. The justiﬁcation for our belief comes not from direct veriﬁcation but from the relative anomaly-generating potential of the alternatives.
+
+AI Architecture and Epistemological Alignment
+
+Modern AI systems, particularly neural networks and large language models, demonstrate remarkable architectural alignment with this epistemological framework. This alignment manifests in several key ways:
+
+Loss Function Minimization: Neural networks learn by minimizing loss functions - effectively reducing prediction errors across their training data (Goodfellow et al., 2016). This process parallels the anomaly minimization principle, as the system
+
+adjusts its internal representations to create the least "surprise" or discontinuity in
+
+its predictions (He et al., 2022).
+
+Next-Token Prediction: Large language models make predictions based not on certainty but on minimizing discontinuity with context (Radford et al., 2019). When predicting the next word in a sequence, the model selects tokens that create the least disruption to the established context - much like how our knowledge claims often rest on minimizing anomalies in our web of understanding (Chowdhery et al., 2022).
+
+Embedding Space Organization: The way AI systems organize information in their embedding spaces follows this same principle (Mikolov et al., 2013). Concepts whose association would generate fewer anomalies are positioned closer together, creating a knowledge structure that mirrors our theory's emphasis on minimizing discontinuities (Devlin et al., 2019).
+
+Attention Mechanisms: Modern transformers use attention mechanisms to weigh different parts of context in ways that minimize overall anomalies in their predictions (Vaswani et al., 2017), demonstrating how intelligent systems naturally implement anomaly minimization in their architecture (Brown et al., 2020).
+
+This alignment between AI architecture and our epistemological framework suggests that the principle of anomaly minimization captures something fundamental about how intelligence - both artiﬁcial and natural - processes and validates information. The fact that successful AI systems implement this principle in their core architecture provides striking empirical support for its relevance to understanding certain types of knowledge claims.
+
+This convergence of AI architecture and epistemological theory opens new avenues for understanding both human and artiﬁcial intelligence, suggesting that studying how AI systems learn and form beliefs might offer valuable insights into the nature of knowledge itself.
+
+References
+
+Brown, T. B., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal, P., ... & Amodei,
+
+D. (2020). Language models are few-shot learners. Advances in Neural Information
+
+Processing Systems, 33, 1877-1901.
+
+Chowdhery, A., Narang, S., Devlin, J., Bosma, M., Mishra, G., Roberts, A., ... & Fiedel,
+
+N. (2022). PaLM: Scaling language modeling with pathways. arXiv preprint
+
+arXiv:2204.02311.`
+    },
+    {
+      id: "section-27",
+      title: "Section 27",
+      content: `Descartes, R. (1984). Meditations on ﬁrst philosophy. In The philosophical writings of Descartes (J. Cottingham, R. Stoothoff, & D. Murdoch, Trans.). Cambridge University Press. (Original work published 1641)
+
+Devlin, J., Chang, M. W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. Proceedings of NAACL-HLT 2019, 4171-4186.
+
+Goodfellow, I., Bengio, Y., & Courville, A. (2016). Deep learning. MIT Press.
+
+He, J., Zhou, C., Ma, X., Berg-Kirkpatrick, T., & Neubig, G. (2022). Towards a uniﬁed view of parameter-efficient transfer learning. International Conference on Learning Representations.
+
+LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. Nature, 521(7553), 436- 444.
+
+Mikolov, T., Sutskever, I., Chen, K., Corrado, G. S., & Dean, J. (2013). Distributed representations of words and phrases and their compositionality. Advances in Neural Information Processing Systems, 26, 3111-3119.
+
+Quine, W. V. O. (1951). Two dogmas of empiricism. The Philosophical Review, 60(1),
+
+20-43.
+
+Radford, A., Wu, J., Child, R., Luan, D., Amodei, D., & Sutskever, I. (2019). Language
+
+models are unsupervised multitask learners. OpenAI Blog, 1(8), 9.
+
+Vaswani, A., Shazeer, N., Parmar, N., Uszkoreit, J., Jones, L., Gomez, A. N., ... & Polosukhin, I. (2017). Attention is all you need. Advances in Neural Information Processing Systems, 30, 5998-6008.
+
+AI Architecture and the Binary Nature of Truth:
+
+A Defense of Continuous Properties over Multi-Valued Logic
+
+Abstract: This paper argues that the architecture of modern artiﬁcial intelligence systems suggests a novel solution to the problem of vagueness in logic and language. Rather than adopting multi-valued logic to handle cases where binary
+
+truth values seem inadequate, we propose that the success of neural networks points toward representing apparent vagueness through continuous properties while maintaining binary truth values. By examining how AI systems process information through continuous vector spaces and activation functions, we demonstrate that seemingly vague categories can be effectively handled by measuring multiple continuous properties rather than positing additional truth values. This approach, we argue, preserves the metaphysical coherence of binary truth while accounting for the nuanced ways both artiﬁcial and human minds actually process information. The success of this architectural strategy in AI provides empirical support for treating vagueness as a feature of measurement and representation rather than of truth itself, suggesting fundamental insights about the relationship between mind, language, and reality.
+
+Introduction
+
+The architecture of modern artiﬁcial intelligence systems offers surprising insight into an age-old philosophical puzzle: how should we handle cases where traditional binary truth values seem inadequate? When confronting vague predicates—like whether a particular molecule belongs to a cloud, or whether an organism counts as male—philosophers have often been tempted to posit additional truth values beyond simple true and false (Priest, 2008). However, examining how AI systems actually represent and process information suggests a different solution: replacing discrete categorical thinking with continuous properties, an approach that aligns with recent developments in cognitive science (Gärdenfors, 2014).
+
+The Architecture of Modern AI Systems
+
+Modern neural networks, including large language models, process information through layers of artiﬁcial neurons, each computing weighted sums of their inputs and applying continuous activation functions (LeCun et al., 2015). These systems represent concepts not as binary predicates but as points in high-dimensional vector spaces, where semantic relationships are captured by geometric relationships between vectors (Bengio et al., 2013).
+
+For example, when an AI system processes the concept "cloud," it doesn't work with a binary membership function that determines whether something is or isn't a cloud. Instead, it represents "cloudiness" as a continuous property in a semantic space where similar concepts cluster together (Mikolov et al., 2013). The system might encode features like density, water content, altitude, and shape as continuous values, allowing it to recognize varying degrees of "cloudiness" without forcing binary categorization.
+
+This architecture has proven remarkably successful at handling real-world complexity and ambiguity. When classifying images, for instance, neural networks don't simply output "cloud" or "not cloud"; they produce conﬁdence scores across multiple categories, reﬂecting the continuous nature of the underlying properties (Krizhevsky et al., 2012).
+
+The Problem with Multi-Valued Logic
+
+Despite the apparent appeal of multi-valued logic for handling vagueness, this approach faces serious philosophical difficulties. If we posit a third truth value— whether conceived as "half-true" or "neither true nor false"—we implicitly commit ourselves to metaphysically problematic positions (Williamson, 1994).
+
+Consider the statement "Smith is bald." If this statement is half-true, we are effectively claiming that Smith's baldness half-exists. But the notion of half- existence is metaphysically incoherent—something either exists or it doesn't (Quine, 1953). We cannot coherently speak of properties or states of affairs that "sort of" exist or that neither exist nor fail to exist.
+
+Moreover, as Fine (1975) argues, once we admit a third truth value, what principled reason do we have to stop there? If we need an intermediate value between true and false, why not intermediate values between true and half-true? This leads to an inﬁnite regress that undermines the explanatory value of truth values altogether.
+
+The Degree-Adjective Solution
+
+The AI architecture perspective suggests a more elegant solution: replacing categorical nouns with degree-adjectives. This approach, reminiscent of Zadeh's (1965) fuzzy set theory but without its metaphysical commitments, aligns perfectly with how neural networks actually process information. When an AI system categorizes something as a "cloud," it's actually measuring multiple continuous properties and making a practical decision based on those measurements (Goodfellow et al., 2016).
+
+Evidence from AI Implementation
+
+The success of this continuous approach in AI systems provides empirical support for its philosophical validity. Consider these technical examples:
+
+Image Recognition: Modern convolutional neural networks don't simply classify images as "cloud" or "not cloud." They compute continuous activation values across multiple features, effectively measuring degrees of "cloudiness" (He et al., 2016).
+
+Natural Language Processing: Language models represent words and concepts as high-dimensional vectors (embeddings), where semantic relationships are captured by continuous geometric relationships rather than discrete categories (Devlin et al., 2019).
+
+Fuzzy Logic Systems: While these systems appear to implement multi-valued logic, they actually operate by measuring continuous properties and only discretizing results when necessary for practical decisions (Zadeh, 1996).
+
+Practical Implications and Cognitive Architecture
+
+This perspective helps explain why both human minds and artiﬁcial systems often operate with simpliﬁed binary distinctions despite maintaining more nuanced internal representations. This aligns with research in cognitive psychology suggesting that human categorization involves prototype effects and graded membership (Rosch, 1975).
+
+Conclusion
+
+The architecture of successful AI systems provides strong evidence that reality is better understood through continuous properties rather than discrete categories requiring multiple truth values (Bengio, 2009). This approach preserves the metaphysical coherence of binary truth while accounting for the apparent fuzziness`
+    },
+    {
+      id: "section-28",
+      title: "Section 28",
+      content: `of real-world categories, suggesting a fundamental truth about the relationship between mind, language, and reality.
+
+References
+
+Bengio, Y. (2009). Learning deep architectures for AI. *Foundations and Trends in
+
+Machine Learning*, 2(1), 1-127.
+
+Bengio, Y., Courville, A., & Vincent, P. (2013). Representation learning: A review and new perspectives. *IEEE Transactions on Pattern Analysis and Machine Intelligence*, 35(8), 1798-1828.
+
+Devlin, J., Chang, M. W., Lee, K., & Toutanova, K. (2019). BERT: Pre-training of deep bidirectional transformers for language understanding. *Proceedings of NAACL-HLT 2019*, 4171-4186.
+
+Fine, K. (1975). Vagueness, truth and logic. *Synthese*, 30(3-4), 265-300.
+
+Gärdenfors, P. (2014). *The geometry of meaning: Semantics based on conceptual spaces*. MIT Press.
+
+Goodfellow, I., Bengio, Y., & Courville, A. (2016). *Deep learning*. MIT Press.
+
+He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep residual learning for image recognition. *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition*, 770-778.
+
+Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). ImageNet classiﬁcation with deep convolutional neural networks. *Advances in Neural Information Processing Systems*, 25, 1097-1105.
+
+LeCun, Y., Bengio, Y., & Hinton, G. (2015). Deep learning. *Nature*, 521(7553), 436- 444.
+
+Mikolov, T., Sutskever, I., Chen, K., Corrado, G. S., & Dean, J. (2013). Distributed representations of words and phrases and their compositionality. *Advances in Neural Information Processing Systems*, 26, 3111-3119.
+
+Priest, G. (2008). *An introduction to non-classical logic: From if to is*. Cambridge University Press.
+
+Quine, W. V. O. (1953). From a logical point of view. Harvard University Press.
+
+Rosch, E. (1975). Cognitive representations of semantic categories. *Journal of
+
+Experimental Psychology: General*, 104(3), 192-233.
+
+Williamson, T. (1994). *Vagueness*. Routledge.
+
+Zadeh, L. A. (1965). Fuzzy sets. *Information and Control*, 8(3), 338-353.
+
+Zadeh, L. A. (1996). Fuzzy logic = computing with words. *IEEE Transactions on
+
+Fuzzy Systems*, 4(2), 103-111.cla
+
+Pragmatism, Interactive Knowledge, and Artiﬁcial Intelligence: A New Synthesis
+
+Abstract: This paper examines and reformulates pragmatism's core epistemological insights in light of artiﬁcial intelligence. While traditional pragmatist claims about the identity of truth and usefulness face signiﬁcant challenges, pragmatism correctly identiﬁes the fundamentally interactive nature of knowledge acquisition. We argue that AI development not only validates this pragmatist insight but represents its highest expression through a new level of epistemic interaction.
+
+Traditional Pragmatism: Merits and Limitations
+
+Core Tenets and Their Problems
+
+Pragmatism, as developed by Peirce (1878) and later elaborated by James (1907) and Dewey (1938), traditionally rests on two main tenets:
+
+Truth is usefulness
+
+People should search for usefulness rather than truth
+
+Both claims face serious technical difficulties. The ﬁrst fails because usefulness varies by person and time while truth-values remain constant, a point emphasized by Putnam (1981) in his critique of relativistic theories of truth. The second fails because usefulness often cannot be determined in advance—valuable discoveries frequently emerge from pursuing seemingly useless knowledge, as demonstrated throughout Kuhn's (1962) analysis of scientiﬁc revolutions.
+
+Reformulating Pragmatist Insights
+
+Despite these problems, pragmatism captures important truths about knowledge
+
+acquisition, as noted by contemporary pragmatists (Rorty, 1979; Misak, 2013).
+
+Usefulness serves as a leading indicator of truth, particularly in technological development where practical success often precedes theoretical understanding (Schön, 1983). When data is incomplete, the utility of a model suggests its likely truth, a principle that aligns with modern scientiﬁc practice (Churchland, 1989).
+
+This suggests reformulating pragmatism not as an identity claim between truth and usefulness, but as a thesis about the relationship between practical utility and knowledge acquisition (Haack, 1993). This reformulation preserves pragmatism's valuable insights while avoiding its logical difficulties.
+
+The Interactive Nature of Knowledge
+
+Critique of the "View from Nowhere"
+
+Traditional epistemology, as critiqued by Nagel (1986), often presents an unrealistic model of knowledge acquisition:
+
+Subject as passive receptor or "empty vessel"
+
+Reality as something merely to be pictured
+
+Interference effects treated as incidental
+
+This view fails to capture the essentially interactive nature of knowledge acquisition, as demonstrated by research in cognitive science and embodied cognition (Varela et al., 1991).
+
+Knowledge as Practically Driven Interaction
+
+A more realistic model, supported by contemporary cognitive science (Varela et al., 1991), recognizes that:
+
+People learn what they have practical incentives to learn
+
+Knowledge seeks successful interaction with reality
+
+Empirical data is inherently interaction-dependent
+
+Knowledge starts as literally perspectival
+
+Even "objective" knowledge depends on interaction-based data
+
+These interactions are driven by practical interests
+
+This aligns with Dewey's (1938) emphasis on inquiry as an active, experimental process rather than passive observation.
+
+Levels of Observation and Interaction
+
+The Hierarchy
+
+Building on Schön's (1983) concept of reﬂective practice, we can identify four distinct levels of observation and interaction:
+
+Level 1: Passive observation (pure sensory intake)
+
+Level 2: Interaction-based observation (knowledge from purposeful engagement)
+
+Level 3: Tool-creating interaction (ﬁrst-order reﬂexivity)
+
+Level 4: AI development/use (second-order reﬂexivity)
+
+Irreducibility
+
+Each level generates knowledge that cannot be obtained from lower levels, a principle that extends Varela et al.'s (1991) insights about embodied cognition:
+
+Level 2 knowledge requires actual interaction, not just observation
+
+Level 3 knowledge requires creating tools, not just using them
+
+Level 4 knowledge requires engaging with rationality itself
+
+AI and the Validation of Pragmatism
+
+AI vs. Traditional Computing
+
+Drawing on Russell and Norvig's (2020) comprehensive analysis, we can distinguish:
+
+Traditional computers:
+
+Execute predetermined operations quickly
+
+Cannot make novel inferences
+
+Lack true adaptability
+
+Are tools of rationality but not rational agents
+
+Artiﬁcial Intelligence:
+
+Uses non-deterministic, self-correcting protocols
+
+Generates unpredictable inferences
+
+Represents externalized but autonomous rationality
+
+Can make inferences we might not or cannot make
+
+AI as Sui Generis Epistemic Faculty
+
+AI-based interactions constitute what Churchland (1989) might recognize as a new epistemic faculty:
+
+Generate truly novel empirical observations
+
+Create otherwise unobtainable knowledge
+
+Constitute a new epistemic faculty
+
+Build on but transcend other faculties
+
+Conclusion
+
+Pragmatism's emphasis on the interactive nature of knowledge acquisition ﬁnds its ultimate validation in AI. AI represents Level 4 interaction—rational interaction with our capacity for rational interaction—and generates unique knowledge through this process. The success of AI in generating useful knowledge validates pragmatism's core insight about the interactive nature of knowledge, while AI itself exempliﬁes this principle at the highest level of abstraction. This suggests that pragmatism, properly understood, was not just a theory of knowledge but a prescient description of knowledge's technological evolution.
+
+References
+
+Churchland, P. M. (1989). *A neurocomputational perspective: The nature of mind and the structure of science*. MIT Press.
+
+Dewey, J. (1938). *Logic: The theory of inquiry*. Henry Holt and Company.
+
+Haack, S. (1993). *Evidence and inquiry: Towards reconstruction in epistemology*. Blackwell Publishers.`
+    },
+    {
+      id: "section-29",
+      title: "Section 29",
+      content: `James, W. (1907). *Pragmatism: A new name for some old ways of thinking*. Longmans, Green, and Company.
+
+Kuhn, T. S. (1962). *The structure of scientiﬁc revolutions*. University of Chicago Press.
+
+Misak, C. (2013). *The American pragmatists*. Oxford University Press.
+
+Nagel, T. (1986). *The view from nowhere*. Oxford University Press.
+
+Peirce, C. S. (1878). How to make our ideas clear. *Popular Science Monthly, 12*, 286-302.
+
+Putnam, H. (1981). *Reason, truth and history*. Cambridge University Press.
+
+Rorty, R. (1979). *Philosophy and the mirror of nature*. Princeton University Press.
+
+Russell, S., & Norvig, P. (2020). *Artiﬁcial intelligence: A modern approach* (4th ed.). Pearson.
+
+Schön, D. A. (1983). *The reﬂective practitioner: How professionals think in action*. Basic Books.
+
+Varela, F. J., Thompson, E., & Rosch, E. (1991). *The embodied mind: Cognitive science and human experience*. MIT Press.`
     }
   ]
 };
