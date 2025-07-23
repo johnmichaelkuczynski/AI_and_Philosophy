@@ -767,6 +767,13 @@ Preferred communication style: Simple, everyday language.
   - Navigation links now properly target correct sections using section IDs (section-1 through section-11)
   - Updated navigation text mapping to match actual opening sentences of each chapter
   - ALL API KEYS ACTIVATED: OpenAI, Anthropic, Perplexity, and DeepSeek models fully operational for anarchist philosophy discussions
+- July 23, 2025: CRITICAL UI LAYOUT FIXES - Math keyboard scrolling and text cutoff issues addressed
+  - Applied CSS `!important` overrides to force math palette container expansion without scrolling constraints
+  - Set `math-palette-container` class with `min-height: 500px`, `max-height: none`, `overflow: visible`
+  - Added explicit CSS classes for all math palette components to prevent Tailwind/framework overflow conflicts
+  - Fixed main content area width constraints by removing `max-w-6xl` and applying `min-w-0` with proper overflow handling
+  - Added `document-content-main` class with forced visible overflow to prevent text cutoff behind sidebar
+  - Updated main layout flex container to eliminate width restrictions causing text clipping
 - July 23, 2025: COMPREHENSIVE LATEX/KATEX PDF EXPORT FIX - Mathematical notation now preserved in ALL PDF downloads
   - FIXED critical PDF export issue where LaTeX mathematical expressions were lost during PDF generation
   - Updated study-guide-modal.tsx PDF export to include KaTeX CDN links and auto-rendering with proper delimiters

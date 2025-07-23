@@ -87,7 +87,7 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
 
   return (
     <div 
-      className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-lg w-full"
+      className="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-4 shadow-lg w-full math-palette-container"
       style={{
         minHeight: '500px',
         maxHeight: 'none',
@@ -109,19 +109,20 @@ export default function MathPalette({ onInsert, onClose }: MathPaletteProps) {
         </div>
       )}
       <div 
-        className="space-y-4"
+        className="math-palette-content"
         style={{
           overflow: 'visible',
           height: 'auto',
-          maxHeight: 'none'
+          maxHeight: 'none',
+          display: 'block'
         }}
       >
         {categories.map(category => (
-        <div key={category.id} className="mb-4">
+        <div key={category.id} className="math-category-container" style={{ marginBottom: '16px', display: 'block', overflow: 'visible' }}>
           <h4 className="text-sm font-medium mb-2 text-gray-700 dark:text-gray-300">
             {category.name}
           </h4>
-          <div className="grid grid-cols-4 gap-1 mb-2">
+          <div className="grid grid-cols-4 gap-1 math-symbol-grid" style={{ marginBottom: '8px', overflow: 'visible', display: 'grid' }}>
             {mathSymbols
               .filter(symbol => symbol.category === category.id)
               .map((symbol, index) => (

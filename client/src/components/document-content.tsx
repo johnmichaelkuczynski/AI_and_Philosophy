@@ -292,7 +292,7 @@ export default function DocumentContent({
       </div>
       
       <ScrollArea className="h-[calc(100vh-160px)] w-full" style={{ minWidth: 0, overflow: 'visible' }}>
-        <div className="p-8 w-full min-w-0" data-document-content style={{ overflow: 'visible', boxSizing: 'border-box' }}>
+        <div className="p-8 w-full min-w-0 document-content-main" data-document-content style={{ overflow: 'visible', boxSizing: 'border-box' }}>
           <article className="prose prose-xl max-w-none text-slate-900 dark:text-slate-100 w-full min-w-0 leading-relaxed select-text" style={{ overflow: 'visible', wordWrap: 'break-word' }}>
             {/* Document Title */}
             <header className="text-center mb-12">

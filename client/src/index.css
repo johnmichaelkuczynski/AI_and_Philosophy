@@ -72,6 +72,40 @@
   max-height: calc(100vh - 120px);
 }
 
+/* Math Palette - Force no scrolling constraints */
+.math-palette-container {
+  overflow: visible !important;
+  max-height: none !important;
+  height: auto !important;
+  min-height: 500px !important;
+}
+
+.math-palette-content {
+  overflow: visible !important;
+  max-height: none !important;
+  height: auto !important;
+}
+
+.math-category-container {
+  overflow: visible !important;
+  display: block !important;
+  margin-bottom: 16px !important;
+}
+
+.math-symbol-grid {
+  overflow: visible !important;
+  display: grid !important;
+  margin-bottom: 8px !important;
+}
+
+/* Text content - prevent cutoff */
+.document-content-main {
+  min-width: 0 !important;
+  overflow: visible !important;
+  width: auto !important;
+  word-wrap: break-word !important;
+}
+
 .chat-scroll {
   max-height: 400px;
 }
