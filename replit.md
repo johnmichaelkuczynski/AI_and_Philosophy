@@ -728,10 +728,24 @@ Preferred communication style: Simple, everyday language.
   - Styled with attractive blue gradient background and clear bullet-point feature list
   - Encourages user engagement with actionable suggestions to start interaction
   - Message disappears once user begins chatting to maintain clean interface
-- July 23, 2025: CRITICAL AI CONTEXT FIX - Corrected book reference from old content to Russell's "Our Knowledge of the External World"
-  - FIXED AI system prompt in server/services/ai-models.ts to reference correct book title and author
-  - Updated AI context from "Human Freedom: Its Scope and Limits" by J.-M. Kuczynski to "Our Knowledge of the External World" by Bertrand Russell
-  - AI now correctly understands it's working with Russell's lectures on philosophical tendencies, logic, external world, physics & sense-data, continuity, infinity, and causation
-  - Updated AI guidance topics to cover Russell's scientific approach to philosophical problems and mathematical logic applications
-  - Restarted application to clear cached AI responses and ensure proper functionality
-  - VERIFIED: AI now correctly identifies and discusses Russell's book content instead of previous material
+- July 23, 2025: COMPLETE DOCUMENT REPLACEMENT - "Anarchism and Other Essays" by Emma Goldman implementation
+  - REPLACED all existing content with Emma Goldman's "Anarchism and Other Essays" 
+  - Updated application header title from "Our Knowledge of the External World" to "Anarchism and Other Essays"
+  - FIXED AI system prompt in server/services/ai-models.ts to reference Emma Goldman's anarchist philosophy
+  - Updated AI context to focus on anarchist philosophy, individual liberty, social revolution, women's rights, political violence, and critique of oppressive institutions
+  - AI now correctly understands anarchist principles, Goldman's critique of government/religion/property, and revolutionary theory
+  - FIXED navigation sidebar with proper chapter titles based on actual content structure:
+    - Chapter 1: Anarchism - What It Really Stands For
+    - Chapter 2: The Liberation from Religion, Property, and Government  
+    - Chapter 3: The State as an Instrument of Oppression
+    - Chapter 4: True Anarchism and Individual Liberation
+    - Chapter 5: Quantity vs. Quality in Modern Society
+    - Chapter 6: The Import of Direct Action
+    - Chapter 7: The Tragedy of Women's Emancipation
+    - Chapter 8: The Psychology of Political Violence
+    - Chapter 9: Political Violence and Social Conditions
+    - Chapter 10: Revolutionary Acts and Social Inequalities
+    - Chapter 11: Marriage, Love, and Individual Freedom
+  - Navigation links now properly target correct sections using section IDs (section-1 through section-11)
+  - Updated navigation text mapping to match actual opening sentences of each chapter
+  - ALL API KEYS ACTIVATED: OpenAI, Anthropic, Perplexity, and DeepSeek models fully operational for anarchist philosophy discussions

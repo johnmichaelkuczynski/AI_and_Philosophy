@@ -4,17 +4,17 @@ import { bookContent as paperContent } from "@shared/book-content";
 // Create a table of contents based on Emma Goldman's "Anarchism and Other Essays"
 const createTableOfContents = () => {
   const tableOfContents: Array<{ id: string; title: string; level: number }> = [
-    { id: "section-1", title: "Anarchism: What It Really Stands For", level: 0 },
-    { id: "section-2", title: "Minorities versus Majorities", level: 0 },
-    { id: "section-3", title: "The Psychology of Political Violence", level: 0 },
-    { id: "section-4", title: "Patriotism: A Menace to Liberty", level: 0 },
-    { id: "section-5", title: "Francisco Ferrer and the Modern School", level: 0 },
-    { id: "section-6", title: "The Hypocrisy of Puritanism", level: 0 },
-    { id: "section-7", title: "The Traffic in Women", level: 0 },
-    { id: "section-8", title: "Woman Suffrage", level: 0 },
-    { id: "section-9", title: "The Tragedy of Woman's Emancipation", level: 0 },
-    { id: "section-10", title: "Marriage and Love", level: 0 },
-    { id: "section-11", title: "The Modern Drama: A Powerful Disseminator of Radical Thought", level: 0 }
+    { id: "section-1", title: "Chapter 1: Anarchism - What It Really Stands For", level: 0 },
+    { id: "section-2", title: "Chapter 2: The Liberation from Religion, Property, and Government", level: 0 },
+    { id: "section-3", title: "Chapter 3: The State as an Instrument of Oppression", level: 0 },
+    { id: "section-4", title: "Chapter 4: True Anarchism and Individual Liberation", level: 0 },
+    { id: "section-5", title: "Chapter 5: Quantity vs. Quality in Modern Society", level: 0 },
+    { id: "section-6", title: "Chapter 6: The Import of Direct Action", level: 0 },
+    { id: "section-7", title: "Chapter 7: The Tragedy of Women's Emancipation", level: 0 },
+    { id: "section-8", title: "Chapter 8: The Psychology of Political Violence", level: 0 },
+    { id: "section-9", title: "Chapter 9: Political Violence and Social Conditions", level: 0 },
+    { id: "section-10", title: "Chapter 10: Revolutionary Acts and Social Inequalities", level: 0 },
+    { id: "section-11", title: "Chapter 11: Marriage, Love, and Individual Freedom", level: 0 }
   ];
   
   return tableOfContents;
@@ -35,17 +35,17 @@ export default function NavigationSidebar() {
     // If not found, try to find the content by searching text
     if (!element) {
       const titleMap: { [key: string]: string } = {
-        "section-1": "The history of human growth and development",
-        "section-2": "Anarchism is the great liberator of man",
-        "section-3": "Yet even a flock of sheep would resist",
-        "section-4": "Anarchism, then, really stands for the liberation",
-        "section-5": "Every institution of to-day",
+        "section-1": "The history of human growth and development is at the same time",
+        "section-2": "Anarchism is the great liberator of man from the phantoms",
+        "section-3": "Yet even a flock of sheep would resist the chicanery",
+        "section-4": "Anarchism, then, really stands for the liberation of the human mind",
+        "section-5": "If I were to give a summary of the tendency of our times",
         "section-6": "The import of this is not generally understood",
-        "section-7": "The cause of woman's inferiority",
-        "section-8": "We are in the midst of a social revolution",
-        "section-9": "The right to vote, or equal civil rights",
-        "section-10": "The popular notion about marriage and love",
-        "section-11": "The most vital right is the right to love"
+        "section-7": "The cause of woman's inferiority is not to be found",
+        "section-8": "The philosophy of a new social order based on liberty",
+        "section-9": "A free Republic! How a myth will maintain itself",
+        "section-10": "Gentlemen, in a few minutes you are to deal your blow",
+        "section-11": "The popular notion about marriage and love is that they are synonymous"
       };
       
       const searchText = titleMap[id];
