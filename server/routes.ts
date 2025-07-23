@@ -1209,6 +1209,8 @@ FEEDBACK: [explanation focusing on content accuracy]`;
       const { sourceText, model } = podcastRequestSchema.parse(req.body);
       const user = await getCurrentUser(req);
       
+      console.log("Podcast generation - Session ID:", req.session?.userId);
+      console.log("Podcast generation - User:", user ? `${user.username} (${user.credits} credits)` : 'Not authenticated');
       console.log("Generating podcast script...");
       const script = await generatePodcastScript(sourceText, model);
       
@@ -1270,6 +1272,13 @@ FEEDBACK: [explanation focusing on content accuracy]`;
         response.audioData = audioBuffer.toString('base64');
         response.audioType = 'audio/mp3';
       }
+      
+      console.log('Sending podcast response:', {
+        id: response.podcast.id,
+        scriptLength: response.podcast.script?.length || 0,
+        isPreview: response.isPreview,
+        hasAudio: !!response.audioData
+      });
       
       res.json(response);
     } catch (error) {

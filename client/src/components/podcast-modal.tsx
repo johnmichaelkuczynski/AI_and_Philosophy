@@ -48,6 +48,8 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
       return response as unknown as PodcastResponse;
     },
     onSuccess: (data: PodcastResponse) => {
+      console.log('Podcast response received:', data);
+      console.log('Podcast script:', data.podcast?.script);
       setCurrentPodcast(data);
       setViewMode('results');
       
