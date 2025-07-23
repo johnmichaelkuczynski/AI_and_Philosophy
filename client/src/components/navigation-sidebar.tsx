@@ -3,12 +3,35 @@ import { bookContent as paperContent } from "@shared/book-content";
 
 // Create a table of contents based on the current book content
 const createTableOfContents = () => {
-  // Generate table of contents from the actual book content sections
-  const tableOfContents = paperContent.sections.map((section, index) => ({
-    id: section.id,
-    title: section.title,
-    level: 0
-  }));
+  const tableOfContents: Array<{ id: string; title: string; level: number }> = [];
+  
+  paperContent.sections.forEach((section) => {
+    // Extract numbered sections (1.0, 2.0, 2.1, etc.) from the content
+    const lines = section.content.split('\n');
+    
+    lines.forEach((line, lineIndex) => {
+      const trimmedLine = line.trim();
+      // Match patterns like "1.0 Title", "2.1 Title", "4.1.2 Title", etc.
+      const match = trimmedLine.match(/^(\d+(?:\.\d+)*)\s+(.+)$/);
+      
+      if (match) {
+        const [, number, title] = match;
+        const level = (number.split('.').length - 1) * 0.5; // Calculate nesting level
+        
+        // Create a unique ID based on the section number
+        const numberId = `section-${number.replace(/\./g, '-')}`;
+        
+        // Only add if title is substantial (not just a few words)
+        if (title.length > 5) {
+          tableOfContents.push({
+            id: numberId,
+            title: `${number} ${title}`,
+            level: Math.min(level, 2) // Cap at level 2 for UI purposes
+          });
+        }
+      }
+    });
+  });
   
   return tableOfContents;
 };

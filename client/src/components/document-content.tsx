@@ -179,7 +179,22 @@ export default function DocumentContent({
         .map(paragraph => {
           if (!paragraph.trim()) return '';
           
-          // Check if this is a heading and add appropriate ID
+          // Check if this is a numbered section heading (1.0, 2.0, 2.1, etc.)
+          const trimmedParagraph = paragraph.trim();
+          const sectionMatch = trimmedParagraph.match(/^(\d+(?:\.\d+)*)\s+(.+)$/);
+          
+          if (sectionMatch) {
+            const [, number, title] = sectionMatch;
+            const headingId = `section-${number.replace(/\./g, '-')}`;
+            
+            // Determine heading level based on section depth
+            const depth = number.split('.').length;
+            const headingLevel = Math.min(depth + 1, 4); // h2, h3, h4 max
+            
+            return `<h${headingLevel} id="${headingId}" class="text-xl font-semibold mb-4 mt-8 text-slate-900 dark:text-slate-100">${trimmedParagraph}</h${headingLevel}>`;
+          }
+          
+          // Legacy heading detection for non-numbered sections
           if (paragraph.match(/^(Week \d+:|Introduction|Basic Concepts|Applications|Key Takeaways|Boolean|Truth Tables|Material vs|Strict Implication|Symbolic Logic|Part [IVX]+:|Midterm|Final|Examination)/i)) {
             let headingId = '';
             const text = paragraph.trim();
