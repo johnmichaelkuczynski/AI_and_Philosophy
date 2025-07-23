@@ -60,6 +60,16 @@ export const studentTests = pgTable("student_tests", {
   timestamp: timestamp("timestamp").defaultNow().notNull(),
 });
 
+export const podcasts = pgTable("podcasts", {
+  id: serial("id").primaryKey(),
+  sourceText: text("source_text").notNull(),
+  script: text("script").notNull(),
+  audioFilePath: text("audio_file_path"),
+  model: text("model").notNull(),
+  duration: integer("duration"), // in seconds
+  timestamp: timestamp("timestamp").defaultNow().notNull(),
+});
+
 export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   username: text("username").notNull().unique(),
@@ -181,6 +191,14 @@ export const insertTestResultSchema = createInsertSchema(testResults).pick({
   correctCount: true,
 });
 
+export const insertPodcastSchema = createInsertSchema(podcasts).pick({
+  sourceText: true,
+  script: true,
+  audioFilePath: true,
+  model: true,
+  duration: true,
+});
+
 
 
 
@@ -206,6 +224,8 @@ export type Purchase = typeof purchases.$inferSelect;
 export type InsertPurchase = z.infer<typeof insertPurchaseSchema>;
 export type TestResult = typeof testResults.$inferSelect;
 export type InsertTestResult = z.infer<typeof insertTestResultSchema>;
+export type Podcast = typeof podcasts.$inferSelect;
+export type InsertPodcast = z.infer<typeof insertPodcastSchema>;
 
 
 
@@ -260,6 +280,11 @@ export const submitTestRequestSchema = z.object({
   questionTypes: z.record(z.enum(["multiple_choice", "short_answer", "long_answer"])).optional(),
 });
 
+export const podcastRequestSchema = z.object({
+  sourceText: z.string(),
+  model: z.enum(["deepseek", "openai", "anthropic", "perplexity"]),
+});
+
 
 
 export const registerRequestSchema = z.object({
@@ -288,6 +313,7 @@ export type RewriteRequest = z.infer<typeof rewriteRequestSchema>;
 export type QuizRequest = z.infer<typeof quizRequestSchema>;
 export type StudyGuideRequest = z.infer<typeof studyGuideRequestSchema>;
 export type StudentTestRequest = z.infer<typeof studentTestRequestSchema>;
+export type PodcastRequest = z.infer<typeof podcastRequestSchema>;
 
 export type RegisterRequest = z.infer<typeof registerRequestSchema>;
 export type LoginRequest = z.infer<typeof loginRequestSchema>;

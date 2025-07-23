@@ -1,0 +1,301 @@
+import { useState, useRef } from "react";
+import { useMutation } from "@tanstack/react-query";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { Loader2, Play, Pause, Download, Volume2 } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
+import type { AIModel } from "@shared/schema";
+
+interface PodcastModalProps {
+  isOpen: boolean;
+  onClose: () => void;
+  sourceText: string;
+  selectedModel: AIModel;
+}
+
+interface PodcastResponse {
+  podcast: {
+    id: number;
+    script: string;
+    duration: number;
+    timestamp: string;
+  };
+  isPreview: boolean;
+  audioData?: string;
+  audioType?: string;
+}
+
+export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: PodcastModalProps) {
+  const [currentPodcast, setCurrentPodcast] = useState<PodcastResponse | null>(null);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [viewMode, setViewMode] = useState<'preview' | 'generating' | 'results'>('preview');
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const { toast } = useToast();
+
+  const podcastMutation = useMutation({
+    mutationFn: async (): Promise<PodcastResponse> => {
+      const response = await apiRequest(`/api/generate-podcast`, {
+        method: "POST",
+        body: JSON.stringify({
+          sourceText,
+          model: selectedModel,
+        }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      return response as PodcastResponse;
+    },
+    onSuccess: (data: PodcastResponse) => {
+      setCurrentPodcast(data);
+      setViewMode('results');
+      
+      // Create audio element if we have audio data
+      if (data.audioData && audioRef.current) {
+        const audioBlob = new Blob([
+          Uint8Array.from(atob(data.audioData), c => c.charCodeAt(0))
+        ], { type: data.audioType || 'audio/mp3' });
+        
+        const audioUrl = URL.createObjectURL(audioBlob);
+        audioRef.current.src = audioUrl;
+      }
+      
+      if (data.isPreview) {
+        toast({
+          title: "Preview Generated",
+          description: "Register and purchase credits to access the full podcast with audio.",
+          variant: "default",
+        });
+      } else {
+        toast({
+          title: "Podcast Generated",
+          description: "Your podcast is ready to play and download!",
+          variant: "default",
+        });
+      }
+    },
+    onError: (error) => {
+      console.error("Podcast generation failed:", error);
+      toast({
+        title: "Generation Failed",
+        description: "There was an error generating your podcast. Please try again.",
+        variant: "destructive",
+      });
+      setViewMode('preview');
+    },
+  });
+
+  const handleGenerate = () => {
+    setViewMode('generating');
+    podcastMutation.mutate();
+  };
+
+  const handlePlayPause = () => {
+    if (!audioRef.current) return;
+
+    if (isPlaying) {
+      audioRef.current.pause();
+      setIsPlaying(false);
+    } else {
+      audioRef.current.play();
+      setIsPlaying(true);
+    }
+  };
+
+  const handleDownload = () => {
+    if (!currentPodcast?.audioData) return;
+
+    const audioBlob = new Blob([
+      Uint8Array.from(atob(currentPodcast.audioData), c => c.charCodeAt(0))
+    ], { type: currentPodcast.audioType || 'audio/mp3' });
+    
+    const url = URL.createObjectURL(audioBlob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `podcast-${currentPodcast.podcast.id}.mp3`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const handleDownloadScript = () => {
+    if (!currentPodcast?.podcast.script) return;
+
+    const blob = new Blob([currentPodcast.podcast.script], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `podcast-script-${currentPodcast.podcast.id}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const formatDuration = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onClose}>
+      <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col">
+        <DialogHeader>
+          <DialogTitle className="flex items-center gap-2">
+            🎧 Generate Podcast Summary
+          </DialogTitle>
+        </DialogHeader>
+
+        <div className="flex-1 overflow-auto">
+          {viewMode === 'preview' && (
+            <div className="space-y-4">
+              <div className="bg-blue-50 dark:bg-blue-950 p-4 rounded-lg">
+                <h3 className="font-semibold mb-2">Podcast Format:</h3>
+                <ul className="text-sm space-y-1 list-disc list-inside">
+                  <li>Brief summary of the text</li>
+                  <li>Discussion of strengths and weaknesses</li>
+                  <li>Reader benefits and potential challenges</li>
+                  <li>Five high-quality representative quotations</li>
+                </ul>
+              </div>
+              
+              <div className="bg-gray-50 dark:bg-gray-900 p-4 rounded-lg max-h-40 overflow-y-auto">
+                <h4 className="font-medium mb-2">Source Text Preview:</h4>
+                <p className="text-sm text-gray-600 dark:text-gray-300">
+                  {sourceText.substring(0, 300)}...
+                </p>
+              </div>
+
+              <Button 
+                onClick={handleGenerate} 
+                className="w-full" 
+                size="lg"
+                disabled={podcastMutation.isPending}
+              >
+                {podcastMutation.isPending ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    Generating Podcast...
+                  </>
+                ) : (
+                  <>
+                    <Volume2 className="mr-2 h-4 w-4" />
+                    Generate Podcast
+                  </>
+                )}
+              </Button>
+            </div>
+          )}
+
+          {viewMode === 'generating' && (
+            <div className="flex flex-col items-center justify-center py-12 space-y-4">
+              <Loader2 className="h-12 w-12 animate-spin text-blue-500" />
+              <h3 className="text-lg font-semibold">Generating Your Podcast</h3>
+              <p className="text-gray-600 dark:text-gray-300 text-center max-w-md">
+                Creating a comprehensive podcast summary with AI analysis and Azure text-to-speech...
+              </p>
+            </div>
+          )}
+
+          {viewMode === 'results' && currentPodcast && (
+            <div className="space-y-6">
+              {/* Audio Player */}
+              {currentPodcast.audioData && !currentPodcast.isPreview && (
+                <div className="bg-gray-50 dark:bg-gray-900 p-6 rounded-lg">
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="text-lg font-semibold">Audio Player</h3>
+                    <span className="text-sm text-gray-500">
+                      Duration: {formatDuration(currentPodcast.podcast.duration)}
+                    </span>
+                  </div>
+                  
+                  <div className="flex items-center gap-4">
+                    <Button 
+                      onClick={handlePlayPause}
+                      variant="outline"
+                      size="sm"
+                    >
+                      {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
+                    </Button>
+                    
+                    <Button
+                      onClick={handleDownload}
+                      variant="outline"
+                      size="sm"
+                    >
+                      <Download className="h-4 w-4 mr-2" />
+                      Download MP3
+                    </Button>
+                  </div>
+                  
+                  <audio 
+                    ref={audioRef}
+                    onEnded={() => setIsPlaying(false)}
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
+                    className="w-full mt-4"
+                    controls
+                  />
+                </div>
+              )}
+
+              {/* Preview Notice */}
+              {currentPodcast.isPreview && (
+                <div className="bg-yellow-50 dark:bg-yellow-950 border border-yellow-200 dark:border-yellow-800 p-4 rounded-lg">
+                  <h4 className="font-semibold text-yellow-800 dark:text-yellow-200 mb-2">
+                    Preview Mode - Limited Access
+                  </h4>
+                  <p className="text-sm text-yellow-700 dark:text-yellow-300">
+                    You're seeing a preview of the podcast script. Register and purchase credits to access the full script and downloadable audio.
+                  </p>
+                </div>
+              )}
+
+              {/* Script Display */}
+              <div className="space-y-4">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-lg font-semibold">Podcast Script</h3>
+                  <Button
+                    onClick={handleDownloadScript}
+                    variant="outline"
+                    size="sm"
+                  >
+                    <Download className="h-4 w-4 mr-2" />
+                    Download Script
+                  </Button>
+                </div>
+                
+                <div className="bg-white dark:bg-gray-900 border p-6 rounded-lg max-h-96 overflow-y-auto">
+                  <div className="whitespace-pre-wrap text-sm leading-relaxed">
+                    {currentPodcast.podcast.script}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="flex justify-end gap-2 pt-4 border-t">
+          {viewMode === 'results' && (
+            <Button 
+              onClick={() => {
+                setCurrentPodcast(null);
+                setViewMode('preview');
+                setIsPlaying(false);
+              }}
+              variant="outline"
+            >
+              Generate New Podcast
+            </Button>
+          )}
+          <Button onClick={onClose} variant="outline">
+            Close
+          </Button>
+        </div>
+      </DialogContent>
+    </Dialog>
+  );
+}

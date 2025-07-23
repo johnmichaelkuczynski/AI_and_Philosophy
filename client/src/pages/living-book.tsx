@@ -16,6 +16,7 @@ import StudentTestModal from "@/components/student-test-modal";
 import ChunkingModal from "@/components/chunking-modal";
 import AuthModal from "@/components/auth-modal";
 import PaymentModal from "@/components/payment-modal";
+import { PodcastModal } from "@/components/podcast-modal";
 
 
 import { initializeMathRenderer } from "@/lib/math-renderer";
@@ -43,6 +44,8 @@ export default function LivingBook() {
   const [studentTestModalOpen, setStudentTestModalOpen] = useState(false);
   const [selectedTextForStudentTest, setSelectedTextForStudentTest] = useState<string>("");
   const [studentTestChunkIndex, setStudentTestChunkIndex] = useState<number | null>(null);
+  const [podcastModalOpen, setPodcastModalOpen] = useState(false);
+  const [selectedTextForPodcast, setSelectedTextForPodcast] = useState<string>("");
 
   const [chunkingModalOpen, setChunkingModalOpen] = useState(false);
   const [pendingChunkText, setPendingChunkText] = useState<string>("");
@@ -157,7 +160,23 @@ export default function LivingBook() {
     setStudentTestChunkIndex(null);
   };
 
+  const handlePodcastFromSelection = (text: string) => {
+    const wordCount = text.split(/\s+/).length;
+    
+    if (wordCount > 3000) {
+      // Automatically truncate to first 3000 words for podcast generation
+      const words = text.split(/\s+/).slice(0, 3000);
+      setSelectedTextForPodcast(words.join(' '));
+    } else {
+      setSelectedTextForPodcast(text);
+    }
+    setPodcastModalOpen(true);
+  };
 
+  const handlePodcastModalClose = () => {
+    setPodcastModalOpen(false);
+    setSelectedTextForPodcast("");
+  };
 
   const handleQuizModalClose = () => {
     setQuizModalOpen(false);
@@ -236,6 +255,20 @@ export default function LivingBook() {
                 <BookOpen className="w-4 h-4" />
                 <span className="hidden sm:inline">Study Guide</span>
                 <span className="sm:hidden">Guide</span>
+              </Button>
+
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  const fullText = getFullDocumentContent();
+                  handlePodcastFromSelection(fullText);
+                }}
+                className="flex items-center space-x-1 sm:space-x-2 text-purple-600 border-purple-200 hover:bg-purple-50"
+              >
+                🎧
+                <span className="hidden sm:inline">Generate Podcast</span>
+                <span className="sm:hidden">Podcast</span>
               </Button>
 
               <ModelSelector 
@@ -381,7 +414,13 @@ export default function LivingBook() {
         chunkIndex={studentTestChunkIndex ?? undefined}
       />
 
-
+      {/* Podcast Modal */}
+      <PodcastModal
+        isOpen={podcastModalOpen}
+        onClose={handlePodcastModalClose}
+        sourceText={selectedTextForPodcast}
+        selectedModel={selectedModel}
+      />
 
       {/* Chunking Modal */}
       <ChunkingModal

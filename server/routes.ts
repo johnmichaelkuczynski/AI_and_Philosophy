@@ -4,14 +4,15 @@ import { createServer, type Server } from "http";
 import session from "express-session";
 import { storage } from "./storage";
 import { generateAIResponse, generateRewrite, generatePassageExplanation, generatePassageDiscussionResponse, generateQuiz, generateStudyGuide, generateStudentTest } from "./services/ai-models";
-
+import { generatePodcastScript } from "./services/podcast-generator";  
+import { AzureSpeechService } from "./services/azure-speech";
 import { getFullDocumentContent } from "./services/document-processor";
-
 import { generatePDF } from "./services/pdf-generator";
 import { transcribeAudio } from "./services/speech-service";
 import { register, login, createSession, getUserFromSession, canAccessFeature, getPreviewResponse, isAdmin, hashPassword } from "./auth";
 import { createPaypalOrder, capturePaypalOrder, loadPaypalDefault, verifyPaypalTransaction } from "./safe-paypal";
-import { chatRequestSchema, instructionRequestSchema, rewriteRequestSchema, quizRequestSchema, studyGuideRequestSchema, studentTestRequestSchema, submitTestRequestSchema, registerRequestSchema, loginRequestSchema, purchaseRequestSchema, type AIModel } from "@shared/schema";
+import { isAdmin as isAdminHelper, canAccessFeature as canAccessHelper, getPreviewText } from "./services/auth-helpers";
+import { chatRequestSchema, instructionRequestSchema, rewriteRequestSchema, quizRequestSchema, studyGuideRequestSchema, studentTestRequestSchema, submitTestRequestSchema, podcastRequestSchema, registerRequestSchema, loginRequestSchema, purchaseRequestSchema, type AIModel } from "@shared/schema";
 import multer from "multer";
 
 declare module 'express-session' {
@@ -1201,6 +1202,92 @@ FEEDBACK: [explanation focusing on content accuracy]`;
       feedback
     };
   }
+
+  // Podcast generation endpoint with authentication and Azure TTS
+  app.post("/api/generate-podcast", async (req, res) => {
+    try {
+      const { sourceText, model } = podcastRequestSchema.parse(req.body);
+      const user = await getCurrentUser(req);
+      
+      console.log("Generating podcast script...");
+      const script = await generatePodcastScript(sourceText, model);
+      
+      let audioBuffer: Buffer | null = null;
+      let duration = 0;
+      
+      // Check if user has access to full features
+      let isPreview = false;
+      let podcastScript = script;
+      
+      if (!canAccessHelper(user, 2)) { // Podcast costs 2 credits
+        // Preview mode - show first 100 words of script only
+        podcastScript = getPreviewText(script, 100);
+        isPreview = true;
+      } else {
+        // Full access - generate audio with Azure TTS
+        try {
+          if (process.env.AZURE_SPEECH_KEY && process.env.AZURE_SPEECH_ENDPOINT) {
+            console.log("Generating audio with Azure TTS...");
+            const speechService = new AzureSpeechService();
+            audioBuffer = await speechService.synthesizeToBuffer(script);
+            duration = speechService.estimateDuration(script);
+            
+            // If user is not admin, deduct credits
+            if (!isAdminHelper(user)) {
+              await storage.updateUserCredits(user!.id, user!.credits - 2);
+            }
+          } else {
+            console.warn("Azure Speech not configured, returning script only");
+          }
+        } catch (speechError) {
+          console.error("TTS error:", speechError);
+          // Continue without audio if TTS fails
+        }
+      }
+      
+      // Save podcast to database
+      const savedPodcast = await storage.createPodcast({
+        sourceText,
+        script,
+        model,
+        duration,
+        audioFilePath: null // We'll serve audio directly from memory for now
+      });
+      
+      // Prepare response
+      const response: any = {
+        podcast: {
+          id: savedPodcast.id,
+          script: podcastScript,
+          duration,
+          timestamp: savedPodcast.timestamp
+        },
+        isPreview
+      };
+      
+      // Include audio data for full access users
+      if (audioBuffer && !isPreview) {
+        response.audioData = audioBuffer.toString('base64');
+        response.audioType = 'audio/mp3';
+      }
+      
+      res.json(response);
+    } catch (error) {
+      console.error("Podcast generation error:", error);
+      res.status(500).json({ error: error instanceof Error ? error.message : "Failed to generate podcast" });
+    }
+  });
+
+  // Get podcasts endpoint
+  app.get("/api/podcasts", async (req, res) => {
+    try {
+      const podcasts = await storage.getPodcasts();
+      res.json(podcasts);
+    } catch (error) {
+      console.error("Error fetching podcasts:", error);
+      res.status(500).json({ error: error instanceof Error ? error.message : "Failed to fetch podcasts" });
+    }
+  });
 
   const httpServer = createServer(app);
   return httpServer;
