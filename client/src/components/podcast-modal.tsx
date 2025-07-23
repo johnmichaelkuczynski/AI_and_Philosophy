@@ -62,12 +62,26 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
       
       // Create audio element if we have audio data
       if (data.audioData && audioRef.current) {
-        const audioBlob = new Blob([
-          Uint8Array.from(atob(data.audioData), c => c.charCodeAt(0))
-        ], { type: data.audioType || 'audio/mp3' });
-        
-        const audioUrl = URL.createObjectURL(audioBlob);
-        audioRef.current.src = audioUrl;
+        console.log('Setting up audio with data length:', data.audioData.length);
+        try {
+          const audioBlob = new Blob([
+            Uint8Array.from(atob(data.audioData), c => c.charCodeAt(0))
+          ], { type: data.audioType || 'audio/mp3' });
+          
+          const audioUrl = URL.createObjectURL(audioBlob);
+          audioRef.current.src = audioUrl;
+          console.log('Audio URL created:', audioUrl);
+          
+          // Preload the audio
+          audioRef.current.load();
+        } catch (error) {
+          console.error('Error setting up audio:', error);
+        }
+      } else {
+        console.log('No audio data or audioRef not available:', {
+          hasAudioData: !!data.audioData,
+          hasAudioRef: !!audioRef.current
+        });
       }
       
       if (data.isPreview) {
@@ -100,15 +114,33 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
     podcastMutation.mutate();
   };
 
-  const handlePlayPause = () => {
-    if (!audioRef.current) return;
+  const handlePlayPause = async () => {
+    if (!audioRef.current) {
+      console.error('No audio reference available');
+      return;
+    }
+
+    console.log('Current audio state:', {
+      src: audioRef.current.src,
+      readyState: audioRef.current.readyState,
+      isPlaying
+    });
 
     if (isPlaying) {
       audioRef.current.pause();
       setIsPlaying(false);
     } else {
-      audioRef.current.play();
-      setIsPlaying(true);
+      try {
+        await audioRef.current.play();
+        setIsPlaying(true);
+      } catch (error) {
+        console.error('Error playing audio:', error);
+        toast({
+          title: "Playback Error",
+          description: "Unable to play audio. Try downloading the MP3 instead.",
+          variant: "destructive",
+        });
+      }
     }
   };
 
