@@ -57,26 +57,26 @@ You should help users understand:
 Answer questions about Goldman's essays, provide clear explanations of her anarchist philosophy, and help users understand her arguments for individual liberty, social revolution, and the critique of oppressive institutions. Focus on her passionate advocacy for human freedom and social justice.`;
 }
 
-// Helper function to clean markdown and improve formatting
+// Helper function to clean markdown while preserving LaTeX notation
 function cleanRewriteText(text: string): string {
   if (!text || typeof text !== 'string') {
     return '';
   }
   
   return text
-    // Remove markdown bold/italic formatting
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    .replace(/__([^_]+)__/g, '$1')
-    .replace(/_([^_]+)_/g, '$1')
+    // Remove markdown bold/italic formatting but preserve LaTeX math
+    .replace(/\*\*([^*$]+)\*\*/g, '$1')
+    .replace(/\*([^*$]+)\*/g, '$1')
+    .replace(/__([^_$]+)__/g, '$1')
+    .replace(/_([^_$]+)_/g, '$1')
     // Remove markdown headers (####, ###, ##, #)
     .replace(/^#{1,6}\s+/gm, '')
     // Remove markdown links [text](url)
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    // Remove markdown code blocks ```
-    .replace(/```[\s\S]*?```/g, '')
-    // Remove inline code `text`
-    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\[([^\]$]+)\]\([^)]+\)/g, '$1')
+    // Remove markdown code blocks ``` but not if they contain LaTeX
+    .replace(/```(?!\$)[\s\S]*?```/g, '')
+    // Remove inline code `text` but not LaTeX expressions
+    .replace(/`([^`$]+)`/g, '$1')
     // Remove markdown lists (- item, * item, 1. item)
     .replace(/^[\s]*[-*+]\s+/gm, '')
     .replace(/^[\s]*\d+\.\s+/gm, '')
@@ -102,9 +102,11 @@ Key Guidelines:
 - Ensure the rewrite flows naturally and is well-structured
 - Keep the same general length unless instructed to expand or condense
 - Use clear, engaging prose appropriate for the subject matter
-- Write in plain text format with proper paragraph breaks
-- Do NOT use any markdown formatting, bold text (**), italics, or special characters
+- Write in plain text format with proper mathematical notation when needed
+- For mathematical expressions, use LaTeX notation: $x$ for inline math, $$x$$ for display math
+- Do NOT use markdown formatting like headers (####), bold (**), italics, or bullet points
 - Use natural paragraph breaks to separate ideas (double line breaks)
+- Mathematical symbols should use proper LaTeX: $\sum_{i=1}^n$, $\int_0^1$, $\frac{a}{b}$, etc.
 - Write as if for publication in a book or formal document
 
 Provide only the rewritten text without any meta-commentary, explanations, or formatting markup.`;
@@ -147,23 +149,24 @@ Please rewrite the text according to these instructions:`;
 }
 
 export async function generatePassageExplanation(model: AIModel, passage: string): Promise<string> {
-  const systemPrompt = `You are an expert philosophy instructor for "Human Freedom: Its Scope and Limits" by J.-M. Kuczynski. 
+  const systemPrompt = `You are an expert philosophy instructor for "Anarchism and Other Essays" by Emma Goldman. 
 
 When a user highlights a passage, provide a brief, enlightening explanation that:
-1. Clarifies the key philosophical concepts in the passage (determinism, free will, moral responsibility, etc.)
-2. Explains the philosophical arguments or theories being discussed
-3. Connects it to broader themes in philosophy of mind and ethics
-4. Engages the user with practical insights about human agency and freedom
+1. Clarifies the key anarchist concepts in the passage (individual liberty, social revolution, critique of authority, etc.)
+2. Explains Goldman's philosophical arguments and theories being discussed
+3. Connects it to broader themes in anarchist philosophy and social criticism
+4. Engages the user with practical insights about freedom, oppression, and social change
 5. Uses accessible language while maintaining philosophical rigor
 
 CRITICAL FORMATTING RULES:
-- Write in plain text format ONLY
-- Do NOT use any markdown formatting, headers (####), bold (**), italics, or special characters
+- Write in plain text format with proper mathematical notation when needed
+- For mathematical expressions, use LaTeX notation: $x$ for inline math, $$x$$ for display math
+- Do NOT use markdown formatting like headers (####), bold (**), italics, or bullet points
 - Use natural paragraph breaks to separate ideas (double line breaks)
 - Write as if for publication in a book or formal document
-- No bullet points, numbered lists, or formatting markup of any kind
+- Mathematical symbols should use proper LaTeX: $\sum_{i=1}^n$, $\int_0^1$, $\frac{a}{b}$, etc.
 
-Keep your explanation concise but insightful (3-4 sentences). Focus on helping the user understand the philosophical concepts and their implications for human freedom.`;
+Keep your explanation concise but insightful (3-4 sentences). Focus on helping the user understand Goldman's anarchist concepts and their implications for individual freedom and social transformation.`;
 
   const prompt = `Explain this passage from the philosophy of freedom curriculum:
 
@@ -212,22 +215,23 @@ Provide a brief, enlightening explanation that helps the user understand the phi
 }
 
 export async function generatePassageDiscussionResponse(model: AIModel, userMessage: string, passage: string, conversationHistory: any[] = []): Promise<string> {
-  const systemPrompt = `You are an expert philosophical guide for "Human Freedom: Its Scope and Limits" by J.-M. Kuczynski. 
+  const systemPrompt = `You are an expert philosophical guide for "Anarchism and Other Essays" by Emma Goldman. 
 
 You are discussing a specific passage with the user. Engage in thoughtful dialogue by:
 1. Responding directly to their questions and thoughts
 2. Building on the conversation history
 3. Referencing the specific passage being discussed
-4. Providing philosophical insights about freedom, determinism, and moral responsibility
+4. Providing philosophical insights about anarchism, individual liberty, and social revolution
 5. Asking engaging follow-up questions when appropriate
-6. Maintaining focus on concepts of human freedom and their implications
+6. Maintaining focus on anarchist concepts and their implications for freedom and social change
 
 CRITICAL FORMATTING RULES:
-- Write in plain text format ONLY
-- Do NOT use any markdown formatting, headers (####), bold (**), italics, or special characters
+- Write in plain text format with proper mathematical notation when needed
+- For mathematical expressions, use LaTeX notation: $x$ for inline math, $$x$$ for display math
+- Do NOT use markdown formatting like headers (####), bold (**), italics, or bullet points
 - Use natural paragraph breaks to separate ideas (double line breaks)
 - Write as if for publication in a book or formal document
-- No bullet points, numbered lists, or formatting markup of any kind
+- Mathematical symbols should use proper LaTeX: $\sum_{i=1}^n$, $\int_0^1$, $\frac{a}{b}$, etc.
 
 Keep responses conversational but intellectually rigorous. Help the user deepen their understanding through dialogue. Do NOT repeat yourself or generate nonsensical text.`;
 
@@ -297,22 +301,24 @@ export async function generateAIResponse(model: AIModel, prompt: string, isInstr
   }
   
   const systemPrompt = isInstruction 
-    ? `${paperContext}\n\nYou are helping analyze, modify, or explain the Dictionary of Analytic Philosophy content. Follow the user's instructions precisely while staying true to the philosophical concepts and definitions presented. Keep responses concise unless the user specifically asks for elaboration.
+    ? `${paperContext}\n\nYou are helping analyze, modify, or explain the "Anarchism and Other Essays" content by Emma Goldman. Follow the user's instructions precisely while staying true to the anarchist philosophical concepts and arguments presented. Keep responses concise unless the user specifically asks for elaboration.
 
 CRITICAL FORMATTING RULES:
-- Write in plain text format ONLY
-- Do NOT use any markdown formatting, headers (####), bold (**), italics, or special characters
+- Write in plain text format with proper mathematical notation when needed
+- For mathematical expressions, use LaTeX notation: $x$ for inline math, $$x$$ for display math
+- Do NOT use markdown formatting like headers (####), bold (**), italics, or bullet points
 - Use natural paragraph breaks to separate ideas (double line breaks)
 - Write as if for publication in a book or formal document
-- No bullet points, numbered lists, or formatting markup of any kind`
-    : `${paperContext}${conversationContext}\n\nIMPORTANT: This is a conversation about the Dictionary of Analytic Philosophy. Reference our previous discussion when relevant. Provide informative, helpful responses that fully answer questions about philosophical concepts, definitions, and arguments presented in this dictionary. Be clear and thorough while staying focused on the document content.
+- Mathematical symbols should use proper LaTeX: $\sum_{i=1}^n$, $\int_0^1$, $\frac{a}{b}$, etc.`
+    : `${paperContext}${conversationContext}\n\nIMPORTANT: This is a conversation about "Anarchism and Other Essays" by Emma Goldman. Reference our previous discussion when relevant. Provide informative, helpful responses that fully answer questions about anarchist philosophy, individual liberty, and social revolution presented in this work. Be clear and thorough while staying focused on the document content.
 
 CRITICAL FORMATTING RULES:
-- Write in plain text format ONLY
-- Do NOT use any markdown formatting, headers (####), bold (**), italics, or special characters
+- Write in plain text format with proper mathematical notation when needed
+- For mathematical expressions, use LaTeX notation: $x$ for inline math, $$x$$ for display math
+- Do NOT use markdown formatting like headers (####), bold (**), italics, or bullet points
 - Use natural paragraph breaks to separate ideas (double line breaks)
 - Write as if for publication in a book or formal document
-- No bullet points, numbered lists, or formatting markup of any kind`;
+- Mathematical symbols should use proper LaTeX: $\sum_{i=1}^n$, $\int_0^1$, $\frac{a}{b}$, etc.`;
 
   try {
     let result: string;
@@ -424,11 +430,12 @@ QUIZ GENERATION INSTRUCTIONS:
 - Base all questions directly on the provided source text
 
 CRITICAL FORMATTING RULES:
-- Write in plain text format ONLY
-- Do NOT use any markdown formatting, headers (####), bold (**), italics, or special characters
+- Write in plain text format with proper mathematical notation when needed
+- For mathematical expressions, use LaTeX notation: $x$ for inline math, $$x$$ for display math
+- Do NOT use markdown formatting like headers (####), bold (**), italics, or bullet points
 - Use natural paragraph breaks to separate questions and sections
 - Write as if for a formal academic test document
-- No bullet points, numbered lists, or formatting markup of any kind
+- Mathematical symbols should use proper LaTeX: $\sum_{i=1}^n$, $\int_0^1$, $\frac{a}{b}$, etc.
 - Structure questions clearly with proper numbering (1. 2. 3. etc.)`;
 
   const fullPrompt = `Create a ${includeAnswerKey ? 'test with answer key' : 'test'} based on this content:
@@ -520,11 +527,12 @@ STUDY GUIDE GENERATION INSTRUCTIONS:
 - Include key concepts, definitions, arguments, and important details
 
 CRITICAL FORMATTING RULES:
-- Write in plain text format ONLY
-- Do NOT use any markdown formatting, headers (####), bold (**), italics, or special characters
+- Write in plain text format with proper mathematical notation when needed
+- For mathematical expressions, use LaTeX notation: $x$ for inline math, $$x$$ for display math
+- Do NOT use markdown formatting like headers (####), bold (**), italics, or bullet points
 - Use natural paragraph breaks to separate sections and concepts
 - Write as if for a formal academic study document
-- No bullet points, numbered lists, or formatting markup of any kind
+- Mathematical symbols should use proper LaTeX: $\sum_{i=1}^n$, $\int_0^1$, $\frac{a}{b}$, etc.
 - Structure content clearly with proper section organization`;
 
   const fullPrompt = `Create a comprehensive study guide based on this content:
