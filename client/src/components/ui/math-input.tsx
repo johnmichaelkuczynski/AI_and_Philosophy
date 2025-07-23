@@ -27,6 +27,7 @@ export default function MathInput({
   const [isDragging, setIsDragging] = useState(false);
   const [isResizing, setIsResizing] = useState(false);
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  const [resizeDirection, setResizeDirection] = useState<string>('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   const handleInsert = (latex: string) => {
@@ -52,46 +53,72 @@ export default function MathInput({
     }, 0);
   };
 
-  const handleMouseDown = (e: React.MouseEvent) => {
+  const handleDragStart = (e: React.MouseEvent) => {
+    e.preventDefault();
     setIsDragging(true);
     setDragStart({
       x: e.clientX - palettePosition.x,
       y: e.clientY - palettePosition.y
     });
-  };
-
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (isDragging) {
-      setPalettePosition({
-        x: e.clientX - dragStart.x,
-        y: e.clientY - dragStart.y
-      });
-    }
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-    setIsResizing(false);
-  };
-
-  const handleResize = (e: React.MouseEvent) => {
-    e.preventDefault();
-    setIsResizing(true);
     
-    const rect = e.currentTarget.getBoundingClientRect();
+    const handleMouseMove = (moveEvent: MouseEvent) => {
+      setPalettePosition({
+        x: moveEvent.clientX - dragStart.x,
+        y: moveEvent.clientY - dragStart.y
+      });
+    };
+
+    const handleMouseUp = () => {
+      setIsDragging(false);
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+    };
+
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseup', handleMouseUp);
+  };
+
+  const handleResize = (e: React.MouseEvent, direction: string) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsResizing(true);
+    setResizeDirection(direction);
+    
     const startX = e.clientX;
     const startY = e.clientY;
     const startWidth = paletteSize.width;
     const startHeight = paletteSize.height;
+    const startPosX = palettePosition.x;
+    const startPosY = palettePosition.y;
 
     const onMouseMove = (moveEvent: MouseEvent) => {
-      const newWidth = Math.max(300, startWidth + (moveEvent.clientX - startX));
-      const newHeight = Math.max(200, startHeight + (moveEvent.clientY - startY));
+      const deltaX = moveEvent.clientX - startX;
+      const deltaY = moveEvent.clientY - startY;
+      
+      let newWidth = startWidth;
+      let newHeight = startHeight;
+      let newX = startPosX;
+      let newY = startPosY;
+
+      // Handle different resize directions
+      if (direction.includes('e')) newWidth = Math.max(300, startWidth + deltaX);
+      if (direction.includes('w')) {
+        newWidth = Math.max(300, startWidth - deltaX);
+        newX = startPosX + (startWidth - newWidth);
+      }
+      if (direction.includes('s')) newHeight = Math.max(200, startHeight + deltaY);
+      if (direction.includes('n')) {
+        newHeight = Math.max(200, startHeight - deltaY);
+        newY = startPosY + (startHeight - newHeight);
+      }
+
       setPaletteSize({ width: newWidth, height: newHeight });
+      setPalettePosition({ x: newX, y: newY });
     };
 
     const onMouseUp = () => {
       setIsResizing(false);
+      setResizeDirection('');
       document.removeEventListener('mousemove', onMouseMove);
       document.removeEventListener('mouseup', onMouseUp);
     };
@@ -192,18 +219,20 @@ export default function MathInput({
             zIndex: 99999,
             cursor: isDragging ? 'grabbing' : 'grab'
           }}
-          onMouseDown={handleMouseDown}
-          onMouseMove={handleMouseMove}
-          onMouseUp={handleMouseUp}
+
         >
           {/* Header for dragging */}
-          <div className="bg-blue-500 text-white px-3 py-2 rounded-t-lg flex justify-between items-center cursor-grab">
-            <span className="text-sm font-medium">Math Symbols</span>
+          <div 
+            className="bg-blue-500 text-white px-3 py-2 rounded-t-lg flex justify-between items-center cursor-grab active:cursor-grabbing"
+            onMouseDown={handleDragStart}
+          >
+            <span className="text-sm font-medium">Math Symbols (drag to move)</span>
             <Button
               variant="ghost"
               size="sm"
               onClick={() => setShowPalette(false)}
               className="h-6 w-6 p-0 text-white hover:bg-blue-600"
+              onMouseDown={(e) => e.stopPropagation()}
             >
               ×
             </Button>
@@ -219,13 +248,41 @@ export default function MathInput({
             <MathPalette onInsert={handleInsert} onClose={() => setShowPalette(false)} />
           </div>
           
-          {/* Resize handle */}
+          {/* Resize handles for all corners and edges */}
+          {/* Corner handles */}
           <div 
-            className="absolute bottom-0 right-0 w-4 h-4 bg-blue-500 cursor-se-resize"
-            style={{ 
-              clipPath: 'polygon(100% 0%, 0% 100%, 100% 100%)'
-            }}
-            onMouseDown={handleResize}
+            className="absolute top-0 left-0 w-3 h-3 bg-blue-500 cursor-nw-resize opacity-75 hover:opacity-100"
+            onMouseDown={(e) => handleResize(e, 'nw')}
+          />
+          <div 
+            className="absolute top-0 right-0 w-3 h-3 bg-blue-500 cursor-ne-resize opacity-75 hover:opacity-100"
+            onMouseDown={(e) => handleResize(e, 'ne')}
+          />
+          <div 
+            className="absolute bottom-0 left-0 w-3 h-3 bg-blue-500 cursor-sw-resize opacity-75 hover:opacity-100"
+            onMouseDown={(e) => handleResize(e, 'sw')}
+          />
+          <div 
+            className="absolute bottom-0 right-0 w-3 h-3 bg-blue-500 cursor-se-resize opacity-75 hover:opacity-100"
+            onMouseDown={(e) => handleResize(e, 'se')}
+          />
+          
+          {/* Edge handles */}
+          <div 
+            className="absolute top-0 left-3 right-3 h-2 cursor-n-resize opacity-50 hover:opacity-75"
+            onMouseDown={(e) => handleResize(e, 'n')}
+          />
+          <div 
+            className="absolute bottom-0 left-3 right-3 h-2 cursor-s-resize opacity-50 hover:opacity-75"
+            onMouseDown={(e) => handleResize(e, 's')}
+          />
+          <div 
+            className="absolute left-0 top-3 bottom-3 w-2 cursor-w-resize opacity-50 hover:opacity-75"
+            onMouseDown={(e) => handleResize(e, 'w')}
+          />
+          <div 
+            className="absolute right-0 top-3 bottom-3 w-2 cursor-e-resize opacity-50 hover:opacity-75"
+            onMouseDown={(e) => handleResize(e, 'e')}
           />
         </div>
       )}
