@@ -728,3 +728,10 @@ Preferred communication style: Simple, everyday language.
   - Styled with attractive blue gradient background and clear bullet-point feature list
   - Encourages user engagement with actionable suggestions to start interaction
   - Message disappears once user begins chatting to maintain clean interface
+- July 23, 2025: CRITICAL AI CONTEXT FIX - Corrected book reference from old content to Russell's "Our Knowledge of the External World"
+  - FIXED AI system prompt in server/services/ai-models.ts to reference correct book title and author
+  - Updated AI context from "Human Freedom: Its Scope and Limits" by J.-M. Kuczynski to "Our Knowledge of the External World" by Bertrand Russell
+  - AI now correctly understands it's working with Russell's lectures on philosophical tendencies, logic, external world, physics & sense-data, continuity, infinity, and causation
+  - Updated AI guidance topics to cover Russell's scientific approach to philosophical problems and mathematical logic applications
+  - Restarted application to clear cached AI responses and ensure proper functionality
+  - VERIFIED: AI now correctly identifies and discusses Russell's book content instead of previous material
