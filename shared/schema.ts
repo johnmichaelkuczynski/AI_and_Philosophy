@@ -283,7 +283,7 @@ export const submitTestRequestSchema = z.object({
 export const podcastRequestSchema = z.object({
   sourceText: z.string(),
   model: z.enum(["deepseek", "openai", "anthropic", "perplexity"]),
-  customInstructions: z.string().optional(),
+  customInstructions: z.string().optional().nullable(),
 });
 
 

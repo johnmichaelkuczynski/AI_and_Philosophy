@@ -1213,7 +1213,7 @@ FEEDBACK: [explanation focusing on content accuracy]`;
       console.log("Podcast generation - User:", user ? `${user.username} (${user.credits} credits)` : 'Not authenticated');
       console.log("Custom instructions:", customInstructions || 'None (using default format)');
       console.log("Generating podcast script...");
-      const script = await generatePodcastScript(sourceText, model, customInstructions);
+      const script = await generatePodcastScript(sourceText, model, customInstructions || undefined);
       
       let audioBuffer: Buffer | null = null;
       let duration = 0;
