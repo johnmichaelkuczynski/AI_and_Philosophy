@@ -2,6 +2,9 @@ import { useState, useRef } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { Textarea } from "@/components/ui/textarea";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Label } from "@/components/ui/label";
 import { Loader2, Play, Pause, Download, Volume2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -30,6 +33,8 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
   const [currentPodcast, setCurrentPodcast] = useState<PodcastResponse | null>(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [viewMode, setViewMode] = useState<'preview' | 'generating' | 'results'>('preview');
+  const [podcastType, setPodcastType] = useState<'default' | 'custom'>('default');
+  const [customInstructions, setCustomInstructions] = useState('');
   const audioRef = useRef<HTMLAudioElement>(null);
   const { toast } = useToast();
 
@@ -40,6 +45,7 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
         body: JSON.stringify({
           sourceText,
           model: selectedModel,
+          customInstructions: podcastType === 'custom' ? customInstructions : null,
         }),
         headers: {
           "Content-Type": "application/json",
@@ -158,15 +164,39 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
         <div className="flex-1 overflow-auto">
           {viewMode === 'preview' && (
             <div className="space-y-4">
+              {/* Podcast Type Selection */}
               <div className="bg-blue-50 dark:bg-blue-950 p-4 rounded-lg">
-                <h3 className="font-semibold mb-2">Podcast Format:</h3>
-                <ul className="text-sm space-y-1 list-disc list-inside">
-                  <li>Brief summary of the text</li>
-                  <li>Discussion of strengths and weaknesses</li>
-                  <li>Reader benefits and potential challenges</li>
-                  <li>Five high-quality representative quotations</li>
-                </ul>
+                <h3 className="font-semibold mb-3">Podcast Type:</h3>
+                <RadioGroup value={podcastType} onValueChange={(value: 'default' | 'custom') => setPodcastType(value)}>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="default" id="default" />
+                    <Label htmlFor="default" className="text-sm">
+                      Default Format: Summary, strengths/weaknesses, quotations
+                    </Label>
+                  </div>
+                  <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="custom" id="custom" />
+                    <Label htmlFor="custom" className="text-sm">
+                      Custom Instructions: Your own podcast style
+                    </Label>
+                  </div>
+                </RadioGroup>
               </div>
+
+              {podcastType === 'custom' && (
+                <div className="bg-yellow-50 dark:bg-yellow-950 p-4 rounded-lg">
+                  <Label htmlFor="instructions" className="font-medium mb-2 block">
+                    Custom Instructions:
+                  </Label>
+                  <Textarea
+                    id="instructions"
+                    placeholder="e.g., 'Make it a festive dialogue between two hosts' or 'Create a debate-style discussion'"
+                    value={customInstructions}
+                    onChange={(e) => setCustomInstructions(e.target.value)}
+                    className="min-h-[80px]"
+                  />
+                </div>
+              )}
               
               <div className="bg-gray-50 dark:bg-gray-900 p-4 rounded-lg max-h-40 overflow-y-auto">
                 <h4 className="font-medium mb-2">Source Text Preview:</h4>
@@ -179,7 +209,7 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
                 onClick={handleGenerate} 
                 className="w-full" 
                 size="lg"
-                disabled={podcastMutation.isPending}
+                disabled={podcastMutation.isPending || (podcastType === 'custom' && !customInstructions.trim())}
               >
                 {podcastMutation.isPending ? (
                   <>

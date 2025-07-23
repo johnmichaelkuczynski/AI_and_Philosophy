@@ -1206,13 +1206,14 @@ FEEDBACK: [explanation focusing on content accuracy]`;
   // Podcast generation endpoint with authentication and Azure TTS
   app.post("/api/generate-podcast", async (req, res) => {
     try {
-      const { sourceText, model } = podcastRequestSchema.parse(req.body);
+      const { sourceText, model, customInstructions } = podcastRequestSchema.parse(req.body);
       const user = await getCurrentUser(req);
       
       console.log("Podcast generation - Session ID:", req.session?.userId);
       console.log("Podcast generation - User:", user ? `${user.username} (${user.credits} credits)` : 'Not authenticated');
+      console.log("Custom instructions:", customInstructions || 'None (using default format)');
       console.log("Generating podcast script...");
-      const script = await generatePodcastScript(sourceText, model);
+      const script = await generatePodcastScript(sourceText, model, customInstructions);
       
       let audioBuffer: Buffer | null = null;
       let duration = 0;
