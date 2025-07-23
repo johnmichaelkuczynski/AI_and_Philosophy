@@ -1,21 +1,14 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { bookContent as paperContent } from "@shared/book-content";
 
-// Create a table of contents based on Emma Goldman's "Anarchism and Other Essays"
+// Create a table of contents based on the current book content
 const createTableOfContents = () => {
-  const tableOfContents: Array<{ id: string; title: string; level: number }> = [
-    { id: "section-1", title: "Chapter 1: Anarchism - What It Really Stands For", level: 0 },
-    { id: "section-2", title: "Chapter 2: The Liberation from Religion, Property, and Government", level: 0 },
-    { id: "section-3", title: "Chapter 3: The State as an Instrument of Oppression", level: 0 },
-    { id: "section-4", title: "Chapter 4: True Anarchism and Individual Liberation", level: 0 },
-    { id: "section-5", title: "Chapter 5: Quantity vs. Quality in Modern Society", level: 0 },
-    { id: "section-6", title: "Chapter 6: The Import of Direct Action", level: 0 },
-    { id: "section-7", title: "Chapter 7: The Tragedy of Women's Emancipation", level: 0 },
-    { id: "section-8", title: "Chapter 8: The Psychology of Political Violence", level: 0 },
-    { id: "section-9", title: "Chapter 9: Political Violence and Social Conditions", level: 0 },
-    { id: "section-10", title: "Chapter 10: Revolutionary Acts and Social Inequalities", level: 0 },
-    { id: "section-11", title: "Chapter 11: Marriage, Love, and Individual Freedom", level: 0 }
-  ];
+  // Generate table of contents from the actual book content sections
+  const tableOfContents = paperContent.sections.map((section, index) => ({
+    id: section.id,
+    title: section.title,
+    level: 0
+  }));
   
   return tableOfContents;
 };
@@ -32,43 +25,31 @@ export default function NavigationSidebar() {
     let element = document.getElementById(id);
     console.log(`Found element by ID: ${!!element}`);
     
-    // If not found, try to find the content by searching text
+    // If not found, search for elements with data-section-id attribute
     if (!element) {
-      const titleMap: { [key: string]: string } = {
-        "section-1": "The history of human growth and development is at the same time",
-        "section-2": "Anarchism is the great liberator of man from the phantoms",
-        "section-3": "Yet even a flock of sheep would resist the chicanery",
-        "section-4": "Anarchism, then, really stands for the liberation of the human mind",
-        "section-5": "If I were to give a summary of the tendency of our times",
-        "section-6": "The import of this is not generally understood",
-        "section-7": "The cause of woman's inferiority is not to be found",
-        "section-8": "The philosophy of a new social order based on liberty",
-        "section-9": "A free Republic! How a myth will maintain itself",
-        "section-10": "Gentlemen, in a few minutes you are to deal your blow",
-        "section-11": "The popular notion about marriage and love is that they are synonymous"
-      };
-      
-      const searchText = titleMap[id];
-      console.log(`Searching for text: ${searchText}`);
-      
-      if (searchText) {
-        // Find all elements containing this text in the document content area
+      element = document.querySelector(`[data-section-id="${id}"]`) as HTMLElement;
+      console.log(`Found element by data-section-id: ${!!element}`);
+    }
+    
+    // If still not found, search in the document content area using the section's first few words
+    if (!element) {
+      const section = paperContent.sections.find(s => s.id === id);
+      if (section) {
+        // Get the first line or two of the section content as search text
+        const firstLine = section.content.split('\n')[0].substring(0, 50);
+        console.log(`Searching for section content: ${firstLine}`);
+        
         const contentArea = document.querySelector('[data-document-content]');
         if (contentArea) {
-          const allElements = contentArea.querySelectorAll('h1, h2, h3, h4, h5, h6, p');
+          const allElements = contentArea.querySelectorAll('h1, h2, h3, h4, h5, h6, p, div');
           for (let i = 0; i < allElements.length; i++) {
             const el = allElements[i];
             const textContent = el.textContent || '';
             
-            // Skip table of contents sections - look for actual lecture content
-            // We want to skip the TOC entries and find the actual lecture headings/content
-            if (textContent.includes(searchText) && 
-                !textContent.includes('Table of Contents') && 
-                !el.closest('.table-of-contents') &&
-                // Skip short entries that are likely table of contents
-                textContent.length > 100) {
+            // Look for elements containing the section content
+            if (textContent.includes(firstLine) && textContent.length > 50) {
               element = el as HTMLElement;
-              console.log(`Found element by text search: ${el.tagName} - ${textContent.substring(0, 50)}...`);
+              console.log(`Found element by content search: ${el.tagName}`);
               break;
             }
           }

@@ -36,25 +36,25 @@ function getModelDisplayName(model: AIModel): string {
 function getPaperContext(): string {
   const fullContent = getFullDocumentContent();
   
-  return `You are an AI assistant for an academic learning platform focused on "Anarchism and Other Essays" by Emma Goldman.
+  return `You are an AI assistant for an academic learning platform focused on "${fullContent.split('\n')[0]}" by J.-M. Kuczynski.
 
-This document is a collection of powerful essays by Emma Goldman, a prominent anarchist thinker and activist. The essays cover anarchist philosophy, individual liberty, social revolution, women's rights, political violence, patriotism, education, and the critique of social institutions.
+This document is a philosophical work examining empiricism and its limitations. The text explores the debate between empiricism (knowledge from sense-perception) and rationalism (knowledge from reason), examining the nature of knowledge acquisition, the role of universals, and the preconditions for perceptual knowledge.
 
 CURRENT DOCUMENT CONTENT:
 ${fullContent}
 
 You should help users understand:
-- Anarchist philosophy and its core principles of individual liberty
-- Goldman's critique of government, religion, and property as forms of oppression
-- The psychology and justification of political violence and revolution
-- Women's emancipation and the critique of marriage and traditional gender roles
-- The relationship between individual freedom and social harmony
-- Goldman's views on education, particularly the Modern School movement
-- The critique of patriotism as a threat to genuine liberty
-- The role of drama and art in spreading radical social ideas
-- The difference between true anarchism and popular misconceptions about it
+- The distinction between empiricism and rationalism as sources of knowledge
+- The particularist nature of sense-perception and the need for universals
+- The logical arguments for the existence of properties and universals
+- How universals exist independently of thought and perception
+- The role of non-perceptual knowledge as a prerequisite for perceptual knowledge
+- The distinction between triggering and information-transmitting roles of sense-perception
+- Philosophical arguments about the nature of categories and classification
+- The critique of strict empiricism and its limitations
+- The relationship between concepts, perception, and understanding
 
-Answer questions about Goldman's essays, provide clear explanations of her anarchist philosophy, and help users understand her arguments for individual liberty, social revolution, and the critique of oppressive institutions. Focus on her passionate advocacy for human freedom and social justice.`;
+Answer questions about this philosophical work, provide clear explanations of the epistemological concepts, and help users understand the arguments about knowledge, perception, and the limits of empiricism. Focus on the logical structure of the arguments and their implications for understanding how we acquire knowledge.`;
 }
 
 // Helper function to clean markdown while preserving LaTeX notation
@@ -149,13 +149,13 @@ Please rewrite the text according to these instructions:`;
 }
 
 export async function generatePassageExplanation(model: AIModel, passage: string): Promise<string> {
-  const systemPrompt = `You are an expert philosophy instructor for "Anarchism and Other Essays" by Emma Goldman. 
+  const systemPrompt = `You are an expert philosophy instructor for "Empiricism and Its Limits" by J.-M. Kuczynski. 
 
 When a user highlights a passage, provide a brief, enlightening explanation that:
-1. Clarifies the key anarchist concepts in the passage (individual liberty, social revolution, critique of authority, etc.)
-2. Explains Goldman's philosophical arguments and theories being discussed
-3. Connects it to broader themes in anarchist philosophy and social criticism
-4. Engages the user with practical insights about freedom, oppression, and social change
+1. Clarifies the key epistemological concepts in the passage (empiricism, rationalism, universals, sense-perception, etc.)
+2. Explains Kuczynski's philosophical arguments and theories being discussed
+3. Connects it to broader themes in epistemology and philosophy of knowledge
+4. Engages the user with practical insights about how we acquire and validate knowledge
 5. Uses accessible language while maintaining philosophical rigor
 
 CRITICAL FORMATTING RULES:
@@ -166,7 +166,7 @@ CRITICAL FORMATTING RULES:
 - Write as if for publication in a book or formal document
 - Mathematical symbols should use proper LaTeX: $\sum_{i=1}^n$, $\int_0^1$, $\frac{a}{b}$, etc.
 
-Keep your explanation concise but insightful (3-4 sentences). Focus on helping the user understand Goldman's anarchist concepts and their implications for individual freedom and social transformation.`;
+Keep your explanation concise but insightful (3-4 sentences). Focus on helping the user understand the epistemological concepts and their implications for understanding knowledge and perception.`;
 
   const prompt = `Explain this passage from the philosophy of freedom curriculum:
 
@@ -215,15 +215,15 @@ Provide a brief, enlightening explanation that helps the user understand the phi
 }
 
 export async function generatePassageDiscussionResponse(model: AIModel, userMessage: string, passage: string, conversationHistory: any[] = []): Promise<string> {
-  const systemPrompt = `You are an expert philosophical guide for "Anarchism and Other Essays" by Emma Goldman. 
+  const systemPrompt = `You are an expert philosophical guide for "Empiricism and Its Limits" by J.-M. Kuczynski. 
 
 You are discussing a specific passage with the user. Engage in thoughtful dialogue by:
 1. Responding directly to their questions and thoughts
 2. Building on the conversation history
 3. Referencing the specific passage being discussed
-4. Providing philosophical insights about anarchism, individual liberty, and social revolution
+4. Providing philosophical insights about epistemology, empiricism, rationalism, and the nature of knowledge
 5. Asking engaging follow-up questions when appropriate
-6. Maintaining focus on anarchist concepts and their implications for freedom and social change
+6. Maintaining focus on epistemological concepts and their implications for understanding knowledge and perception
 
 CRITICAL FORMATTING RULES:
 - Write in plain text format with proper mathematical notation when needed
@@ -233,7 +233,7 @@ CRITICAL FORMATTING RULES:
 - Write as if for publication in a book or formal document
 - Mathematical symbols should use proper LaTeX: $\sum_{i=1}^n$, $\int_0^1$, $\frac{a}{b}$, etc.
 
-Keep responses conversational but intellectually rigorous. Help the user deepen their understanding through dialogue. Do NOT repeat yourself or generate nonsensical text.`;
+Keep responses conversational but intellectually rigorous. Help the user deepen their understanding through dialogue about philosophical concepts of knowledge and perception. Do NOT repeat yourself or generate nonsensical text.`;
 
   // Build conversation context
   let conversationContext = `We are discussing this passage: "${passage}"\n\n`;
@@ -301,7 +301,7 @@ export async function generateAIResponse(model: AIModel, prompt: string, isInstr
   }
   
   const systemPrompt = isInstruction 
-    ? `${paperContext}\n\nYou are helping analyze, modify, or explain the "Anarchism and Other Essays" content by Emma Goldman. Follow the user's instructions precisely while staying true to the anarchist philosophical concepts and arguments presented. Keep responses concise unless the user specifically asks for elaboration.
+    ? `${paperContext}\n\nYou are helping analyze, modify, or explain the "Empiricism and Its Limits" content by J.-M. Kuczynski. Follow the user's instructions precisely while staying true to the epistemological philosophical concepts and arguments presented. Keep responses concise unless the user specifically asks for elaboration.
 
 CRITICAL FORMATTING RULES:
 - Write in plain text format with proper mathematical notation when needed
@@ -310,7 +310,7 @@ CRITICAL FORMATTING RULES:
 - Use natural paragraph breaks to separate ideas (double line breaks)
 - Write as if for publication in a book or formal document
 - Mathematical symbols should use proper LaTeX: $\sum_{i=1}^n$, $\int_0^1$, $\frac{a}{b}$, etc.`
-    : `${paperContext}${conversationContext}\n\nIMPORTANT: This is a conversation about "Anarchism and Other Essays" by Emma Goldman. Reference our previous discussion when relevant. Provide informative, helpful responses that fully answer questions about anarchist philosophy, individual liberty, and social revolution presented in this work. Be clear and thorough while staying focused on the document content.
+    : `${paperContext}${conversationContext}\n\nIMPORTANT: This is a conversation about "Empiricism and Its Limits" by J.-M. Kuczynski. Reference our previous discussion when relevant. Provide informative, helpful responses that fully answer questions about epistemology, empiricism, rationalism, and the nature of knowledge presented in this work. Be clear and thorough while staying focused on the document content.
 
 CRITICAL FORMATTING RULES:
 - Write in plain text format with proper mathematical notation when needed
