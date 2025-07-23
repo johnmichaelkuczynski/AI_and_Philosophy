@@ -240,41 +240,51 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
             <div className="space-y-6">
               {/* Audio Player */}
               {currentPodcast.audioData && !currentPodcast.isPreview && (
-                <div className="bg-gray-50 dark:bg-gray-900 p-6 rounded-lg">
+                <div className="bg-blue-50 dark:bg-blue-950 border-2 border-blue-200 dark:border-blue-800 p-6 rounded-lg">
                   <div className="flex items-center justify-between mb-4">
-                    <h3 className="text-lg font-semibold">Audio Player</h3>
-                    <span className="text-sm text-gray-500">
+                    <h3 className="text-xl font-bold text-blue-800 dark:text-blue-200 flex items-center gap-2">
+                      🎧 Your Podcast is Ready!
+                    </h3>
+                    <span className="text-sm text-blue-600 dark:text-blue-400 font-medium">
                       Duration: {formatDuration(currentPodcast.podcast?.duration || 0)}
                     </span>
                   </div>
                   
-                  <div className="flex items-center gap-4">
-                    <Button 
-                      onClick={handlePlayPause}
-                      variant="outline"
-                      size="sm"
-                    >
-                      {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
-                    </Button>
+                  <div className="bg-white dark:bg-gray-800 p-4 rounded-lg mb-4">
+                    <p className="text-sm text-gray-600 dark:text-gray-300 mb-3">
+                      Click the play button below or use the audio controls to listen in your browser, or download the MP3 file.
+                    </p>
                     
-                    <Button
-                      onClick={handleDownload}
-                      variant="outline"
-                      size="sm"
-                    >
-                      <Download className="h-4 w-4 mr-2" />
-                      Download MP3
-                    </Button>
+                    <div className="flex items-center gap-4 mb-4">
+                      <Button 
+                        onClick={handlePlayPause}
+                        className="bg-blue-600 hover:bg-blue-700 text-white"
+                        size="lg"
+                      >
+                        {isPlaying ? <Pause className="h-5 w-5 mr-2" /> : <Play className="h-5 w-5 mr-2" />}
+                        {isPlaying ? 'Pause' : 'Play in Browser'}
+                      </Button>
+                      
+                      <Button
+                        onClick={handleDownload}
+                        variant="outline"
+                        size="lg"
+                      >
+                        <Download className="h-5 w-5 mr-2" />
+                        Download MP3
+                      </Button>
+                    </div>
+                    
+                    <audio 
+                      ref={audioRef}
+                      onEnded={() => setIsPlaying(false)}
+                      onPlay={() => setIsPlaying(true)}
+                      onPause={() => setIsPlaying(false)}
+                      className="w-full"
+                      controls
+                      style={{ height: '54px' }}
+                    />
                   </div>
-                  
-                  <audio 
-                    ref={audioRef}
-                    onEnded={() => setIsPlaying(false)}
-                    onPlay={() => setIsPlaying(true)}
-                    onPause={() => setIsPlaying(false)}
-                    className="w-full mt-4"
-                    controls
-                  />
                 </div>
               )}
 

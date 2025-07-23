@@ -111,7 +111,7 @@ async function generateOpenAIPodcastResponse(prompt: string): Promise<string> {
   const response = await openai.chat.completions.create({
     model: "gpt-4o",
     messages: [
-      { role: "system", content: "You are an expert podcast script writer. Create engaging, conversational content suitable for audio narration." },
+      { role: "system", content: "You are an expert podcast script writer. Create engaging, conversational content suitable for audio narration. IMPORTANT: Write ONLY the spoken content with no stage directions, music cues, sound effects, or bracketed instructions. Start directly with natural speech suitable for text-to-speech conversion." },
       { role: "user", content: prompt }
     ],
     max_tokens: 2000, // Increased for full podcast scripts
@@ -124,7 +124,7 @@ async function generateOpenAIPodcastResponse(prompt: string): Promise<string> {
 async function generateAnthropicPodcastResponse(prompt: string): Promise<string> {
   const response = await anthropic.messages.create({
     model: "claude-sonnet-4-20250514",
-    system: "You are an expert podcast script writer. Create engaging, conversational content suitable for audio narration.",
+    system: "You are an expert podcast script writer. Create engaging, conversational content suitable for audio narration. IMPORTANT: Write ONLY the spoken content with no stage directions, music cues, sound effects, or bracketed instructions. Start directly with natural speech suitable for text-to-speech conversion.",
     messages: [{ role: "user", content: prompt }],
     max_tokens: 2000, // Increased for full podcast scripts
   });
@@ -143,7 +143,7 @@ async function generatePerplexityPodcastResponse(prompt: string): Promise<string
     body: JSON.stringify({
       model: "llama-3.1-sonar-small-128k-online",
       messages: [
-        { role: "system", content: "You are an expert podcast script writer. Create engaging, conversational content suitable for audio narration." },
+        { role: "system", content: "You are an expert podcast script writer. Create engaging, conversational content suitable for audio narration. IMPORTANT: Write ONLY the spoken content with no stage directions, music cues, sound effects, or bracketed instructions. Start directly with natural speech suitable for text-to-speech conversion." },
         { role: "user", content: prompt }
       ],
       max_tokens: 2000, // Increased for full podcast scripts
@@ -170,7 +170,7 @@ async function generateDeepSeekPodcastResponse(prompt: string): Promise<string> 
     body: JSON.stringify({
       model: "deepseek-chat",
       messages: [
-        { role: "system", content: "You are an expert podcast script writer. Create engaging, conversational content suitable for audio narration." },
+        { role: "system", content: "You are an expert podcast script writer. Create engaging, conversational content suitable for audio narration. IMPORTANT: Write ONLY the spoken content with no stage directions, music cues, sound effects, or bracketed instructions. Start directly with natural speech suitable for text-to-speech conversion." },
         { role: "user", content: prompt }
       ],
       max_tokens: 2000, // Increased for full podcast scripts
@@ -193,6 +193,15 @@ function cleanScriptForAudio(script: string): string {
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/\*([^*]+)\*/g, '$1')
     .replace(/#{1,6}\s*/g, '')
+    // Remove stage directions and formatting artifacts
+    .replace(/\[INTRO MUSIC FADES IN\]/gi, '')
+    .replace(/\[OUTRO MUSIC FADES IN\]/gi, '')
+    .replace(/\[.*?MUSIC.*?\]/gi, '')
+    .replace(/\[.*?SOUND.*?\]/gi, '')
+    .replace(/\[.*?FADE.*?\]/gi, '')
+    .replace(/\[.*?AUDIO.*?\]/gi, '')
+    .replace(/intro music fades i n post/gi, '')
+    .replace(/\[.*?\]/g, '')
     // Clean up quotes and formatting
     .replace(/"/g, '"')
     .replace(/'/g, "'")
