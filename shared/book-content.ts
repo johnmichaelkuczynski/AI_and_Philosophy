@@ -1,3 +1,13 @@
+interface BookContent {
+  title: string;
+  author: string;
+  sections: Array<{
+    id: string;
+    title: string;
+    content: string;
+  }>;
+}
+
 export const bookContent: BookContent = {
   title: "Anarchism and Other Essays",
   author: "Emma Goldman",
@@ -1712,3 +1722,9 @@ THE AWAKENING OF SPRING.`
     }
   ]
 };
+
+export function getFullDocumentContent(): string {
+  return bookContent.sections
+    .map(section => `${section.title}\n\n${section.content}`)
+    .join('\n\n');
+}
