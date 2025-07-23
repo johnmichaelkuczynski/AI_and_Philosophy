@@ -1,9 +1,9 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Calculator } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { renderMathString } from "@/lib/math-renderer";
+import { renderMathString, renderMathInElement } from "@/lib/math-renderer";
 import MathPalette from "./math-palette";
 
 interface MathInputProps {
@@ -29,6 +29,19 @@ export default function MathInput({
   const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
   const [resizeDirection, setResizeDirection] = useState<string>('');
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const previewRef = useRef<HTMLDivElement>(null);
+
+  // Re-render math when value changes
+  useEffect(() => {
+    if (previewRef.current) {
+      // Small delay to ensure DOM is updated
+      setTimeout(() => {
+        if (previewRef.current) {
+          renderMathInElement(previewRef.current);
+        }
+      }, 50);
+    }
+  }, [value]);
 
   const handleInsert = (latex: string) => {
     const textarea = textareaRef.current;
@@ -138,6 +151,7 @@ export default function MathInput({
       <div className="mt-2 p-3 bg-muted rounded border w-full">
         <div className="text-xs text-muted-foreground mb-2">Preview:</div>
         <div 
+          ref={previewRef}
           className="text-sm min-h-[1.5rem] leading-relaxed"
           style={{
             wordBreak: 'break-all',
@@ -152,13 +166,14 @@ export default function MathInput({
         >
           {parts.map((part, index) => {
             if (part.startsWith('$') && part.endsWith('$')) {
-              // This is a math expression
+              // This is a math expression - extract content without delimiters
+              const mathContent = part.slice(1, -1); // Remove $ delimiters
               return (
                 <span 
                   key={index}
                   className="inline-block bg-blue-50 dark:bg-blue-900/20 px-1 py-0.5 rounded mx-0.5 align-middle max-w-full"
                   style={{ overflow: 'hidden' }}
-                  dangerouslySetInnerHTML={{ __html: renderMathString(part) }}
+                  dangerouslySetInnerHTML={{ __html: renderMathString(mathContent, false) }}
                 />
               );
             } else {
