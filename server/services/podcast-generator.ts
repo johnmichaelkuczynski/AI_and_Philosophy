@@ -24,7 +24,7 @@ export async function generatePodcastScript(
   if (customInstructions) {
     prompt = `Create a podcast-style script based on the following text using these custom instructions: ${customInstructions}
 
-Write in a conversational, engaging podcast style suitable for audio narration. Use clear transitions between sections. Avoid complex formatting or symbols that don't read well aloud.
+Write in a conversational, engaging podcast style suitable for audio narration. Use clear transitions between sections. For mathematical expressions, use natural language descriptions that read well aloud (e.g., "x squared" instead of notation).
 
 Text to analyze:
 ${limitedText}`;
@@ -43,7 +43,7 @@ Explain what readers might gain from engaging with this text and what they may f
 PART 4: FIVE REPRESENTATIVE QUOTATIONS
 Select and present five high-quality, representative quotations from the text that capture its essence. Introduce each quote with context.
 
-Write in a conversational, engaging podcast style suitable for audio narration. Use clear transitions between sections. Avoid complex formatting or symbols that don't read well aloud.
+Write in a conversational, engaging podcast style suitable for audio narration. Use clear transitions between sections. For mathematical expressions, use natural language descriptions that read well aloud (e.g., "x squared" instead of notation).
 
 Text to analyze:
 ${limitedText}`;

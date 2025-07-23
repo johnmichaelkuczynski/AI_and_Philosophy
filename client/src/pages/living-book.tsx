@@ -394,6 +394,7 @@ export default function LivingBook() {
         sourceText={selectedTextForQuiz}
         chunkIndex={quizChunkIndex}
         selectedModel={selectedModel}
+        mathMode={mathMode}
       />
 
       {/* Study Guide Modal */}
@@ -403,6 +404,7 @@ export default function LivingBook() {
         sourceText={selectedTextForStudyGuide}
         chunkIndex={studyGuideChunkIndex}
         selectedModel={selectedModel}
+        mathMode={mathMode}
       />
 
       {/* Student Test Modal */}

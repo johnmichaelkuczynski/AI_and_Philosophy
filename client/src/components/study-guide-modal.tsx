@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
@@ -8,6 +8,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Loader2, Download, FileText, Printer } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
+import { renderMathString } from "@/lib/math-renderer";
 import type { AIModel } from "@shared/schema";
 
 interface StudyGuideModalProps {
@@ -16,6 +17,7 @@ interface StudyGuideModalProps {
   sourceText: string;
   chunkIndex?: number | null;
   selectedModel: AIModel;
+  mathMode?: boolean;
 }
 
 interface StudyGuideResult {
@@ -24,7 +26,7 @@ interface StudyGuideResult {
   timestamp: Date;
 }
 
-export default function StudyGuideModal({ isOpen, onClose, sourceText, chunkIndex, selectedModel }: StudyGuideModalProps) {
+export default function StudyGuideModal({ isOpen, onClose, sourceText, chunkIndex, selectedModel, mathMode = true }: StudyGuideModalProps) {
   const [instructions, setInstructions] = useState("Create a comprehensive study guide with key concepts, definitions, important arguments, main themes, and essential points to understand from the philosophical content. Include clear explanations and organize the material for effective learning.");
   const [currentStudyGuide, setCurrentStudyGuide] = useState<StudyGuideResult | null>(null);
   const [showFullText, setShowFullText] = useState(false);
@@ -161,7 +163,52 @@ export default function StudyGuideModal({ isOpen, onClose, sourceText, chunkInde
     }
   };
 
-  const textPreview = currentStudyGuide?.guideContent.substring(0, 300) + (currentStudyGuide?.guideContent.length > 300 ? "..." : "");
+  // Function to process math content based on mode
+  const processContentForMathMode = (content: string) => {
+    if (!mathMode) {
+      // Remove LaTeX notation when math mode is off
+      return content
+        .replace(/\$\$([^$]+)\$\$/g, '$1') // Remove display math delimiters
+        .replace(/\$([^$]+)\$/g, '$1') // Remove inline math delimiters
+        .replace(/\\sqrt\{([^}]+)\}/g, 'sqrt($1)') // Convert sqrt notation
+        .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)') // Convert fractions
+        .replace(/\\text\{([^}]+)\}/g, '$1') // Remove text commands
+        .replace(/\\mathbb\{([^}]+)\}/g, '$1') // Remove mathbb
+        .replace(/\\forall/g, 'for all') // Convert universal quantifier
+        .replace(/\\Rightarrow/g, 'implies') // Convert implication
+        .replace(/\\ldots/g, '...') // Convert ellipsis
+        .replace(/\\times/g, '×'); // Convert multiplication
+    }
+    return content;
+  };
+
+  // Function to render content with proper LaTeX support
+  const renderStudyGuideContent = (content: string): { __html: string } => {
+    if (!content) return { __html: '' };
+    
+    const processedContent = processContentForMathMode(content);
+    
+    if (mathMode) {
+      // Replace display math blocks
+      let mathProcessedContent = processedContent.replace(/\$\$([^$]+)\$\$/g, (match, latex) => {
+        if (!match || !latex) return match || '';
+        return renderMathString(latex, true);
+      });
+      // Replace inline math
+      mathProcessedContent = mathProcessedContent.replace(/\$([^$]+)\$/g, (match, latex) => {
+        if (!match || !latex) return match || '';
+        return renderMathString(latex, false);
+      });
+      
+      return { __html: mathProcessedContent.replace(/\n/g, '<br/>') };
+    }
+    
+    return { __html: processedContent.replace(/\n/g, '<br/>') };
+  };
+
+  const textPreview = currentStudyGuide?.guideContent ? 
+    currentStudyGuide.guideContent.substring(0, 300) + (currentStudyGuide.guideContent.length > 300 ? "..." : "") : 
+    "";
 
   return (
     <>
@@ -218,7 +265,14 @@ export default function StudyGuideModal({ isOpen, onClose, sourceText, chunkInde
                 <div>
                   <Label className="text-sm font-medium">Study Guide Content</Label>
                   <ScrollArea className="h-64 mt-2 border rounded-lg p-4 bg-muted/50">
-                    <div className="text-sm whitespace-pre-wrap">{textPreview}</div>
+                    {currentStudyGuide ? (
+                      <div 
+                        className="text-sm whitespace-pre-wrap"
+                        dangerouslySetInnerHTML={renderStudyGuideContent(textPreview)}
+                      />
+                    ) : (
+                      <div className="text-sm whitespace-pre-wrap">{textPreview}</div>
+                    )}
                   </ScrollArea>
                 </div>
                 
@@ -303,7 +357,12 @@ export default function StudyGuideModal({ isOpen, onClose, sourceText, chunkInde
                 <p className="text-sm text-muted-foreground">{instructions}</p>
               </div>
               <div className="prose prose-sm max-w-none">
-                <div className="whitespace-pre-wrap">{currentStudyGuide?.guideContent}</div>
+                {currentStudyGuide?.guideContent ? (
+                  <div 
+                    className="whitespace-pre-wrap"
+                    dangerouslySetInnerHTML={renderStudyGuideContent(currentStudyGuide.guideContent)}
+                  />
+                ) : null}
               </div>
             </div>
           </ScrollArea>

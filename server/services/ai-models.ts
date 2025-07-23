@@ -631,8 +631,10 @@ LONG ANSWER FORMAT:
 3. [LONG_ANSWER] Analyze the role of premises in logical argumentation and discuss how they contribute to the validity of an argument.
 
 FORMATTING REQUIREMENTS:
-- Write in plain text format ONLY
-- Do NOT use any markdown formatting, headers (####), bold (**), italics, or special characters
+- Write in plain text format with proper mathematical notation when needed
+- For mathematical expressions, use LaTeX notation: $x$ for inline math, $$x$$ for display math
+- Do NOT use markdown formatting like headers (####), bold (**), italics, or bullet points
+- Mathematical symbols should use proper LaTeX: $\sum_{i=1}^n$, $\int_0^1$, $\frac{a}{b}$, etc.
 - Each question must start with a number followed by a period (1. 2. 3. etc.)
 - For multiple choice: Each option starts with capital letter and closing parenthesis (A) B) C) D))
 - For short/long answer: Include [SHORT_ANSWER] or [LONG_ANSWER] tag after question number

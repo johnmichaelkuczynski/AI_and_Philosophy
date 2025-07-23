@@ -9,6 +9,7 @@ import { Loader2, Download, Eye, X } from "lucide-react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { renderMathString } from "@/lib/math-renderer";
 import type { AIModel } from "@shared/schema";
 
 interface QuizModalProps {
@@ -17,6 +18,7 @@ interface QuizModalProps {
   sourceText: string;
   chunkIndex?: number | null;
   selectedModel: AIModel;
+  mathMode?: boolean;
 }
 
 interface QuizResult {
@@ -26,7 +28,7 @@ interface QuizResult {
   timestamp: Date;
 }
 
-export default function QuizModal({ isOpen, onClose, sourceText, chunkIndex, selectedModel }: QuizModalProps) {
+export default function QuizModal({ isOpen, onClose, sourceText, chunkIndex, selectedModel, mathMode = true }: QuizModalProps) {
   const [instructions, setInstructions] = useState("Create a comprehensive test with multiple choice questions, short answer questions, and essay questions based on the philosophical concepts and definitions in the selected text.");
   const [includeAnswerKey, setIncludeAnswerKey] = useState(false);
   const [currentQuiz, setCurrentQuiz] = useState<QuizResult | null>(null);
@@ -161,6 +163,48 @@ export default function QuizModal({ isOpen, onClose, sourceText, chunkIndex, sel
     setShowFullText(false);
   };
 
+  // Function to process math content based on mode
+  const processContentForMathMode = (content: string) => {
+    if (!mathMode) {
+      return content
+        .replace(/\$\$([^$]+)\$\$/g, '$1')
+        .replace(/\$([^$]+)\$/g, '$1')
+        .replace(/\\sqrt\{([^}]+)\}/g, 'sqrt($1)')
+        .replace(/\\frac\{([^}]+)\}\{([^}]+)\}/g, '($1)/($2)')
+        .replace(/\\text\{([^}]+)\}/g, '$1')
+        .replace(/\\mathbb\{([^}]+)\}/g, '$1')
+        .replace(/\\forall/g, 'for all')
+        .replace(/\\Rightarrow/g, 'implies')
+        .replace(/\\ldots/g, '...')
+        .replace(/\\times/g, '×');
+    }
+    return content;
+  };
+
+  // Function to render content with proper LaTeX support
+  const renderQuizContent = (content: string): { __html: string } => {
+    if (!content) return { __html: '' };
+    
+    const processedContent = processContentForMathMode(content);
+    
+    if (mathMode) {
+      let mathProcessedContent = processedContent.replace(/\$\$([^$]+)\$\$/g, (match, latex) => {
+        if (!match || !latex) return match || '';
+        return renderMathString(latex, true);
+      });
+      mathProcessedContent = mathProcessedContent.replace(/\$([^$]+)\$/g, (match, latex) => {
+        if (!match || !latex) return match || '';
+        return renderMathString(latex, false);
+      });
+      
+      return { __html: mathProcessedContent.replace(/\n/g, '<br/>') };
+    }
+    
+    return { __html: processedContent.replace(/\n/g, '<br/>') };
+  };
+
+  const textPreview = currentQuiz?.testContent ? currentQuiz.testContent.substring(0, 300) + "..." : "";
+
   return (
     <>
       <Dialog open={isOpen} onOpenChange={onClose}>
@@ -280,18 +324,24 @@ export default function QuizModal({ isOpen, onClose, sourceText, chunkIndex, sel
                       <div>{new Date(currentQuiz.timestamp).toLocaleString()}</div>
                     </div>
                     
-                    <div className="whitespace-pre-wrap text-sm leading-relaxed">
-                      {currentQuiz.testContent.substring(0, 1000)}
-                      {currentQuiz.testContent.length > 1000 && "..."}
-                    </div>
+                    <div 
+                      className="whitespace-pre-wrap text-sm leading-relaxed"
+                      dangerouslySetInnerHTML={renderQuizContent(
+                        currentQuiz.testContent.substring(0, 1000) + 
+                        (currentQuiz.testContent.length > 1000 ? "..." : "")
+                      )}
+                    />
                     
                     {currentQuiz.answerKey && (
                       <div className="border-t pt-4">
                         <div className="font-medium mb-2">Answer Key Preview:</div>
-                        <div className="whitespace-pre-wrap text-sm leading-relaxed text-gray-600">
-                          {currentQuiz.answerKey.substring(0, 500)}
-                          {currentQuiz.answerKey.length > 500 && "..."}
-                        </div>
+                        <div 
+                          className="whitespace-pre-wrap text-sm leading-relaxed text-gray-600"
+                          dangerouslySetInnerHTML={renderQuizContent(
+                            currentQuiz.answerKey.substring(0, 500) + 
+                            (currentQuiz.answerKey.length > 500 ? "..." : "")
+                          )}
+                        />
                       </div>
                     )}
                   </div>
@@ -332,16 +382,18 @@ export default function QuizModal({ isOpen, onClose, sourceText, chunkIndex, sel
                   </div>
                 </div>
                 
-                <div className="whitespace-pre-wrap leading-relaxed">
-                  {currentQuiz.testContent}
-                </div>
+                <div 
+                  className="whitespace-pre-wrap leading-relaxed"
+                  dangerouslySetInnerHTML={renderQuizContent(currentQuiz.testContent)}
+                />
                 
                 {currentQuiz.answerKey && (
                   <div className="mt-8 pt-8 border-t">
                     <h2 className="text-xl font-bold mb-4">Answer Key</h2>
-                    <div className="whitespace-pre-wrap leading-relaxed">
-                      {currentQuiz.answerKey}
-                    </div>
+                    <div 
+                      className="whitespace-pre-wrap leading-relaxed"
+                      dangerouslySetInnerHTML={renderQuizContent(currentQuiz.answerKey)}
+                    />
                   </div>
                 )}
               </div>
