@@ -216,6 +216,9 @@ export default function RewriteModal({
         <html>
           <head>
             <title>${filename}</title>
+            <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+            <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+            <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
             <style>
               body {
                 font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -227,6 +230,8 @@ export default function RewriteModal({
               }
               h1, h2, h3 { color: #2563eb; margin-top: 1.5em; }
               p { margin-bottom: 1em; }
+              .katex { font-size: 1.1em; }
+              .katex-display { margin: 1em 0; }
               @media print {
                 body { margin: 0; padding: 0.5in; }
               }
@@ -234,20 +239,27 @@ export default function RewriteModal({
           </head>
           <body>
             <h1>${filename}</h1>
-            <div style="white-space: pre-wrap;">${content}</div>
+            <div style="white-space: pre-wrap;">${content.replace(/\n/g, '<br/>')}</div>
+            <script>
+              document.addEventListener("DOMContentLoaded", function() {
+                renderMathInElement(document.body, {
+                  delimiters: [
+                    {left: "$$", right: "$$", display: true},
+                    {left: "$", right: "$", display: false}
+                  ]
+                });
+                setTimeout(() => {
+                  window.focus();
+                  window.print();
+                  setTimeout(() => window.close(), 1000);
+                }, 500);
+              });
+            </script>
           </body>
         </html>
       `);
       
       printWindow.document.close();
-      
-      // Wait for content to load, then trigger print dialog
-      setTimeout(() => {
-        printWindow.focus();
-        printWindow.print();
-        // Close the window after a brief delay
-        setTimeout(() => printWindow.close(), 1000);
-      }, 500);
       
     } catch (error) {
       console.error("PDF generation error:", error);

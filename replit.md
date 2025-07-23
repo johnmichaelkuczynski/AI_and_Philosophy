@@ -767,3 +767,14 @@ Preferred communication style: Simple, everyday language.
   - Navigation links now properly target correct sections using section IDs (section-1 through section-11)
   - Updated navigation text mapping to match actual opening sentences of each chapter
   - ALL API KEYS ACTIVATED: OpenAI, Anthropic, Perplexity, and DeepSeek models fully operational for anarchist philosophy discussions
+- July 23, 2025: COMPREHENSIVE LATEX/KATEX PDF EXPORT FIX - Mathematical notation now preserved in ALL PDF downloads
+  - FIXED critical PDF export issue where LaTeX mathematical expressions were lost during PDF generation
+  - Updated study-guide-modal.tsx PDF export to include KaTeX CDN links and auto-rendering with proper delimiters
+  - Updated quiz-modal.tsx PDF export to include KaTeX support for both test content and answer keys
+  - Updated rewrite-modal.tsx PDF export to include KaTeX rendering for mathematical expressions
+  - Enhanced all PDF export functions with proper math content processing based on mathMode setting
+  - Added automatic KaTeX rendering on document load with 500ms delay for proper initialization
+  - Mathematical notation now renders correctly in PDF downloads from ALL AI-powered functions
+  - PDF exports maintain LaTeX formatting for fractions, square roots, symbols, and complex mathematical expressions
+  - Verified existing KaTeX support in chat-interface.tsx, passage-discussion-modal.tsx, and export-utils.ts
+  - Complete mathematical notation preservation achieved across entire platform for Emma Goldman content

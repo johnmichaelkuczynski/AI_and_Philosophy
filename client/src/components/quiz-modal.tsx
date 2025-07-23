@@ -117,16 +117,25 @@ export default function QuizModal({ isOpen, onClose, sourceText, chunkIndex, sel
   const handlePrintPdf = () => {
     if (!currentQuiz || !currentQuiz.testContent) return;
     
+    // Process content based on math mode
+    const processedTestContent = processContentForMathMode(currentQuiz.testContent);
+    const processedAnswerKey = currentQuiz.answerKey ? processContentForMathMode(currentQuiz.answerKey) : '';
+    
     let content = `
       <html>
         <head>
           <title>Test - ${new Date(currentQuiz.timestamp).toLocaleDateString()}</title>
+          <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+          <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+          <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
           <style>
             body { font-family: Georgia, serif; line-height: 1.6; max-width: 800px; margin: 0 auto; padding: 40px; }
             h1 { color: #333; border-bottom: 2px solid #333; padding-bottom: 10px; }
             .meta { background: #f5f5f5; padding: 15px; margin: 20px 0; border-left: 4px solid #333; }
             .section { margin: 30px 0; }
             .content { white-space: pre-wrap; }
+            .katex { font-size: 1.1em; }
+            .katex-display { margin: 1em 0; }
           </style>
         </head>
         <body>
@@ -136,14 +145,25 @@ export default function QuizModal({ isOpen, onClose, sourceText, chunkIndex, sel
             <strong>Instructions:</strong> ${instructions}
           </div>
           <div class="section">
-            <div class="content">${currentQuiz.testContent}</div>
+            <div class="content">${processedTestContent.replace(/\n/g, '<br/>')}</div>
           </div>
           ${currentQuiz.answerKey ? `
           <div class="section">
             <h2>Answer Key</h2>
-            <div class="content">${currentQuiz.answerKey}</div>
+            <div class="content">${processedAnswerKey.replace(/\n/g, '<br/>')}</div>
           </div>
           ` : ''}
+          <script>
+            document.addEventListener("DOMContentLoaded", function() {
+              renderMathInElement(document.body, {
+                delimiters: [
+                  {left: "$$", right: "$$", display: true},
+                  {left: "$", right: "$", display: false}
+                ]
+              });
+              setTimeout(() => window.print(), 500);
+            });
+          </script>
         </body>
       </html>
     `;
@@ -152,7 +172,6 @@ export default function QuizModal({ isOpen, onClose, sourceText, chunkIndex, sel
     if (printWindow) {
       printWindow.document.write(content);
       printWindow.document.close();
-      printWindow.print();
     }
   };
 
