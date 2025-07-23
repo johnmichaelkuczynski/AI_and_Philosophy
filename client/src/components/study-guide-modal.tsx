@@ -9,6 +9,7 @@ import { Loader2, Download, FileText, Printer } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
 import { renderMathString } from "@/lib/math-renderer";
+import MathInput from "@/components/ui/math-input";
 import type { AIModel } from "@shared/schema";
 
 interface StudyGuideModalProps {
@@ -246,13 +247,12 @@ export default function StudyGuideModal({ isOpen, onClose, sourceText, chunkInde
               <>
                 <div>
                   <Label htmlFor="instructions">Study Guide Instructions</Label>
-                  <Textarea
-                    id="instructions"
+                  <MathInput
                     value={instructions}
-                    onChange={(e) => setInstructions(e.target.value)}
-                    onKeyDown={handleEnterKeyPress}
-                    placeholder="Specify how you want the study guide structured and what it should include..."
+                    onChange={setInstructions}
+                    placeholder="Specify how you want the study guide structured and what it should include... Click the calculator icon for math notation"
                     className="min-h-[120px] mt-2"
+                    showPreview={mathMode}
                   />
                 </div>
                 

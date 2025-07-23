@@ -8,6 +8,7 @@ import { MessageCircle, Send, Bot, User, Download, Mail, Copy, Printer, Lock, Tr
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import MathInput from "@/components/ui/math-input";
 
 import { copyToClipboard, downloadPDF, emailContent } from "@/lib/export-utils";
 import { renderMathInElement, renderMathString } from "@/lib/math-renderer";
@@ -404,17 +405,12 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
           )}
           
           <form onSubmit={handleSubmit} className="space-y-3">
-            <Textarea
+            <MathInput
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder={selectedText ? "Ask about the selected text..." : "Ask a question about the document..."}
-              className="min-h-[80px] resize-none text-sm"
-              onKeyDown={(e) => {
-                if (e.key === 'Enter' && !e.shiftKey) {
-                  e.preventDefault();
-                  handleSubmit(e);
-                }
-              }}
+              onChange={setMessage}
+              placeholder={selectedText ? "Ask about the selected text... Click the calculator icon for math notation" : "Ask a question about the document... Click the calculator icon for math notation"}
+              className="min-h-[80px]"
+              showPreview={mathMode}
             />
             <div className="flex justify-end">
               <Button 

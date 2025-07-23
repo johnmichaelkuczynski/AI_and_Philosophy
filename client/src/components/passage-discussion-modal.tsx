@@ -8,6 +8,7 @@ import { useMutation } from "@tanstack/react-query";
 import { renderMathInElement } from "@/lib/math-renderer";
 import { useToast } from "@/hooks/use-toast";
 import { downloadPDF, emailContent, copyToClipboard } from "@/lib/export-utils";
+import MathInput from "@/components/ui/math-input";
 import type { AIModel } from "@shared/schema";
 
 interface PassageDiscussionModalProps {
@@ -343,13 +344,12 @@ export default function PassageDiscussionModal({
 
           {/* Input Area */}
           <div className="mt-4 space-y-3 flex-shrink-0">
-            <Textarea
+            <MathInput
               value={userInput}
-              onChange={(e) => setUserInput(e.target.value)}
-              onKeyDown={handleKeyPress}
-              placeholder="Ask a question about this passage... (Enter to send, Shift+Enter for new line)"
-              className="min-h-[80px] resize-none"
-              disabled={discussionMutation.isPending || isInitializing}
+              onChange={setUserInput}
+              placeholder="Ask a question about this passage... Click the calculator icon for math notation"
+              className="min-h-[80px]"
+              showPreview={mathMode}
             />
             
             <div className="flex justify-between items-center">

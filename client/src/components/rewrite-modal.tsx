@@ -13,6 +13,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { renderMathInElement } from "@/lib/math-renderer";
+import MathInput from "@/components/ui/math-input";
 
 interface RewriteModalProps {
   isOpen: boolean;
@@ -299,17 +300,12 @@ export default function RewriteModal({
               {/* Instructions */}
               <div>
                 <label className="text-sm font-medium">Rewriting Instructions</label>
-                <Textarea
+                <MathInput
                   value={instructions}
-                  onChange={(e) => setInstructions(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault();
-                      handleRewrite();
-                    }
-                  }}
-                  placeholder="Describe how you want the text to be rewritten (e.g., 'Make it more formal', 'Simplify the language', 'Add more examples'). Press Enter to start rewrite, Shift+Enter for new line."
+                  onChange={setInstructions}
+                  placeholder="Describe how you want the text to be rewritten (e.g., 'Make it more formal', 'Simplify the language', 'Add more examples'). Click the calculator icon for math notation."
                   className="mt-1 min-h-[80px]"
+                  showPreview={true}
                 />
               </div>
 

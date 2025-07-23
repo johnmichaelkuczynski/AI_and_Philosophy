@@ -10,6 +10,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { renderMathString } from "@/lib/math-renderer";
+import MathInput from "@/components/ui/math-input";
 import type { AIModel } from "@shared/schema";
 
 interface QuizModalProps {
@@ -254,12 +255,12 @@ export default function QuizModal({ isOpen, onClose, sourceText, chunkIndex, sel
 
               <div className="space-y-2">
                 <Label htmlFor="instructions">Test Instructions</Label>
-                <Textarea
-                  id="instructions"
+                <MathInput
                   value={instructions}
-                  onChange={(e) => setInstructions(e.target.value)}
-                  placeholder="Describe what kind of test you want to create..."
-                  className="min-h-[120px] resize-none"
+                  onChange={setInstructions}
+                  placeholder="Describe what kind of test you want to create... Click the calculator icon for math notation"
+                  className="min-h-[120px]"
+                  showPreview={mathMode}
                 />
               </div>
 
