@@ -52,7 +52,7 @@ export default function DocumentContent({
     // Don't clear selection - let user choose other actions if needed
   };
 
-  const handleSendToChat = (text: string) => {
+  const handleSummarize = (text: string) => {
     // Check if text is large and needs chunking
     const wordCount = text.split(/\s+/).length;
     
@@ -364,7 +364,7 @@ export default function DocumentContent({
         <SelectionToolbar
           selectedText={selection.text}
           onAskQuestion={handleAskQuestion}
-          onSendToChat={handleSendToChat}
+          onSummarize={handleSummarize}
           onRewrite={handleRewrite}
           onCreateStudyGuide={handleCreateStudyGuide}
           onTestMe={handleTestMe}

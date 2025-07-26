@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { MessageCircle, Highlighter, X, MessageSquare, Edit3, FileText, BookOpen, GraduationCap } from "lucide-react";
+import { MessageCircle, Highlighter, X, FileX, Edit3, FileText, BookOpen, GraduationCap } from "lucide-react";
 import { useState } from "react";
 
 interface SelectionToolbarProps {
   selectedText: string;
   onAskQuestion: (text: string) => void;
-  onSendToChat: (text: string) => void;
+  onSummarize: (text: string) => void;
   onRewrite: (text: string) => void;
   onCreateStudyGuide: (text: string) => void;
   onTestMe: (text: string) => void;
@@ -18,7 +18,7 @@ interface SelectionToolbarProps {
 export default function SelectionToolbar({ 
   selectedText, 
   onAskQuestion, 
-  onSendToChat,
+  onSummarize,
   onRewrite,
   onCreateStudyGuide,
   onTestMe,
@@ -36,8 +36,8 @@ export default function SelectionToolbar({
     // Keep toolbar visible so user can try other actions
   };
 
-  const handleSendToChat = () => {
-    onSendToChat(selectedText);
+  const handleSummarize = () => {
+    onSummarize(selectedText);
     // Keep toolbar visible so user can try other actions
   };
 
@@ -113,11 +113,11 @@ export default function SelectionToolbar({
       <Button
         size="sm"
         variant="outline"
-        onClick={handleSendToChat}
+        onClick={handleSummarize}
         className="flex items-center space-x-1 text-green-600 border-green-200 hover:bg-green-50"
       >
-        <MessageSquare className="w-3 h-3" />
-        <span className="text-xs">Chat</span>
+        <FileX className="w-3 h-3" />
+        <span className="text-xs">Summarize</span>
       </Button>
 
       <Button

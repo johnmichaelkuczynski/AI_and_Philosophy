@@ -70,6 +70,13 @@ export default function LivingBook() {
     setSelectedTextForChat(text);
   };
 
+  // New function specifically for summarize functionality
+  const handleSummarizeText = (text: string) => {
+    // Set the text and add a summary instruction prefix
+    const summaryPrompt = `Please provide a concise Cliff's Notes-style summary of the following text:\n\n${text}`;
+    setSelectedTextForChat(summaryPrompt);
+  };
+
   const handleSelectedTextUsed = () => {
     setSelectedTextForChat("");
   };
@@ -359,7 +366,7 @@ export default function LivingBook() {
           {/* Document Content */}
           <DocumentContent 
             mathMode={mathMode}
-            onTextSelectedForChat={handleTextSelectedForChat}
+            onTextSelectedForChat={handleSummarizeText}
             onRewriteFromSelection={handleRewriteFromSelection}
             onPassageDiscussion={handlePassageDiscussion}
             onCreateStudyGuide={handleCreateStudyGuideFromSelection}
