@@ -1,0 +1,1 @@
+- [Linked secrets don't propagate](linked-secrets-dont-propagate.md) — forked/linked Replit secrets are absent from process.env; re-request directly and restart.
