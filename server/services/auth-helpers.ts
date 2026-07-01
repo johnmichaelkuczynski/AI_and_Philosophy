@@ -6,9 +6,8 @@ export function isAdmin(user: User | null): boolean {
 }
 
 export function canAccessFeature(user: User | null, creditCost: number): boolean {
-  if (!user) return false;
-  if (isAdmin(user)) return true;
-  return user.credits >= creditCost;
+  // All features are free and open to everyone.
+  return true;
 }
 
 export function getPreviewText(text: string, wordLimit: number = 200): string {

@@ -6,7 +6,6 @@ import { useToast } from "@/hooks/use-toast";
 interface User {
   id: number;
   username: string;
-  credits: number;
 }
 
 interface AuthContextType {
@@ -66,9 +65,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         queryClient.invalidateQueries({ queryKey: ["/api/me"] });
         // Only show toast for manual logins, not auto-login
         if (data.user.username !== "jmkuczynski") {
-          toast({ title: "Welcome back!", description: `Logged in successfully. Credits: ${data.user.credits}` });
+          toast({ title: "Welcome back!", description: "Logged in successfully." });
         } else {
-          console.log("Auto-logged in as jmkuczynski with unlimited credits");
+          console.log("Auto-logged in as jmkuczynski");
         }
       }
     },
@@ -86,7 +85,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (data.success) {
         setUser(data.user);
         queryClient.invalidateQueries({ queryKey: ["/api/me"] });
-        toast({ title: "Welcome!", description: "Account created successfully. Start with 0 credits - purchase credits to access all features." });
+        toast({ title: "Welcome!", description: "Account created successfully." });
       }
     },
   });

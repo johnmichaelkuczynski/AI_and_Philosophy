@@ -103,8 +103,8 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
       
       if (data.isPreview) {
         toast({
-          title: "Preview Generated",
-          description: "Register and purchase credits to access the full podcast with audio.",
+          title: "Podcast Generated",
+          description: "Your podcast script is ready.",
           variant: "default",
         });
       } else {
@@ -386,18 +386,6 @@ export function PodcastModal({ isOpen, onClose, sourceText, selectedModel }: Pod
                       style={{ height: '54px' }}
                     />
                   </div>
-                </div>
-              )}
-
-              {/* Preview Notice */}
-              {currentPodcast.isPreview && (
-                <div className="bg-yellow-50 dark:bg-yellow-950 border border-yellow-200 dark:border-yellow-800 p-4 rounded-lg">
-                  <h4 className="font-semibold text-yellow-800 dark:text-yellow-200 mb-2">
-                    Preview Mode - Limited Access
-                  </h4>
-                  <p className="text-sm text-yellow-700 dark:text-yellow-300">
-                    You're seeing a preview of the podcast script. Register and purchase credits to access the full script and downloadable audio.
-                  </p>
                 </div>
               )}
 

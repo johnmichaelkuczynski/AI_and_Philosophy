@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { BookOpen, Edit3, FileText, User, LogOut, CreditCard } from "lucide-react";
+import { BookOpen, Edit3, FileText, User, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import NavigationSidebar from "@/components/navigation-sidebar";
 import DocumentContent from "@/components/document-content";
@@ -15,7 +15,6 @@ import StudentTestModal from "@/components/student-test-modal";
 
 import ChunkingModal from "@/components/chunking-modal";
 import AuthModal from "@/components/auth-modal";
-import PaymentModal from "@/components/payment-modal";
 import { PodcastModal } from "@/components/podcast-modal";
 
 
@@ -56,7 +55,6 @@ export default function LivingBook() {
   const [pendingChunkText, setPendingChunkText] = useState<string>("");
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalTab, setAuthModalTab] = useState<"login" | "register">("login");
-  const [paymentModalOpen, setPaymentModalOpen] = useState(false);
 
 
 
@@ -293,24 +291,7 @@ export default function LivingBook() {
                 <div className="flex items-center space-x-1 sm:space-x-2 border-l pl-1 sm:pl-2 ml-1 sm:ml-2">
                   <div className="text-xs sm:text-sm hidden md:block">
                     <span className="font-medium">{user.username}</span>
-                    <div className="text-xs text-muted-foreground">
-                      {(user.credits || 0).toLocaleString()} credits
-                    </div>
                   </div>
-                  <div className="text-xs block md:hidden">
-                    <span className="font-medium">{(user.credits || 0).toLocaleString()}</span>
-                  </div>
-
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setPaymentModalOpen(true)}
-                    className="flex items-center space-x-1"
-                  >
-                    <CreditCard className="h-4 w-4" />
-                    <span className="hidden sm:inline">Buy Credits</span>
-                    <span className="sm:hidden">Buy</span>
-                  </Button>
 
                   <Button
                     variant="ghost"
@@ -458,12 +439,6 @@ export default function LivingBook() {
         isOpen={authModalOpen}
         onClose={() => setAuthModalOpen(false)}
         defaultTab={authModalTab}
-      />
-
-      {/* Payment Modal */}
-      <PaymentModal
-        isOpen={paymentModalOpen}
-        onClose={() => setPaymentModalOpen(false)}
       />
 
     </div>
