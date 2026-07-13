@@ -221,7 +221,7 @@ export default function LivingBook() {
       {/* Header */}
       <header className="bg-card shadow-sm border-b border-border sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-2 sm:px-4 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex flex-wrap items-center justify-between min-h-16 py-2 gap-y-2">
             <div className="flex items-center space-x-1 sm:space-x-3">
               <BookOpen className="text-primary text-base sm:text-lg" />
               <div className="flex flex-col">
@@ -245,7 +245,7 @@ export default function LivingBook() {
                 </div>
               </div>
             </div>
-            <div className="flex items-center space-x-1 sm:space-x-2 md:space-x-4 overflow-x-auto">
+            <div className="flex flex-wrap items-center gap-1 sm:gap-2 md:gap-3">
               <MathToggle 
                 mathMode={mathMode} 
                 onToggle={setMathMode} 
