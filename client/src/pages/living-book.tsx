@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { BookOpen, Edit3, FileText, User, LogOut } from "lucide-react";
+import { BookOpen, Edit3, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import NavigationSidebar from "@/components/navigation-sidebar";
 import DocumentContent from "@/components/document-content";
@@ -14,13 +14,11 @@ import StudyGuideModal from "@/components/study-guide-modal";
 import StudentTestModal from "@/components/student-test-modal";
 
 import ChunkingModal from "@/components/chunking-modal";
-import AuthModal from "@/components/auth-modal";
 import { PodcastModal } from "@/components/podcast-modal";
 
 
 import { initializeMathRenderer } from "@/lib/math-renderer";
 import { bookContent } from "@shared/book-content";
-import { useAuth } from "@/hooks/use-auth";
 import type { AIModel } from "@shared/schema";
 
 // Helper function to get full document content from bookContent
@@ -29,7 +27,6 @@ function getFullDocumentContent(): string {
 }
 
 export default function LivingBook() {
-  const { user, logout, isAuthenticated } = useAuth();
   const [selectedModel, setSelectedModel] = useState<AIModel>("openai");
   const [mathMode, setMathMode] = useState<boolean>(true);
 
@@ -53,8 +50,6 @@ export default function LivingBook() {
 
   const [chunkingModalOpen, setChunkingModalOpen] = useState(false);
   const [pendingChunkText, setPendingChunkText] = useState<string>("");
-  const [authModalOpen, setAuthModalOpen] = useState(false);
-  const [authModalTab, setAuthModalTab] = useState<"login" | "register">("login");
 
 
 
@@ -199,10 +194,6 @@ export default function LivingBook() {
     setPendingChunkText("");
   };
 
-  const openAuthModal = (tab: "login" | "register") => {
-    setAuthModalTab(tab);
-    setAuthModalOpen(true);
-  };
 
 
 
@@ -295,43 +286,6 @@ export default function LivingBook() {
                 onModelChange={setSelectedModel} 
               />
 
-              {/* Authentication section - MOBILE RESPONSIVE */}
-              {isAuthenticated && user ? (
-                <div className="flex items-center space-x-1 sm:space-x-2 border-l pl-1 sm:pl-2 ml-1 sm:ml-2">
-                  <div className="text-xs sm:text-sm hidden md:block">
-                    <span className="font-medium">{user.username}</span>
-                  </div>
-
-                  <Button
-                    variant="ghost"
-                    size="sm"
-                    onClick={logout}
-                    className="flex items-center space-x-1"
-                  >
-                    <LogOut className="h-4 w-4" />
-                  </Button>
-                </div>
-              ) : (
-                <div className="flex items-center space-x-1 sm:space-x-2 border-l pl-1 sm:pl-2 ml-1 sm:ml-2">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={() => openAuthModal("login")}
-                    className="flex items-center space-x-1"
-                  >
-                    <User className="h-4 w-4" />
-                    <span className="hidden sm:inline">Login</span>
-                  </Button>
-                  <Button
-                    size="sm"
-                    onClick={() => openAuthModal("register")}
-                    className="flex items-center space-x-1"
-                  >
-                    <User className="h-4 w-4" />
-                    <span className="hidden sm:inline">Register</span>
-                  </Button>
-                </div>
-              )}
             </div>
           </div>
         </div>
@@ -441,13 +395,6 @@ export default function LivingBook() {
         onClose={handleChunkingModalClose}
         text={pendingChunkText}
         onChunkAction={handleChunkAction}
-      />
-
-      {/* Authentication Modal */}
-      <AuthModal
-        isOpen={authModalOpen}
-        onClose={() => setAuthModalOpen(false)}
-        defaultTab={authModalTab}
       />
 
     </div>
