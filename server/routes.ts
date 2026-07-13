@@ -1214,6 +1214,196 @@ FEEDBACK: [explanation focusing on content accuracy]`;
     }
   });
 
+  // ===== Visitor tracking & analytics =====
+
+  function getClientIp(req: any): string {
+    // req.ip respects Express "trust proxy" setting (set in server/index.ts)
+    const ip = req.ip || req.socket?.remoteAddress || "";
+    return ip.replace(/^::ffff:/, "");
+  }
+
+  function isPrivateIp(ip: string): boolean {
+    if (!ip || ip === "::1" || ip.startsWith("127.") || ip.startsWith("10.") || ip.startsWith("192.168.")) {
+      return true;
+    }
+    // 172.16.0.0/12 => 172.16.x.x through 172.31.x.x
+    const m = ip.match(/^172\.(\d+)\./);
+    if (m) {
+      const second = parseInt(m[1], 10);
+      if (second >= 16 && second <= 31) return true;
+    }
+    const lower = ip.toLowerCase();
+    return lower.startsWith("fc") || lower.startsWith("fd") || lower.startsWith("fe80");
+  }
+
+  async function lookupGeo(ip: string): Promise<{ country: string | null; region: string | null; city: string | null }> {
+    if (isPrivateIp(ip)) {
+      return { country: null, region: null, city: null };
+    }
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3000);
+      const resp = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}`, {
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      if (!resp.ok) return { country: null, region: null, city: null };
+      const data: any = await resp.json();
+      if (data.success === false) return { country: null, region: null, city: null };
+      return {
+        country: data.country || null,
+        region: data.region || null,
+        city: data.city || null,
+      };
+    } catch {
+      return { country: null, region: null, city: null };
+    }
+  }
+
+  app.post("/api/track-visit", async (req, res) => {
+    try {
+      const { visitorId, path } = req.body || {};
+      if (!visitorId || typeof visitorId !== "string") {
+        return res.status(400).json({ error: "visitorId is required" });
+      }
+      const ip = getClientIp(req);
+      const geo = await lookupGeo(ip);
+      const visit = await storage.createVisit({
+        visitorId: visitorId.slice(0, 100),
+        ipAddress: ip || null,
+        userAgent: (req.headers["user-agent"] || "").toString().slice(0, 500) || null,
+        path: typeof path === "string" ? path.slice(0, 300) : null,
+        country: geo.country,
+        region: geo.region,
+        city: geo.city,
+      });
+      res.json({ ok: true, id: visit.id });
+    } catch (error) {
+      console.error("Track visit error:", error);
+      res.status(500).json({ error: "Failed to track visit" });
+    }
+  });
+
+  app.post("/api/analytics/login", (req, res) => {
+    const { password } = req.body || {};
+    if (password === "1234") {
+      (req.session as any).analyticsAdmin = true;
+      return res.json({ ok: true });
+    }
+    res.status(401).json({ error: "Incorrect password" });
+  });
+
+  app.post("/api/analytics/logout", (req, res) => {
+    (req.session as any).analyticsAdmin = false;
+    res.json({ ok: true });
+  });
+
+  app.get("/api/analytics/status", (req, res) => {
+    res.json({ authenticated: !!(req.session as any)?.analyticsAdmin });
+  });
+
+  app.get("/api/analytics", async (req, res) => {
+    try {
+      if (!(req.session as any)?.analyticsAdmin) {
+        return res.status(401).json({ error: "Not authorized" });
+      }
+      const allVisits = await storage.getVisits();
+      const now = Date.now();
+      const HOUR = 60 * 60 * 1000;
+      const DAY = 24 * HOUR;
+
+      const inWindow = (ms: number) => allVisits.filter(v => now - new Date(v.timestamp).getTime() <= ms);
+      const uniqueCount = (list: typeof allVisits) => new Set(list.map(v => v.visitorId)).size;
+
+      const startOfToday = new Date();
+      startOfToday.setHours(0, 0, 0, 0);
+      const todayVisits = allVisits.filter(v => new Date(v.timestamp).getTime() >= startOfToday.getTime());
+      const last24h = inWindow(DAY);
+      const lastWeek = inWindow(7 * DAY);
+      const lastMonth = inWindow(30 * DAY);
+
+      // Hourly series for last 24 hours
+      const hourly: { label: string; visits: number }[] = [];
+      for (let i = 23; i >= 0; i--) {
+        const bucketStart = now - (i + 1) * HOUR;
+        const bucketEnd = now - i * HOUR;
+        const count = allVisits.filter(v => {
+          const t = new Date(v.timestamp).getTime();
+          return t > bucketStart && t <= bucketEnd;
+        }).length;
+        const d = new Date(bucketEnd);
+        hourly.push({ label: `${d.getHours()}:00`, visits: count });
+      }
+
+      // Daily series for last 30 days
+      const daily: { label: string; visits: number; unique: number }[] = [];
+      for (let i = 29; i >= 0; i--) {
+        const dayStart = new Date();
+        dayStart.setHours(0, 0, 0, 0);
+        dayStart.setDate(dayStart.getDate() - i);
+        const dayEnd = new Date(dayStart);
+        dayEnd.setDate(dayEnd.getDate() + 1);
+        const dayVisits = allVisits.filter(v => {
+          const t = new Date(v.timestamp).getTime();
+          return t >= dayStart.getTime() && t < dayEnd.getTime();
+        });
+        daily.push({
+          label: `${dayStart.getMonth() + 1}/${dayStart.getDate()}`,
+          visits: dayVisits.length,
+          unique: uniqueCount(dayVisits),
+        });
+      }
+
+      // Geography breakdown
+      const byCountry: Record<string, number> = {};
+      const byCity: Record<string, number> = {};
+      for (const v of allVisits) {
+        const country = v.country || "Unknown";
+        byCountry[country] = (byCountry[country] || 0) + 1;
+        const cityKey = v.city ? `${v.city}${v.region ? ", " + v.region : ""}${v.country ? ", " + v.country : ""}` : "Unknown";
+        byCity[cityKey] = (byCity[cityKey] || 0) + 1;
+      }
+      const countries = Object.entries(byCountry)
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count);
+      const cities = Object.entries(byCity)
+        .map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count)
+        .slice(0, 25);
+
+      res.json({
+        totals: {
+          allTimeVisits: allVisits.length,
+          allTimeUnique: uniqueCount(allVisits),
+          last24hVisits: last24h.length,
+          last24hUnique: uniqueCount(last24h),
+          todayVisits: todayVisits.length,
+          todayUnique: uniqueCount(todayVisits),
+          lastWeekVisits: lastWeek.length,
+          lastWeekUnique: uniqueCount(lastWeek),
+          lastMonthVisits: lastMonth.length,
+          lastMonthUnique: uniqueCount(lastMonth),
+        },
+        hourly,
+        daily,
+        countries,
+        cities,
+        recentVisits: allVisits.slice(0, 100).map(v => ({
+          id: v.id,
+          visitorId: v.visitorId,
+          path: v.path,
+          country: v.country,
+          region: v.region,
+          city: v.city,
+          timestamp: v.timestamp,
+        })),
+      });
+    } catch (error) {
+      console.error("Analytics error:", error);
+      res.status(500).json({ error: "Failed to load analytics" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

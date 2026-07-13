@@ -97,6 +97,18 @@ export const purchases = pgTable("purchases", {
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
 
+export const visits = pgTable("visits", {
+  id: serial("id").primaryKey(),
+  visitorId: text("visitor_id").notNull(),
+  ipAddress: text("ip_address"),
+  userAgent: text("user_agent"),
+  path: text("path"),
+  country: text("country"),
+  region: text("region"),
+  city: text("city"),
+  timestamp: timestamp("timestamp").defaultNow().notNull(),
+});
+
 export const testResults = pgTable("test_results", {
   id: serial("id").primaryKey(),
   userId: integer("user_id").notNull(),
@@ -191,6 +203,11 @@ export const insertTestResultSchema = createInsertSchema(testResults).pick({
   correctCount: true,
 });
 
+export const insertVisitSchema = createInsertSchema(visits).omit({
+  id: true,
+  timestamp: true,
+});
+
 export const insertPodcastSchema = createInsertSchema(podcasts).pick({
   sourceText: true,
   script: true,
@@ -226,6 +243,8 @@ export type TestResult = typeof testResults.$inferSelect;
 export type InsertTestResult = z.infer<typeof insertTestResultSchema>;
 export type Podcast = typeof podcasts.$inferSelect;
 export type InsertPodcast = z.infer<typeof insertPodcastSchema>;
+export type Visit = typeof visits.$inferSelect;
+export type InsertVisit = z.infer<typeof insertVisitSchema>;
 
 
 

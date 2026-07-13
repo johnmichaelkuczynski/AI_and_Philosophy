@@ -228,12 +228,21 @@ export default function LivingBook() {
                 <h1 className="font-inter font-semibold text-sm sm:text-base text-foreground">
                   {bookContent.title}
                 </h1>
-                <a 
-                  href="mailto:zhi@zhicourses.org"
-                  className="text-xs text-blue-600 hover:text-blue-800 hover:underline hidden sm:block"
-                >
-                  Contact Us
-                </a>
+                <div className="hidden sm:flex items-center space-x-3">
+                  <a 
+                    href="mailto:zhi@zhicourses.org"
+                    className="text-xs text-blue-600 hover:text-blue-800 hover:underline"
+                  >
+                    Contact Us
+                  </a>
+                  <a
+                    href="/administrative"
+                    className="text-xs text-muted-foreground/60 hover:text-muted-foreground hover:underline"
+                    data-testid="link-administrative"
+                  >
+                    Administrative
+                  </a>
+                </div>
               </div>
             </div>
             <div className="flex items-center space-x-1 sm:space-x-2 md:space-x-4 overflow-x-auto">

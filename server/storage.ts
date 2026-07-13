@@ -1,4 +1,4 @@
-import { chatMessages, instructions, rewrites, quizzes, studyGuides, studentTests, users, sessions, purchases, testResults, podcasts, type ChatMessage, type InsertChatMessage, type Instruction, type InsertInstruction, type Rewrite, type InsertRewrite, type Quiz, type InsertQuiz, type StudyGuide, type InsertStudyGuide, type StudentTest, type InsertStudentTest, type User, type InsertUser, type Session, type InsertSession, type Purchase, type InsertPurchase, type TestResult, type InsertTestResult, type Podcast, type InsertPodcast } from "@shared/schema";
+import { chatMessages, instructions, rewrites, quizzes, studyGuides, studentTests, users, sessions, purchases, testResults, podcasts, visits, type ChatMessage, type InsertChatMessage, type Instruction, type InsertInstruction, type Rewrite, type InsertRewrite, type Quiz, type InsertQuiz, type StudyGuide, type InsertStudyGuide, type StudentTest, type InsertStudentTest, type User, type InsertUser, type Session, type InsertSession, type Purchase, type InsertPurchase, type TestResult, type InsertTestResult, type Podcast, type InsertPodcast, type Visit, type InsertVisit } from "@shared/schema";
 import { db } from "./db";
 import { eq, desc } from "drizzle-orm";
 
@@ -50,6 +50,9 @@ export interface IStorage {
   getPodcasts(): Promise<Podcast[]>;
   getPodcastById(id: number): Promise<Podcast | null>;
 
+  // Visit tracking
+  createVisit(visit: InsertVisit): Promise<Visit>;
+  getVisits(): Promise<Visit[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -65,6 +68,7 @@ export class MemStorage implements IStorage {
   private purchases: Map<number, Purchase>;
   private podcasts: Map<number, Podcast>;
   private testResults: Map<number, TestResult>;
+  private visits: Visit[] = [];
   private currentChatId: number;
   private currentInstructionId: number;
   private currentRewriteId: number;
@@ -376,6 +380,27 @@ export class MemStorage implements IStorage {
   async getPodcastById(id: number): Promise<Podcast | null> {
     return this.podcasts.get(id) || null;
   }
+
+  async createVisit(insertVisit: InsertVisit): Promise<Visit> {
+    const id = this.visits.length + 1;
+    const visit: Visit = {
+      id,
+      visitorId: insertVisit.visitorId,
+      ipAddress: insertVisit.ipAddress ?? null,
+      userAgent: insertVisit.userAgent ?? null,
+      path: insertVisit.path ?? null,
+      country: insertVisit.country ?? null,
+      region: insertVisit.region ?? null,
+      city: insertVisit.city ?? null,
+      timestamp: new Date(),
+    };
+    this.visits.push(visit);
+    return visit;
+  }
+
+  async getVisits(): Promise<Visit[]> {
+    return [...this.visits].sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime());
+  }
 }
 
 // Database Storage Implementation
@@ -601,6 +626,22 @@ export class DatabaseStorage implements IStorage {
     return podcast || null;
   }
 
+  async createVisit(insertVisit: InsertVisit): Promise<Visit> {
+    const [visit] = await db.insert(visits).values({
+      ...insertVisit,
+      ipAddress: insertVisit.ipAddress ?? null,
+      userAgent: insertVisit.userAgent ?? null,
+      path: insertVisit.path ?? null,
+      country: insertVisit.country ?? null,
+      region: insertVisit.region ?? null,
+      city: insertVisit.city ?? null,
+    }).returning();
+    return visit;
+  }
+
+  async getVisits(): Promise<Visit[]> {
+    return await db.select().from(visits).orderBy(desc(visits.timestamp));
+  }
 }
 
 export const storage = new DatabaseStorage();
