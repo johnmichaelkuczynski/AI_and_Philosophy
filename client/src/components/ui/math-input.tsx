@@ -243,11 +243,16 @@ export default function MathInput({
         >
           <Calculator className="h-4 w-4" />
         </Button>
-        {resizable && <div
-          role="separator" tabIndex={0} aria-label="Resize message input"
+        {resizable && (["top", "right", "corner"] as const).map(edge => <div
+          key={edge}
+          role="separator" tabIndex={0} aria-label={edge === "top" ? "Resize message input height" : edge === "right" ? "Resize message input width" : "Resize message input"}
+          aria-orientation={edge === "top" ? "horizontal" : "vertical"}
           title="Resize message input"
-          className="absolute bottom-0 right-0 h-5 w-5 cursor-nwse-resize touch-none rounded-br focus:ring-2 focus:ring-primary"
-          style={{ background: "repeating-linear-gradient(135deg, transparent 0 3px, currentColor 3px 4px, transparent 4px 6px)", clipPath: "polygon(100% 15%, 100% 100%, 15% 100%)", opacity: 0.55 }}
+          className={`absolute z-10 touch-none focus:ring-2 focus:ring-primary ${
+            edge === "top" ? "-top-2 left-0 right-0 h-4 cursor-row-resize flex justify-center items-center" :
+            edge === "right" ? "top-8 bottom-6 -right-1 w-3 cursor-col-resize hover:bg-primary/20" :
+            "bottom-0 right-0 h-6 w-6 cursor-nwse-resize rounded-br hover:bg-primary/20"
+          }`}
           onPointerDown={e => {
             e.preventDefault();
             e.stopPropagation();
@@ -260,8 +265,8 @@ export default function MathInput({
             const start = inputDrag.current;
             if (!start) return;
             setInputSize({
-              width: Math.max(100, Math.min(start.maxWidth, start.width + e.clientX - start.x)),
-              height: Math.max(36, start.height + e.clientY - start.y)
+              width: edge === "top" ? start.width : Math.max(100, Math.min(start.maxWidth, start.width + e.clientX - start.x)),
+              height: edge === "right" ? start.height : Math.max(36, start.height + (edge === "top" ? start.y - e.clientY : e.clientY - start.y))
             });
           }}
           onPointerUp={() => { inputDrag.current = null; }}
@@ -277,7 +282,10 @@ export default function MathInput({
               height: Math.max(36, rect.height + (e.key === "ArrowDown" ? 10 : e.key === "ArrowUp" ? -10 : 0))
             });
           }}
-        />}
+        >
+          {edge === "top" && <span className="pointer-events-none h-1 w-10 rounded bg-muted-foreground/60" />}
+          {edge === "corner" && <svg className="pointer-events-none absolute bottom-1 right-1 h-4 w-4 text-muted-foreground" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 14L14 5M9 14L14 9M13 14L14 13" stroke="currentColor" strokeWidth="1.5" /></svg>}
+        </div>)}
       </div>
       
       {createHybridDisplay()}
