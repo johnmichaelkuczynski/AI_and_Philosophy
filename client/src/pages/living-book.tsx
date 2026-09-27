@@ -5,6 +5,7 @@ import NavigationSidebar from "@/components/navigation-sidebar";
 import DocumentContent from "@/components/document-content";
 
 import ChatInterface from "@/components/chat-interface";
+import { useReaderPreference } from "@/hooks/use-reader-preference";
 import ModelSelector from "@/components/model-selector";
 import MathToggle from "@/components/math-toggle";
 import RewriteModal from "@/components/rewrite-modal";
@@ -27,10 +28,15 @@ function getFullDocumentContent(): string {
 }
 
 export default function LivingBook() {
+  const [chatOpen, setChatOpen] = useReaderPreference("reader-chat-open", 0);
+  const [chatWidth, setChatWidth] = useReaderPreference("reader-chat-width", 320);
   const [selectedModel, setSelectedModel] = useState<AIModel>("openai");
   const [mathMode, setMathMode] = useState<boolean>(true);
 
   const [selectedTextForChat, setSelectedTextForChat] = useState<string>("");
+  useEffect(() => {
+    if (selectedTextForChat) setChatOpen(1);
+  }, [selectedTextForChat, setChatOpen]);
   const [rewriteModalOpen, setRewriteModalOpen] = useState(false);
   const [rewriteMode, setRewriteMode] = useState<"selection" | "chunks">("chunks");
   const [selectedTextForRewrite, setSelectedTextForRewrite] = useState<string>("");
@@ -291,9 +297,14 @@ export default function LivingBook() {
         </div>
       </header>
 
-      <div className="flex w-full">
+      <div className="flex justify-end border-b px-4 py-1">
+        <Button variant="ghost" size="sm" aria-expanded={Boolean(chatOpen)} aria-controls="reader-chat" onClick={() => setChatOpen(chatOpen ? 0 : 1)}>
+          {chatOpen ? "Minimize chat" : "Open chat"}
+        </Button>
+      </div>
+      <div className="flex w-full flex-wrap md:flex-nowrap">
         {/* Navigation Sidebar - Made narrower */}
-        <div className="w-16 md:w-48 flex-shrink-0">
+        <div className="hidden md:block md:w-48 flex-shrink-0">
           <NavigationSidebar />
         </div>
 
@@ -301,7 +312,6 @@ export default function LivingBook() {
         <main 
           className="flex-1 px-4"
           style={{ 
-            width: 'calc(100vw - 64px - 256px)',
             minWidth: '0',
             maxWidth: 'none',
             overflow: 'visible'
@@ -320,7 +330,14 @@ export default function LivingBook() {
         </main>
 
         {/* Chat Panel - Made narrower */}
-        <div className="w-4 md:w-64 flex-shrink-0">
+        <div id="reader-chat" hidden={!chatOpen} className="w-full md:w-[var(--chat-width)] flex-shrink-0 min-w-0" style={{ "--chat-width": `${Math.min(480, Math.max(260, chatWidth))}px` } as React.CSSProperties}>
+          <div className="flex flex-wrap items-center gap-2 border-l bg-muted p-2">
+            <label className="text-xs flex items-center gap-2">
+              Chat width
+              <input aria-label="Chat width" type="range" min="260" max="480" step="20" value={chatWidth} onChange={e => setChatWidth(Number(e.target.value))} className="w-24" />
+            </label>
+            <Button size="sm" variant="ghost" onClick={() => setChatOpen(0)}>Minimize chat</Button>
+          </div>
           <ChatInterface 
             selectedModel={selectedModel} 
             mathMode={mathMode}

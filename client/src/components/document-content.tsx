@@ -323,7 +323,7 @@ export default function DocumentContent({
         }}
       >
         <div 
-          className="p-8"
+          className="p-3 sm:p-6"
           data-document-content 
           style={{ 
             overflow: 'visible',

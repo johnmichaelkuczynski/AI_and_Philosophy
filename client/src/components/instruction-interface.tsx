@@ -7,6 +7,7 @@ import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import VoiceRecorder from "@/components/voice-recorder";
 import type { AIModel } from "@shared/schema";
+import { useReaderPreference } from "@/hooks/use-reader-preference";
 
 interface InstructionInterfaceProps {
   selectedModel: AIModel;
@@ -16,6 +17,8 @@ interface InstructionInterfaceProps {
 }
 
 export default function InstructionInterface({ selectedModel, mathMode = true, initialQuestion, onQuestionProcessed }: InstructionInterfaceProps) {
+  const [expanded, setExpanded] = useReaderPreference("reader-instructions-open", 0);
+  const [panelHeight, setPanelHeight] = useReaderPreference("reader-instructions-height", 240);
   const [instruction, setInstruction] = useState("");
   const [response, setResponse] = useState("");
   const [showResponse, setShowResponse] = useState(false);
@@ -25,6 +28,7 @@ export default function InstructionInterface({ selectedModel, mathMode = true, i
   // Auto-fill with highlighted text question
   useEffect(() => {
     if (initialQuestion) {
+      setExpanded(1);
       setInstruction(initialQuestion);
       if (onQuestionProcessed) {
         onQuestionProcessed();
@@ -71,11 +75,19 @@ export default function InstructionInterface({ selectedModel, mathMode = true, i
   };
 
   return (
-    <div className="bg-card border-t border-border p-6 fixed bottom-0 left-0 right-0 z-40">
-      <div className="max-w-4xl">
-        <h2 className="font-inter font-semibold text-lg text-foreground mb-3">
-          AI Instruction Interface
-        </h2>
+    <section className="bg-card border-t border-border p-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 className="font-semibold text-sm">AI Instructions</h2>
+        <Button variant="ghost" size="sm" aria-expanded={Boolean(expanded)} aria-controls="instruction-body" onClick={() => setExpanded(expanded ? 0 : 1)}>
+          {expanded ? "Minimize instructions" : "Open instructions"}
+        </Button>
+      </div>
+      <div id="instruction-body" hidden={!expanded}>
+        <label className="flex items-center gap-3 py-2 text-xs">
+          Instructions height
+          <input aria-label="Instructions height" type="range" min="160" max="480" step="20" value={panelHeight} onChange={e => setPanelHeight(Number(e.target.value))} />
+        </label>
+      <div className="overflow-auto max-h-[60dvh] pr-2" style={{ height: Math.min(480, Math.max(160, panelHeight)) }}>
         <form onSubmit={handleSubmit} className="space-y-4">
           <Textarea
             value={instruction}
@@ -88,9 +100,8 @@ export default function InstructionInterface({ selectedModel, mathMode = true, i
                 }
               }
             }}
-            className="w-full h-24 resize-none focus:ring-2 focus:ring-blue-500"
+            className="w-full h-20 min-h-12 resize-y focus:ring-2 focus:ring-blue-500"
             placeholder="Ask a question, give a command, or modify the content... (Press Enter to send, Shift+Enter for new line)"
-            autoFocus
           />
           <div className="flex justify-between items-center">
             <VoiceRecorder 
@@ -130,6 +141,7 @@ export default function InstructionInterface({ selectedModel, mathMode = true, i
           </div>
         )}
       </div>
-    </div>
+      </div>
+    </section>
   );
 }
