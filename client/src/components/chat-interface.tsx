@@ -421,8 +421,8 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
               onChange={setMessage}
               placeholder={selectedText ? "Ask about the selected text... Click the calculator icon for math notation" : "Ask a question about the document... Click the calculator icon for math notation"}
               className="min-h-[36px] min-w-[100px] max-w-full resize overflow-auto"
-              textareaStyle={{ height: 80 }}
-              showPreview={mathMode}
+              resizable
+              showPreview={false}
             />
             <div className="flex justify-end">
               <Button 

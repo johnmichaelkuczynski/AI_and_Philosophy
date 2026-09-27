@@ -13,6 +13,7 @@ interface MathInputProps {
   className?: string;
   showPreview?: boolean;
   textareaStyle?: React.CSSProperties;
+  resizable?: boolean;
 }
 
 export default function MathInput({ 
@@ -21,8 +22,11 @@ export default function MathInput({
   placeholder = "Type your message or click the calculator icon for math notation...",
   className = "",
   showPreview = true,
-  textareaStyle
+  textareaStyle,
+  resizable = false
 }: MathInputProps) {
+  const [inputSize, setInputSize] = useState<{ width?: number; height: number }>({ height: 80 });
+  const inputDrag = useRef<{ x: number; y: number; width: number; height: number; maxWidth: number } | null>(null);
   const [showPalette, setShowPalette] = useState(false);
   const [palettePosition, setPalettePosition] = useState({ x: 100, y: 100 });
   const [paletteSize, setPaletteSize] = useState({ width: 500, height: 400 });
@@ -210,10 +214,10 @@ export default function MathInput({
 
   return (
     <div className="relative">
-      <div className="relative">
+      <div className="relative max-w-full" style={resizable ? { width: inputSize.width ?? "100%" } : undefined}>
         <Textarea
           ref={textareaRef}
-          style={textareaStyle}
+          style={resizable ? { ...textareaStyle, height: inputSize.height, resize: "none" } : textareaStyle}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => {
@@ -239,6 +243,41 @@ export default function MathInput({
         >
           <Calculator className="h-4 w-4" />
         </Button>
+        {resizable && <div
+          role="separator" tabIndex={0} aria-label="Resize message input"
+          title="Resize message input"
+          className="absolute bottom-0 right-0 h-5 w-5 cursor-nwse-resize touch-none rounded-br focus:ring-2 focus:ring-primary"
+          style={{ background: "repeating-linear-gradient(135deg, transparent 0 3px, currentColor 3px 4px, transparent 4px 6px)", clipPath: "polygon(100% 15%, 100% 100%, 15% 100%)", opacity: 0.55 }}
+          onPointerDown={e => {
+            e.preventDefault();
+            e.stopPropagation();
+            const rect = textareaRef.current!.getBoundingClientRect();
+            const maxWidth = e.currentTarget.parentElement!.parentElement!.getBoundingClientRect().width;
+            inputDrag.current = { x: e.clientX, y: e.clientY, width: rect.width, height: rect.height, maxWidth };
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={e => {
+            const start = inputDrag.current;
+            if (!start) return;
+            setInputSize({
+              width: Math.max(100, Math.min(start.maxWidth, start.width + e.clientX - start.x)),
+              height: Math.max(36, start.height + e.clientY - start.y)
+            });
+          }}
+          onPointerUp={() => { inputDrag.current = null; }}
+          onPointerCancel={() => { inputDrag.current = null; }}
+          onLostPointerCapture={() => { inputDrag.current = null; }}
+          onKeyDown={e => {
+            if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.key)) return;
+            e.preventDefault();
+            const rect = textareaRef.current!.getBoundingClientRect();
+            const maxWidth = e.currentTarget.parentElement!.parentElement!.getBoundingClientRect().width;
+            setInputSize({
+              width: Math.max(100, Math.min(maxWidth, rect.width + (e.key === "ArrowRight" ? 10 : e.key === "ArrowLeft" ? -10 : 0))),
+              height: Math.max(36, rect.height + (e.key === "ArrowDown" ? 10 : e.key === "ArrowUp" ? -10 : 0))
+            });
+          }}
+        />}
       </div>
       
       {createHybridDisplay()}

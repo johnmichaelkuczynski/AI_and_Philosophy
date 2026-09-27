@@ -1,1 +1,2 @@
 - [Linked secrets don't propagate](linked-secrets-dont-propagate.md) — forked/linked Replit secrets are absent from process.env; re-request directly and restart.
+- [Reader resizing verification](reader-resizing.md) — resize affordances need real drag verification, not a build or static screenshot alone.
