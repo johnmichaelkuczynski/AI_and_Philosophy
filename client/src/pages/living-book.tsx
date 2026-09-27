@@ -227,7 +227,7 @@ export default function LivingBook() {
                 </h1>
                 <div className="hidden sm:flex items-center space-x-3">
                   <a 
-                    href="mailto:zhi@zhisystems.org"
+                    href="mailto:contact@zhisystems.ai"
                     className="text-xs text-blue-600 hover:text-blue-800 hover:underline"
                   >
                     Contact Us
