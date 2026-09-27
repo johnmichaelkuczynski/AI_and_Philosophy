@@ -9,7 +9,6 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import MathInput from "@/components/ui/math-input";
-import { useReaderPreference } from "@/hooks/use-reader-preference";
 
 import { copyToClipboard, downloadPDF, emailContent } from "@/lib/export-utils";
 import { renderMathInElement, renderMathString } from "@/lib/math-renderer";
@@ -24,7 +23,6 @@ interface ChatInterfaceProps {
 }
 
 export default function ChatInterface({ selectedModel, mathMode = true, selectedText, onSelectedTextUsed }: ChatInterfaceProps) {
-  const [inputHeight, setInputHeight] = useReaderPreference("reader-chat-input-height", 80);
   const [message, setMessage] = useState("");
   const [emailDialogOpen, setEmailDialogOpen] = useState(false);
   const [emailAddress, setEmailAddress] = useState("");
@@ -418,19 +416,14 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
               handleSubmit(e as any);
             }
           }} className="space-y-3">
-            <label className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-              Input height
-              <input aria-label="Chat input height" type="range" min="36" max={window.innerHeight} value={inputHeight} onChange={e => setInputHeight(Number(e.target.value))} />
-            </label>
             <MathInput
               value={message}
               onChange={setMessage}
               placeholder={selectedText ? "Ask about the selected text... Click the calculator icon for math notation" : "Ask a question about the document... Click the calculator icon for math notation"}
               className="min-h-[36px] min-w-[100px] max-w-full resize overflow-auto"
-              textareaStyle={{ height: Math.max(36, inputHeight) }}
+              textareaStyle={{ height: 80 }}
               showPreview={mathMode}
             />
-            <p className="text-xs text-muted-foreground">Drag the input’s bottom-right corner to resize it.</p>
             <div className="flex justify-end">
               <Button 
                 type="submit" 

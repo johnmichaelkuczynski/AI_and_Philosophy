@@ -20,20 +20,18 @@ export default function ReaderChatPanel({ open, onMinimize, children }: {
           <Button size="sm" variant="outline" onClick={() => setMaximized(!maximized)}>
             {maximized ? "Restore size" : "Full screen"}
           </Button>
-          {!maximized && <details className="text-xs">
-            <summary className="cursor-pointer">Chat size</summary>
-            <label className="flex items-center gap-2 py-1">Width
-              <input aria-label="Chat width" type="range" min="180" max={window.innerWidth} value={width} onChange={e => setWidth(Number(e.target.value))} />
-            </label>
-            <label className="flex items-center gap-2 py-1">Height
-              <input aria-label="Chat height" type="range" min="180" max={window.innerHeight} value={height} onChange={e => setHeight(Number(e.target.value))} />
-            </label>
-          </details>}
         </div>
         <div className="flex-1 min-h-0 overflow-auto">{children}</div>
-        {!maximized && <div className="flex shrink-0 items-center gap-2 border-t text-xs text-muted-foreground">
-          <button type="button" aria-label="Resize chat: drag to change width and height, or use arrow keys"
-            className="touch-none cursor-sw-resize px-3 py-2 font-bold hover:bg-muted focus:ring-2 focus:ring-primary"
+        {!maximized && (["width", "height", "both"] as const).map(axis => (
+          <div key={axis} role="separator" tabIndex={0}
+            aria-label={`Resize chat ${axis === "both" ? "width and height" : axis}`}
+            aria-orientation={axis === "height" ? "horizontal" : "vertical"}
+            title="Drag to resize"
+            className={`absolute z-20 touch-none hover:bg-primary/20 focus:bg-primary/20 focus:outline-none ${
+              axis === "width" ? "left-0 inset-y-0 w-2 cursor-col-resize" :
+              axis === "height" ? "bottom-0 inset-x-0 h-2 cursor-row-resize border-b" :
+              "bottom-0 left-0 h-4 w-4 cursor-sw-resize border-b-2 border-l-2 border-muted-foreground/50"
+            }`}
             onPointerDown={e => {
               const bounds = e.currentTarget.closest("section")!.getBoundingClientRect();
               e.currentTarget.setPointerCapture(e.pointerId);
@@ -41,21 +39,21 @@ export default function ReaderChatPanel({ open, onMinimize, children }: {
             }}
             onPointerMove={e => {
               if (!drag) return;
-              setWidth(Math.min(window.innerWidth, Math.max(180, drag.width + drag.x - e.clientX)));
-              setHeight(Math.min(window.innerHeight, Math.max(180, drag.height + e.clientY - drag.y)));
+              if (axis !== "height") setWidth(Math.min(window.innerWidth, Math.max(180, drag.width + drag.x - e.clientX)));
+              if (axis !== "width") setHeight(Math.min(window.innerHeight, Math.max(180, drag.height + e.clientY - drag.y)));
             }}
             onPointerUp={() => setDrag(null)}
             onPointerCancel={() => setDrag(null)}
+            onLostPointerCapture={() => setDrag(null)}
             onKeyDown={e => {
               if (!e.key.startsWith("Arrow")) return;
               e.preventDefault();
-              if (e.key === "ArrowLeft") setWidth(Math.min(window.innerWidth, width + 20));
-              if (e.key === "ArrowRight") setWidth(Math.max(180, width - 20));
-              if (e.key === "ArrowDown") setHeight(Math.min(window.innerHeight, height + 20));
-              if (e.key === "ArrowUp") setHeight(Math.max(180, height - 20));
-            }}>↙</button>
-          <span>Drag corner to resize</span>
-        </div>}
+              if (axis !== "height" && e.key === "ArrowLeft") setWidth(Math.min(window.innerWidth, width + 20));
+              if (axis !== "height" && e.key === "ArrowRight") setWidth(Math.max(180, width - 20));
+              if (axis !== "width" && e.key === "ArrowDown") setHeight(Math.min(window.innerHeight, height + 20));
+              if (axis !== "width" && e.key === "ArrowUp") setHeight(Math.max(180, height - 20));
+            }} />
+        ))}
       </div>
     </section>
   );

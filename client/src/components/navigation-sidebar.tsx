@@ -112,7 +112,6 @@ export default function NavigationSidebar() {
         <h3 className="font-inter font-semibold text-sm text-foreground mb-1 flex-shrink-0 break-words">
           Table of Contents
         </h3>
-        <p className="text-xs text-muted-foreground mb-3 break-words">Drag right edge to resize</p>
         <ScrollArea className="flex-1 min-h-0 w-full">
           <div className="pr-2">
             <nav className="space-y-1">

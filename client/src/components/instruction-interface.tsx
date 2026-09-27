@@ -18,7 +18,6 @@ interface InstructionInterfaceProps {
 
 export default function InstructionInterface({ selectedModel, mathMode = true, initialQuestion, onQuestionProcessed }: InstructionInterfaceProps) {
   const [expanded, setExpanded] = useReaderPreference("reader-instructions-open", 0);
-  const [panelHeight, setPanelHeight] = useReaderPreference("reader-instructions-height", 240);
   const [instruction, setInstruction] = useState("");
   const [response, setResponse] = useState("");
   const [showResponse, setShowResponse] = useState(false);
@@ -83,11 +82,7 @@ export default function InstructionInterface({ selectedModel, mathMode = true, i
         </Button>
       </div>
       <div id="instruction-body" hidden={!expanded}>
-        <label className="flex items-center gap-3 py-2 text-xs">
-          Instructions height
-          <input aria-label="Instructions height" type="range" min="160" max="480" step="20" value={panelHeight} onChange={e => setPanelHeight(Number(e.target.value))} />
-        </label>
-      <div className="overflow-auto max-h-[60dvh] pr-2" style={{ height: Math.min(480, Math.max(160, panelHeight)) }}>
+      <div className="resize overflow-auto min-h-24 min-w-40 max-w-full pr-2 pb-3" style={{ height: 240 }}>
         <form onSubmit={handleSubmit} className="space-y-4">
           <Textarea
             value={instruction}
@@ -100,7 +95,7 @@ export default function InstructionInterface({ selectedModel, mathMode = true, i
                 }
               }
             }}
-            className="w-full h-20 min-h-12 resize-y focus:ring-2 focus:ring-blue-500"
+            className="w-full max-w-full h-20 min-h-12 resize focus:ring-2 focus:ring-blue-500"
             placeholder="Ask a question, give a command, or modify the content... (Press Enter to send, Shift+Enter for new line)"
           />
           <div className="flex justify-between items-center">
