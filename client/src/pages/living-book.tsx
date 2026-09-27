@@ -304,7 +304,7 @@ export default function LivingBook() {
       </div>
       <div className="flex w-full flex-wrap md:flex-nowrap">
         {/* Navigation Sidebar - Made narrower */}
-        <div className="hidden md:block md:w-48 flex-shrink-0">
+        <div className="hidden md:block flex-shrink-0">
           <NavigationSidebar />
         </div>
 

@@ -1,4 +1,6 @@
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useRef } from "react";
+import { useReaderPreference } from "@/hooks/use-reader-preference";
 import { bookContent as paperContent } from "@shared/book-content";
 
 // Create a table of contents based on the current book content
@@ -48,6 +50,9 @@ const tableOfContents = createTableOfContents();
 
 
 export default function NavigationSidebar() {
+  const [width, setWidth] = useReaderPreference("reader-toc-width", 192);
+  const dragStart = useRef<{ x: number; width: number } | null>(null);
+  const resize = (next: number) => setWidth(Math.max(48, Math.min(window.innerWidth - 8, next)));
   const handleNavClick = (id: string) => {
     console.log(`Clicking navigation item: ${id}`);
     
@@ -102,12 +107,13 @@ export default function NavigationSidebar() {
   };
 
   return (
-    <aside className="w-48 bg-card shadow-sm border-r border-border sticky top-16 h-[calc(100vh-160px)]">
-      <div className="p-3 h-full flex flex-col">
-        <h3 className="font-inter font-semibold text-sm text-foreground mb-3 flex-shrink-0">
+    <aside aria-label="Table of contents" style={{ width: Math.max(48, width), maxWidth: "calc(100vw - 8px)" }} className="relative shrink-0 bg-card shadow-sm border-r border-border sticky top-16 h-[calc(100vh-160px)]">
+      <div className="p-3 pr-4 h-full flex flex-col overflow-hidden">
+        <h3 className="font-inter font-semibold text-sm text-foreground mb-1 flex-shrink-0 break-words">
           Table of Contents
         </h3>
-        <ScrollArea className="flex-1 h-full">
+        <p className="text-xs text-muted-foreground mb-3 break-words">Drag right edge to resize</p>
+        <ScrollArea className="flex-1 min-h-0 w-full">
           <div className="pr-2">
             <nav className="space-y-1">
               {tableOfContents.map((entry) => (
@@ -121,7 +127,7 @@ export default function NavigationSidebar() {
                   }`}
                   title={entry.title}
                 >
-                  <span className="block text-xs leading-tight whitespace-normal">
+                  <span className="block text-xs leading-tight whitespace-normal break-words">
                     {entry.title}
                   </span>
                 </button>
@@ -129,6 +135,29 @@ export default function NavigationSidebar() {
             </nav>
           </div>
         </ScrollArea>
+      </div>
+      <div role="separator" tabIndex={0} aria-label="Resize table of contents"
+        aria-orientation="vertical" aria-valuemin={48} aria-valuemax={window.innerWidth - 8}
+        aria-valuenow={Math.min(Math.max(48, width), window.innerWidth - 8)}
+        title="Drag to resize. Use Left/Right arrows for precise adjustments."
+        className="absolute inset-y-0 right-0 z-10 w-2 cursor-col-resize touch-none bg-border hover:bg-primary/50 focus:bg-primary/50 focus:outline-none flex items-center justify-center"
+        onPointerDown={e => {
+          e.currentTarget.setPointerCapture(e.pointerId);
+          dragStart.current = { x: e.clientX, width: e.currentTarget.parentElement!.getBoundingClientRect().width };
+        }}
+        onPointerMove={e => {
+          if (dragStart.current) resize(dragStart.current.width + e.clientX - dragStart.current.x);
+        }}
+        onPointerUp={() => { dragStart.current = null; }}
+        onPointerCancel={() => { dragStart.current = null; }}
+        onLostPointerCapture={() => { dragStart.current = null; }}
+        onKeyDown={e => {
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          e.preventDefault();
+          resize(e.currentTarget.parentElement!.getBoundingClientRect().width + (e.key === "ArrowRight" ? 1 : -1) * (e.shiftKey ? 20 : 1));
+        }}
+      >
+        <span className="h-10 w-1 rounded bg-muted-foreground/60" />
       </div>
     </aside>
   );
