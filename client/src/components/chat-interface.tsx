@@ -9,6 +9,7 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import MathInput from "@/components/ui/math-input";
+import { useReaderPreference } from "@/hooks/use-reader-preference";
 
 import { copyToClipboard, downloadPDF, emailContent } from "@/lib/export-utils";
 import { renderMathInElement, renderMathString } from "@/lib/math-renderer";
@@ -23,6 +24,7 @@ interface ChatInterfaceProps {
 }
 
 export default function ChatInterface({ selectedModel, mathMode = true, selectedText, onSelectedTextUsed }: ChatInterfaceProps) {
+  const [inputHeight, setInputHeight] = useReaderPreference("reader-chat-input-height", 80);
   const [message, setMessage] = useState("");
   const [emailDialogOpen, setEmailDialogOpen] = useState(false);
   const [emailAddress, setEmailAddress] = useState("");
@@ -263,11 +265,11 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
   };
 
   return (
-    <aside className="w-full min-w-0 bg-card border-l border-border h-[65vh] md:h-[calc(100dvh-220px)] min-h-[280px]">
-      <div className="flex flex-col h-full overflow-hidden">
+    <aside className="w-full min-w-0 bg-card h-full">
+      <div className="flex flex-col h-full overflow-auto">
         {/* Chat Header */}
-        <div className="bg-muted px-4 py-3 border-b border-border">
-          <div className="flex items-center justify-between">
+        <div className="bg-muted px-4 py-3 border-b border-border shrink-0">
+          <div className="flex flex-wrap gap-2 items-center justify-between">
             <div>
               <h3 className="font-inter font-semibold text-sm text-foreground flex items-center">
                 <MessageCircle className="text-primary mr-2 w-4 h-4" />
@@ -289,7 +291,7 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
         </div>
 
         {/* Chat Messages */}
-        <ScrollArea className="flex-1 overflow-y-auto min-h-0">
+        <ScrollArea className="flex-1 overflow-y-auto min-h-[80px]">
           <div className="p-4 space-y-4">
             {/* Welcome Message - shown when no chat history */}
             {(!chatHistory || !Array.isArray(chatHistory) || chatHistory.length === 0) && (
@@ -387,7 +389,7 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
         </ScrollArea>
 
         {/* Chat Input Form */}
-        <div className="p-4 border-t border-border bg-card">
+        <div className="p-3 border-t border-border bg-card shrink-0">
           {selectedText && (
             <div className="mb-3 p-2 bg-blue-50 dark:bg-blue-900/20 rounded border border-blue-200 dark:border-blue-800">
               <div className="text-xs text-blue-600 dark:text-blue-400 font-medium mb-1">
@@ -416,13 +418,19 @@ export default function ChatInterface({ selectedModel, mathMode = true, selected
               handleSubmit(e as any);
             }
           }} className="space-y-3">
+            <label className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+              Input height
+              <input aria-label="Chat input height" type="range" min="36" max={window.innerHeight} value={inputHeight} onChange={e => setInputHeight(Number(e.target.value))} />
+            </label>
             <MathInput
               value={message}
               onChange={setMessage}
               placeholder={selectedText ? "Ask about the selected text... Click the calculator icon for math notation" : "Ask a question about the document... Click the calculator icon for math notation"}
-              className="min-h-[80px]"
+              className="min-h-[36px] min-w-[100px] max-w-full resize overflow-auto"
+              textareaStyle={{ height: Math.max(36, inputHeight) }}
               showPreview={mathMode}
             />
+            <p className="text-xs text-muted-foreground">Drag the input’s bottom-right corner to resize it.</p>
             <div className="flex justify-end">
               <Button 
                 type="submit" 

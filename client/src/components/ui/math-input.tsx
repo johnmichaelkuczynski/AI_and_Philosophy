@@ -12,6 +12,7 @@ interface MathInputProps {
   placeholder?: string;
   className?: string;
   showPreview?: boolean;
+  textareaStyle?: React.CSSProperties;
 }
 
 export default function MathInput({ 
@@ -19,7 +20,8 @@ export default function MathInput({
   onChange, 
   placeholder = "Type your message or click the calculator icon for math notation...",
   className = "",
-  showPreview = true
+  showPreview = true,
+  textareaStyle
 }: MathInputProps) {
   const [showPalette, setShowPalette] = useState(false);
   const [palettePosition, setPalettePosition] = useState({ x: 100, y: 100 });
@@ -211,6 +213,7 @@ export default function MathInput({
       <div className="relative">
         <Textarea
           ref={textareaRef}
+          style={textareaStyle}
           value={value}
           onChange={(e) => onChange(e.target.value)}
           onKeyDown={(e) => {

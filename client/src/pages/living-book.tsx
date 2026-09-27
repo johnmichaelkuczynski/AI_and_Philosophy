@@ -5,6 +5,7 @@ import NavigationSidebar from "@/components/navigation-sidebar";
 import DocumentContent from "@/components/document-content";
 
 import ChatInterface from "@/components/chat-interface";
+import ReaderChatPanel from "@/components/reader-chat-panel";
 import { useReaderPreference } from "@/hooks/use-reader-preference";
 import ModelSelector from "@/components/model-selector";
 import MathToggle from "@/components/math-toggle";
@@ -29,7 +30,6 @@ function getFullDocumentContent(): string {
 
 export default function LivingBook() {
   const [chatOpen, setChatOpen] = useReaderPreference("reader-chat-open", 0);
-  const [chatWidth, setChatWidth] = useReaderPreference("reader-chat-width", 320);
   const [selectedModel, setSelectedModel] = useState<AIModel>("openai");
   const [mathMode, setMathMode] = useState<boolean>(true);
 
@@ -330,21 +330,14 @@ export default function LivingBook() {
         </main>
 
         {/* Chat Panel - Made narrower */}
-        <div id="reader-chat" hidden={!chatOpen} className="w-full md:w-[var(--chat-width)] flex-shrink-0 min-w-0" style={{ "--chat-width": `${Math.min(480, Math.max(260, chatWidth))}px` } as React.CSSProperties}>
-          <div className="flex flex-wrap items-center gap-2 border-l bg-muted p-2">
-            <label className="text-xs flex items-center gap-2">
-              Chat width
-              <input aria-label="Chat width" type="range" min="260" max="480" step="20" value={chatWidth} onChange={e => setChatWidth(Number(e.target.value))} className="w-24" />
-            </label>
-            <Button size="sm" variant="ghost" onClick={() => setChatOpen(0)}>Minimize chat</Button>
-          </div>
+        <ReaderChatPanel open={Boolean(chatOpen)} onMinimize={() => setChatOpen(0)}>
           <ChatInterface 
             selectedModel={selectedModel} 
             mathMode={mathMode}
             selectedText={selectedTextForChat}
             onSelectedTextUsed={() => setSelectedTextForChat("")}
           />
-        </div>
+        </ReaderChatPanel>
       </div>
 
 
